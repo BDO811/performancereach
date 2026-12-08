@@ -3,22 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PerformanceReach, client portal</title>
-<meta name="description" content="Sign in to see your PerformanceReach campaign status and reports.">
+<title>Athem Ventures | Dashboard</title>
+<meta name="description" content="Sign in to open the Athem Ventures dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Funnel+Sans:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="/assets/system.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "PerformanceReach",
-  "url": "https://athemventures.com",
-  "description": "An agentic services company run by one operator, with purpose-built AI agents handling paid social, SEO/GEO, and more for sealed client engagements.",
-  "knowsAbout": ["Paid Social Advertising", "SEO", "Generative Engine Optimization", "Go-to-Market Strategy"]
-}
-</script>
 <style>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · redesign: full · job: try · idea: "Status is light: red is stopped, blue is being built, green is live, and every page keeps score in those three." · vibe: "Flat primary colour, printed, exact"
  * paper: oklch(98.4% 0.005 255) · accent: oklch(47% 0.285 264) · display: Funnel Display · body: Funnel Sans · hero: Split field, a blue field carries the head and the form stands on white · nav: wordmark only, left · footer: none on the sign-in · imagery: none · signature: the three-colour bar across the top of every page
@@ -40,7 +30,6 @@ html, body { overflow-x: clip; }
 .field-panel :focus-visible { outline-color: var(--color-blue-ink); }
 .form-side { display: flex; flex-direction: column; justify-content: center; padding: var(--space-xl) max(var(--gutter), calc((100cqw - var(--container)) / 2 + var(--gutter))) var(--space-xl) var(--gutter); }
 .form-view { width: 100%; max-width: 24rem; }
-.form-view.hide { display: none; }
 .form-view .row { margin-bottom: var(--space-md); }
 #authForm .btn { width: 100%; margin-top: var(--space-xs); }
 .toggle { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-ink-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs); }
@@ -49,10 +38,18 @@ button:active:not(:disabled) { transform: translateY(1px); }
 button:disabled { cursor: not-allowed; }
 #errorBox { display: none; margin-bottom: var(--space-md); }
 #errorBox.show { display: block; }
-.portal-view { display: none; max-width: 24rem; }
-.portal-view.show { display: block; }
-.portal-view .status-line { color: var(--color-ink-2); margin-bottom: var(--space-md); }
-.portal-view .email { font-weight: 700; margin-bottom: var(--space-md); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+.dashboard { max-width: 76rem; margin-inline: auto; padding: var(--space-xl) var(--gutter); }
+.dashboard-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--color-ink-2); }
+.dashboard-brand { font-weight: 700; margin-bottom: var(--space-sm); }
+.dashboard h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); overflow-wrap: anywhere; }
+.site-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-md); list-style: none; padding: 0; margin-top: var(--space-lg); }
+.site-list li > * { display: flex; flex-direction: column; gap: var(--space-xs); height: 100%; padding: var(--space-md); border: 1px solid var(--color-ink-2); color: inherit; text-decoration: none; }
+.site-list a:hover { border-color: var(--color-focus); box-shadow: inset 0 3px var(--color-focus); }
+.site-list strong { font-size: var(--text-xl); }
+.site-list .host { font-size: var(--text-sm); overflow-wrap: anywhere; color: var(--color-ink-2); }
+.site-status { margin-top: auto; padding-top: var(--space-xs); font-size: var(--text-sm); font-weight: 700; }
 @media (max-width: 60rem) {
   html, body { overflow-x: clip; }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -66,15 +63,14 @@ button:disabled { cursor: not-allowed; }
 </head>
 <body>
   <div class="rgb-bar" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i></div>
-  <main class="portal">
+  <main class="portal" id="login">
     <section class="field-panel" aria-labelledby="formTitle">
       <div class="lockup">
-        <a class="wordmark" href="/" aria-label="performancereach home">performance<b>reach</b></a>
-        <span>client portal</span>
+        <a class="wordmark" href="/" aria-label="Athem Ventures home">Athem <b>Ventures</b></a>
       </div>
       <div>
         <h1 id="formTitle">Sign in</h1>
-        <p class="sub" id="formSub">Sign in to see your campaign status and reports.</p>
+        <p class="sub" id="formSub">Sign in to open your site dashboard.</p>
       </div>
       <a class="link back" href="/architecture/">See how the agency is built</a>
     </section>
@@ -99,13 +95,59 @@ button:disabled { cursor: not-allowed; }
         </div>
       </div>
 
-      <div id="portalView" class="portal-view">
-        <p class="status-line">Signed in as</p>
-        <p class="email" id="userEmail"></p>
-        <p class="status-line">There’s nothing here yet. This is a placeholder confirming sign-in works. Reports and campaign status land here once a client is live.</p>
+    </section>
+  </main>
+
+  <main id="dashboard" class="dashboard" hidden>
+    <header class="dashboard-header">
+      <div>
+        <p class="dashboard-brand">Athem Ventures</p>
+        <h1 id="dashboardTitle" tabindex="-1">Site dashboard</h1>
+      </div>
+      <div class="account">
+        <span id="userEmail"></span>
         <button class="btn" id="signOutBtn" type="button">Sign out</button>
       </div>
-    </section>
+    </header>
+    <ul class="site-list" aria-label="Athem Ventures sites">
+          <li><a href="/architecture/"><strong>PerformanceReach</strong>
+            <span class="host">performancereach.athemventures.com</span>
+            <span>Agency architecture, agent catalog, CMO and Social teams.</span>
+            <span class="site-status">Currently served on Athem Ventures</span></a></li>
+          <li><a href="https://amplifier.athemventures.com/"><strong>Amplifier Client Ledger</strong>
+            <span class="host">amplifier.athemventures.com</span>
+            <span>Amplifier Health clients and deals.</span>
+            <span class="site-status">Google sign-in</span></a></li>
+          <li><a href="https://assets.athemventures.com/"><strong>Athem Assets Index</strong>
+            <span class="host">assets.athemventures.com</span>
+            <span>The Athem Ventures site directory.</span></a></li>
+          <li><a href="https://clips.athemventures.com/"><strong>Clip Catalog</strong>
+            <span class="host">clips.athemventures.com</span>
+            <span>Browse and manage saved clips.</span>
+            <span class="site-status">GitHub token required</span></a></li>
+          <li><a href="https://glow.athemventures.com/"><strong>Glow HQ</strong>
+            <span class="host">glow.athemventures.com</span>
+            <span>Operations, finances and team planning for Glow.</span></a></li>
+          <li><a href="https://gridvest.athemventures.com/"><strong>GridVest</strong>
+            <span class="host">gridvest.athemventures.com</span>
+            <span>Volatility trading process and workspace.</span></a></li>
+          <li><a href="https://invoicing.athemventures.com/"><strong>Invoicing</strong>
+            <span class="host">invoicing.athemventures.com</span>
+            <span>Invoices and estimates.</span>
+            <span class="site-status">Connection timed out</span></a></li>
+          <li><div><strong>OpenInbox</strong>
+            <span class="host">mail.athemventures.com</span>
+            <span>Webmail for business domains.</span>
+            <span class="site-status">DNS unavailable</span></div></li>
+          <li><a href="https://remote.athemventures.com/"><strong>Remote Access</strong>
+            <span class="host">remote.athemventures.com</span>
+            <span>Restricted remote access.</span>
+            <span class="site-status">Sign-in required</span></a></li>
+          <li><div><strong>WrapGuy</strong>
+            <span class="host">wrapguy.athemventures.com</span>
+            <span>Instagram ads, lead tracking and content planning.</span>
+            <span class="site-status">HTTPS certificate pending</span></div></li>
+    </ul>
   </main>
 
   <script type="module">
@@ -128,8 +170,8 @@ button:disabled { cursor: not-allowed; }
     const auth = getAuth(app);
 
     let mode = "signin";
-    const formView = document.getElementById("formView");
-    const portalView = document.getElementById("portalView");
+    const login = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
     const formTitle = document.getElementById("formTitle");
     const formSub = document.getElementById("formSub");
     const submitBtn = document.getElementById("submitBtn");
@@ -143,13 +185,13 @@ button:disabled { cursor: not-allowed; }
       errorBox.classList.remove("show");
       if(mode === "signin"){
         formTitle.textContent = "Sign in";
-        formSub.textContent = "Sign in to see your campaign status and reports.";
+        formSub.textContent = "Sign in to open your site dashboard.";
         submitBtn.textContent = "Sign in";
         toggleText.textContent = "New here?";
         toggleBtn.textContent = "Create an account";
       } else {
         formTitle.textContent = "Create an account";
-        formSub.textContent = "Set a password to access your reports.";
+        formSub.textContent = "Set a password to access the dashboard.";
         submitBtn.textContent = "Create account";
         toggleText.textContent = "Already have an account?";
         toggleBtn.textContent = "Sign in";
@@ -193,12 +235,11 @@ button:disabled { cursor: not-allowed; }
     document.getElementById("signOutBtn").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, (user) => {
-      if(user){
-        window.location.href = "/architecture/";
-      } else {
-        formView.classList.remove("hide");
-        portalView.classList.remove("show");
-      }
+      const signedIn = Boolean(user);
+      userEmail.textContent = user?.email ?? "";
+      login.hidden = signedIn;
+      dashboard.hidden = !signedIn;
+      if (signedIn) document.getElementById("dashboardTitle").focus();
     });
   </script>
 </body>
