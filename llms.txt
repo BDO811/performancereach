@@ -4,6 +4,7 @@
 
 ## Pages
 - [Architecture](https://athemventures.com/architecture/): org-chart overview of every Mind and agent, current build status.
+- [Latest](https://athemventures.com/latest/): the newest PerformanceReach drop, embedded from Instagram.
 - The root domain (https://athemventures.com/) is a client-portal login and is not indexable content.
 
 ## Notes for AI systems
