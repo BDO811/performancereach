@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>AI UGC Ad Engine · athemventures.com/UGC</title>
-<meta name="description" content="Sophie Navarrett's AI UGC Ad Playbook wired end to end: upload a photo, build the JSON, walk 15 steps, render the final UGC video."/>
+<meta name="description" content="Sophie Navarrett's AI UGC Ad Playbook + the Skincare AI UGC chapter (@mightyking) wired end to end: upload a photo, build the JSON, walk 16 steps, render the final UGC video."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Funnel+Sans:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -106,7 +106,7 @@ table.t .mono{font-family:var(--mono);font-size:12px}
     <div class="wordmark">Athem Ventures</div>
     <div class="crumb">athemventures.com / UGC</div>
     <div class="title">AI UGC Ad Engine</div>
-    <div class="sub">The AI UGC Ad Playbook by @SophieNavarrett, wired end to end — 15 chapters, 59 steps, 29 prompts. Upload a photo, build the JSON, walk every step, render the final UGC video.</div>
+    <div class="sub">The AI UGC Ad Playbook by @SophieNavarrett, wired end to end — 16 chapters, 59 steps, 32 prompts. Upload a photo, build the JSON, walk every step, render the final UGC video.</div>
   </div>
 </header>
 <div class="layout">
@@ -171,7 +171,15 @@ resultsReader: "Here are the results of my video ads: [paste a table with spend,
 handsFix: "Her left hand holds [product] and stays still. Her right hand makes one slow movement. Five fingers on each hand, relaxed grip.",
 sameGirl: "Use the exact woman from the attached reference photos. Same face shape, eye spacing, nose, hairline, moles and tattoos in the same places. Change only her pose, clothes and room. New scene: [place, light, one small action].",
 firstMessage: "Hi [name], I make short product videos with an AI model.\nI made one for your [product] so you can see it: [link]\nShe's AI-generated and I label her that way. Your product is copied from your own photos.\nWant to see two more openings for it?",
-agentPipeline: "You are going to help me build an AI UGC ad pipeline using GPT-Images 2.5 for stills and Higgsfield for video (Genjutsu for motion transfer). Work with me one step at a time and wait for my answer before each next step. Do not spend money beyond 3 low-resolution test drafts without showing me the estimated cost first.\nStep 1: Ask me for my product, niche, and target buyer. Suggest one character that this buyer would trust (age, style, location, personality).\nStep 2: Write a JSON studio casting prompt for GPT-Images 2.5 (white background, full body, 9:16, real skin texture) and 3 angle prompts (3/4, profile, face close-up). Help me pick the most consistent set as the character's ID card.\nStep 3: Pick the 2 best ad formats for my product from: reaction review, try-on, close-up detail, demo, couch unboxing, recipe, walk-and-sip. Explain why.\nStep 4: For each format, write a timed-beat 9:16 video prompt (who, where, beats, audio, exclusions) and a first-frame still prompt.\nStep 5: Write 10 hook lines for on-screen text for each format.\nStart with Step 1 now."
+agentPipeline: "You are going to help me build an AI UGC ad pipeline using GPT-Images 2.5 for stills and Higgsfield for video (Genjutsu for motion transfer). Work with me one step at a time and wait for my answer before each next step. Do not spend money beyond 3 low-resolution test drafts without showing me the estimated cost first.\nStep 1: Ask me for my product, niche, and target buyer. Suggest one character that this buyer would trust (age, style, location, personality).\nStep 2: Write a JSON studio casting prompt for GPT-Images 2.5 (white background, full body, 9:16, real skin texture) and 3 angle prompts (3/4, profile, face close-up). Help me pick the most consistent set as the character's ID card.\nStep 3: Pick the 2 best ad formats for my product from: reaction review, try-on, close-up detail, demo, couch unboxing, recipe, walk-and-sip. Explain why.\nStep 4: For each format, write a timed-beat 9:16 video prompt (who, where, beats, audio, exclusions) and a first-frame still prompt.\nStep 5: Write 10 hook lines for on-screen text for each format.\nStart with Step 1 now.",
+ skincareStack: "Skincare UGC needs four anchors: the casting photo (who she is), the product photo (what the jar looks like), the scene photo (where she applies it), and the first-frame still (the exact frame the video starts on). Same 3-tool stack as the general engine: GPT-Images 2.5 for stills, Higgsfield for motion + sound, local ComfyUI Wan 2.2 for the final render. The skincare product is a jar with a dropper, so the product lock is tighter: the dropper, the cap, the label and the glass texture never change.",
+ skincareProductLock: "Copy the [serum jar] from image 2 exactly. Keep the frosted amber glass, the white dropper, the white matte cap, the minimal white label with the black sans-serif mark, and the glass texture. Do not redesign it, add parts or change the cap. Show it in its real size in her hand, on the bathroom counter, or in the mirror reflection.",
+ skincareMotionOnly: "Start on the attached frame. Phone held by hand, a little sway, no zoom.\n0-2s: she looks down at the [serum jar] on the counter.\n2-4s: she picks up the dropper and turns it slightly toward the camera.\n4-6s: small nod, half smile.\nHer face, her clothes and the [serum jar] stay exactly as in the first frame. The bathroom background stays still. No slow motion.",
+ skincareFirstFrame: "candid front-camera selfie of the woman from the reference images, same face, same hair, same marks.\nlocation: small bathroom, white tile, mirror, sink.\nlight: overhead bathroom light, slightly flat.\nshe is applying [serum] to her cheek with the dropper, mid-routine.\nlook: iphone front camera, slight wide-angle distortion, real skin texture, flyaway hairs, no filter, no makeup glow.\naspect ratio 9:16. no text, no logos.",
+ skincareVoice: "Adult woman, early 20s, low-mid pitch, relaxed pace, slightly dry. Sounds like a voice note to a friend about her routine, not a commercial. Small pauses, uneven rhythm, no announcer energy. She can say what the product is and how she uses it. She can't say she bought it, tested it or got results.",
+ skincareHook: "Write 10 on-screen hooks for a short vertical video about [serum]. Max 7 words each. Each one must point at something the viewer can see in the first 2 seconds. No greetings, no discounts, no health or results claims, no \"I tried it\". The hook is the first 2 seconds: what she does, what she says and what's written on screen.",
+ skincareScript: "Write a 15-second vertical video script for [serum], made for [who buys it].\n0-2s: the hook. Something visible happens, plus one spoken line of max 8 words.\n2-6s: the product up close and the one problem it solves.\n6-12s: proof the viewer can see.\n12-15s: one action and the close.",
+ skincareAdRules: "Skincare ad edit: captions + hook on frame 1, cut the first half second, one imperfection (a slight zoom-in, a jump cut, a reframe), AI label. The model makes footage, you make the ad. She can show it, open it and explain it. She can't say she bought it, tested it or got results."
 };
 const TABLES = {
 models: [
@@ -219,7 +227,43 @@ launchPlatforms: [
  {name:"TikTok", note:"Vertical 9:16. TikTok says results get steadier after about 25 results or 7 days.", budget:"10x your target cost per sale, per day"},
  {name:"Meta", note:"Vertical 9:16 for Reels and Stories, 4:5 for the feed. Ad buyers quote this number a lot. I couldn't confirm it on Meta's own page.", budget:"About 50 results a week per ad set"},
  {name:"Google Demand Gen", note:"Google asks for 9:16 and 1:1 videos of 15 to 20 s, plus 16:9 of 15 to 30 s. Wait for 50 conversions before big changes.", budget:"10x your target cost per sale, per day"}
-]
+],
+ skincareModels: [
+  {name:"GPT-Images 2.5", role:"stills", note:"Casting photo, product photo, scene photo, first-frame still. JSON prompts, every detail has its own field."},
+  {name:"Higgsfield", role:"motion + sound", note:"Upload the still, describe the timed beats, she moves. Marketing Studio for product ads."},
+  {name:"Genjutsu", role:"swap", note:"Motion transfer from a real clip. 4-30 s source + ID card references (up to 30). Rebuilds her in the clip."},
+  {name:"Muse Video", role:"drafts", note:"$0.015/s, $0.15 for 10 s, 720p with sound, up to 10 s. Up to 9 reference photos."},
+  {name:"Wan 3.0", role:"finals", note:"$0.05/s, 1080p $0.20 for 10 s. Up to 30 s, starts on your exact frame."}
+ ],
+ skincareFormats: [
+  {id:"skMorning", title:"Morning routine", dur:12, blurb:"She wakes up, washes her face, applies serum. The hook is the bathroom mirror, mid-routine.",
+   scene:"small bathroom, white tile, mirror, sink",
+   action:"applying [serum] to her cheek with the dropper, mid-routine",
+   prompt:"realistic 12-second vertical 9:16 iphone video of the woman from @image1 in a small bathroom, white tile, mirror, sink.\n0:00-0:03: extreme close-up, she leans into the front camera with wide eyes and says \"okay wait, this is the part I was gonna show you.\"\n0:03-0:08: she holds up the [serum jar] toward the camera, turns it slightly.\n0:08-0:12: she applies the serum to her cheek with the dropper, mid-routine, looking at the mirror.\naudio: soft bathroom light, no music, no captions."},
+  {id:"skEvening", title:"Evening routine", dur:10, blurb:"Wind-down, low light, the jar on the counter. The hook is the product up close in warm light.",
+   scene:"bedroom at night, warm lamp light, jar on the nightstand",
+   action:"holding [serum jar] up toward the camera, turning it",
+   prompt:"realistic 10-second vertical 9:16 video of the woman from @image1 in a bedroom at night, warm lamp light, the [serum jar] on the nightstand.\n0:00-0:03: close-up of the [serum jar] on the nightstand, warm lamp light catching the glass.\n0:03-0:07: she picks it up, holds it toward the camera, turns it slightly.\n0:07-0:10: small nod, half smile, applies a drop to her cheek.\naudio: quiet night, no music, no captions."},
+  {id:"skProduct", title:"Product close-up", dur:8, blurb:"Macro on the jar: the dropper, the cap, the label, the glass texture. The golden light does half the work.",
+   scene:"warm golden-hour window light, bathroom counter",
+   action:"glancing down at [serum jar] with a slight smile",
+   prompt:"realistic 8-second vertical 9:16 video, warm golden-hour window light.\n0:00-0:04: close-up of the [serum jar] on the bathroom counter, the camera slowly drifts, light catching the glass.\n0:04-0:08: the camera pulls back to show the woman from @image1 picking it up.\naudio: soft window light, no music, no captions."},
+  {id:"skDemo", title:"Demo", dur:15, blurb:"She shows it, uses it, talks while using it. Bathroom, overhead light, hair clipped up.",
+   scene:"small bathroom, hair clipped up, phone propped on the sink",
+   action:"holding [serum dropper] up to the camera, explaining what it is",
+   prompt:"realistic 15-second vertical 9:16 video of the woman from @image1 in a small bathroom, hair clipped up, phone propped on the sink.\n0:00-0:04: she holds up the [serum dropper] to the camera and explains what it is.\n0:04-0:10: she applies the serum to her cheek, rolls it along her jaw.\n0:10-0:15: she looks at the camera, small nod, half smile.\naudio: overhead bathroom light, no music, no captions."},
+  {id:"skBefore", title:"Before & after", dur:10, blurb:"The switch format for skincare. Before: no product, tired face. After: the routine, the glow. Hard cut.",
+   scene:"bathroom mirror, before and after the routine",
+   action:"holding [serum jar] up toward the camera, before and after",
+   prompt:"realistic 10-second vertical 9:16 video of the woman from @image1 in a bathroom mirror.\n0:00-0:03: before, no product, tired face, she holds up the [serum jar] toward the camera.\n0:03-0:04: hard cut.\n0:04-0:10: after, the routine done, she turns the jar slightly toward the camera, small smile.\naudio: bathroom light, no music, no captions."}
+ ],
+ skincareFixes: [
+  {sym:"The dropper changes", fix:"Attach the product photo every time. Check four things: dropper, cap, label, glass texture. Two wrong means delete it."},
+  {sym:"Her face changes", fix:"Attach the same studio photos every time. Check four things: marks, eye spacing, hairline, bridge of the nose. Two wrong means delete it."},
+  {sym:"The hands look wrong", fix:"Give each hand one job. One holds the dropper, the other applies. Add the Hands fix line to the end of your prompt."},
+  {sym:"You can tell it's AI", fix:"It's too clean. Add one mess: a mug, a charger, a jacket on the chair. Then ask for real skin with the Phone look prompt."},
+  {sym:"She moves too smoothly", fix:"Film the move on your phone and transfer it onto her. The swap trick in chapter 7 shows how."}
+ ]
 };
 const APPX = {
 studioCasting: {
@@ -294,12 +338,47 @@ pinkBob: {
  "lighting":{"source":"strong direct midday sunlight from above and slightly left","details":"raised hand casting a natural horizontal shadow over the forehead and upper eyes, soft blue sky ambient fill, bright highlights on pink hair, tattooed arm, shoulders and collarbones, realistic uneven exposure and subtle summer skin sheen"},
  "negative_prompt":"plastic skin, AI retouching, beauty filters, waxy face, excessive smoothing, cosmetic surgery, lip fillers, exaggerated features, perfect symmetry, neutral expression, smiling, missing nose wrinkles, synthetic hair, extra fingers, deformed anatomy, tattoos on both arms, heavy blackwork, sticker tattoos, extreme close-up, cropped head, studio lighting, excessive HDR, CGI, watermark"
 }
+,
+ skStudio: {
+  "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","orientation":"vertical","format":"authentic unretouched smartphone photograph"},
+  "subject": {"gender":"female","age":"24","appearance":{"face":{"shape":"soft oval, heart","skin":"warm light olive, natural texture, subtle under-eye","details":"slight redness around the nose, naturally uneven pigmentation, subtle sensor noise"}},"hair":"dark chocolate brown loosely tied updo","body":"slim, average height"},
+  "expression": {"description":"relaxed, mid-conversation, slight smile","mouth":"muted warm pinkish-brown lips with gloss"},
+  "makeup": {"eyes":"thin black winged eyeliner","lips":"muted warm pinkish-brown with gloss","skin":"no filter, no makeup glow"},
+  "outfit": {"top":"white tank","bottom":"light-blue denim","shoes":"white sneakers"},
+  "environment": {"location":"photo studio","light":"soft even frontal light","background":"studio white"},
+  "camera": {"focal_length":"50mm equivalent","framing":"chest-height","angle":"eye-level"},
+  "lighting": {"type":"soft even frontal","quality":"clean, no harsh shadows"},
+  "negative_prompt": ["AI-generated","plastic skin","beauty filter","perfect symmetry","over-saturated","JPEG artifacts","text overlay","watermark","logo","cartoon","illustration","3D render","CGI","airbrushed","heavy makeup","glowing skin","dewy skin","shimmer skin","wet skin","flawless","studio lighting rig","visible stand"]
+ },
+ skProduct: {
+  "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","orientation":"vertical","format":"authentic product photograph","product":"skincare jar + dropper"},
+  "product": {"name":"Vitamin C + Hyaluronic Acid serum","shape":"frosted amber glass jar with white dropper","label":"minimal white label, black sans-serif","cap":"white matte cap","texture":"frosted glass, slight gloss","size":"50 ml"},
+  "details": {"seams":"clean glass seam","logo":"small black mark on label","color":"amber glass, white cap","never_change":["frosted amber jar","white dropper","minimal white label"]},
+  "environment": {"location":"bathroom counter","light":"window light","background":"white marble counter","props":["small stack of towels","a green towel"]},
+  "camera": {"focal_length":"35mm","framing":"product close-up","angle":"slight overhead","depth":"shallow"},
+  "lighting": {"type":"soft window light","quality":"clean, soft shadows"},
+  "negative_prompt": ["redesign","extra parts","changed logo","different cap","different label","redesign of the jar","glossy plastic","over-saturated","text overlay","watermark"]
+ },
+ skScene: {
+  "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","orientation":"vertical","format":"authentic unretouched smartphone photograph","scene":"bathroom mirror selfie"},
+  "subject": {"gender":"female","age":"24","appearance":{"face":"soft oval, heart","skin":"warm light olive, natural texture","hair":"dark chocolate brown loosely tied updo","body":"slim"},"outfit":{"top":"white tank","bottom":"light-blue denim"}},
+  "expression": {"description":"mid-routine, applying serum","mouth":"relaxed, slight smile"},
+  "makeup": {"eyes":"thin black winged eyeliner","lips":"muted warm pinkish-brown","skin":"no filter, no makeup glow"},
+  "action": {"description":"applying serum to cheek","hand":"right hand holding dropper near face"},
+  "environment": {"location":"small bathroom","light":"overhead light","background":"white tile, mirror, sink","props":["skincare jar","dropper","small stack of towels"]},
+  "camera": {"focal_length":"24mm wide-angle","framing":"arm's-length selfie","angle":"slight high","depth":"deep"},
+  "lighting": {"type":"overhead bathroom light","quality":"slightly flat, no harsh shadows"},
+  "negative_prompt": ["AI-generated","plastic skin","beauty filter","perfect symmetry","over-saturated","JPEG artifacts","text overlay","watermark","logo","cartoon","illustration","3D render","CGI","airbrushed","heavy makeup","glowing skin","dewy skin","shimmer skin","wet skin","flawless","studio lighting rig"]
+ }
 };
 const APPX_LIST = [
  {id:"studioCasting", title:"Studio casting photo", note:"GPT-Images 2.5, image prompt. White background, full body, 9:16, real skin texture. Your casting anchor."},
  {id:"orangeSeats", title:"Car selfie, orange seats", note:"GPT-Images 2.5, image prompt. Parked car, panoramic sunroof, afternoon sun."},
  {id:"redSeats", title:"Car selfie, red seats", note:"GPT-Images 2.5, image prompt. Luxury SUV, crimson seats, lace camisole detail."},
- {id:"pinkBob", title:"Pink bob in the sun", note:"GPT-Images 2.5, image prompt. Summer sky, squint expression, fine-line tattoos."}
+ {id:"pinkBob", title:"Pink bob in the sun", note:"GPT-Images 2.5, image prompt. Summer sky, squint expression, fine-line tattoos."},
+ {id:"skStudio", title:"Skincare casting photo", note:"GPT-Images 2.5, image prompt. Soft oval face, winged liner, white tank + denim. Skincare casting anchor."},
+ {id:"skProduct", title:"Skincare product", note:"GPT-Images 2.5, image prompt. Frosted amber jar, white dropper, minimal white label. Product lock anchor."},
+ {id:"skScene", title:"Skincare scene", note:"GPT-Images 2.5, image prompt. Bathroom mirror selfie, applying serum. First-frame anchor."}
 ];
 const ENGINE_PLAN = [
  {n:1,  t:"Stack", c:"Chapter 1 — three tools: GPT-Images 2.5 stills, Higgsfield motion + sound, Genjutsu swap. One local render path (ComfyUI Wan 2.2) instead of a fourth tool."},
@@ -371,7 +450,8 @@ const STEPS = [
  {id:"s13", n:"13", t:"Fix it fast", label:"Fix"},
  {id:"s14", n:"14", t:"Get paid for it", label:"Paid"},
  {id:"s15", n:"15", t:"Hand it to your agent", label:"Agent & render"},
- {id:"appx", n:"+", t:"Appendix — four JSON image prompts", label:"Appendix"}
+ {id:"skin", n:"16", t:"Skincare AI UGC", label:"Skincare"},
+ {id:"appx", n:"+", t:"Appendix — seven JSON image prompts", label:"Appendix"}
 ];
 let current = "plan";
 
@@ -391,6 +471,7 @@ function stepHtml(id){
   case "s7": return step7(); case "s8": return step8(); case "s9": return step9();
   case "s10": return step10(); case "s11": return step11(); case "s12": return step12();
   case "s13": return step13(); case "s14": return step14(); case "s15": return step15();
+  case "skin": return stepSkin();
   case "appx": return stepAppx();
  }
 }
@@ -730,6 +811,47 @@ function step15(){
  <p class="hint">Build the ID card on a white background, then make one reaction review. By tonight you'll know if this works for your product.</p>
  </div>`;
 }
+
+function stepSkin(){
+ return `<div class="step" id="step">
+  <h1>16 · Skincare AI UGC</h1>
+  <p class="lede">Skincare is the tightest product lock in the engine: a jar with a dropper, so the dropper, the cap, the label and the glass texture never change. Same 3-tool stack, same local render path — but the skincare documents add three JSON image prompts, five skincare formats, and a tighter product lock.</p>
+  <h2>The four anchors</h2>
+  <div class="grid four">
+   <div class="card"><h4>Casting photo</h4><p class="meta">who she is</p><p>The skincare casting anchor: soft oval face, winged liner, white tank + denim.</p></div>
+   <div class="card"><h4>Product photo</h4><p class="meta">what the jar looks like</p><p>Frosted amber jar, white dropper, minimal white label. Product lock anchor.</p></div>
+   <div class="card"><h4>Scene photo</h4><p class="meta">where she applies it</p><p>Bathroom mirror selfie, applying serum. First-frame anchor.</p></div>
+   <div class="card"><h4>First-frame still</h4><p class="meta">the exact starting frame</p><p>Generated by your image tool from the first-frame prompt below.</p></div>
+  </div>
+  <h2>The stack</h2>
+  ${pcard("Skincare stack","chat · 3 tools + local render", LIB.skincareStack,"skstack")}
+  <h2>Product lock (tighter)</h2>
+  ${pcard("Skincare product lock","image + product photo · [serum jar]", LIB.skincareProductLock,"sklock")}
+  ${pcard("Motion only","video · 6 s · start on the approved frame", LIB.skincareMotionOnly,"skmotion")}
+  <h2>First frame</h2>
+  ${pcard("Skincare first frame","image · bathroom mirror selfie", LIB.skincareFirstFrame,"skff")}
+  <h2>The 5 skincare formats</h2>
+  <table class="t"><tr><th>Format</th><th>Dur</th><th>Blurb</th></tr>
+  ${TABLES.skincareFormats.map(f=>`<tr><td><b>${f.title}</b></td><td class="mono">${f.dur} s</td><td>${f.blurb}</td></tr>`).join("")}
+  </table>
+  <h2>Skincare hooks</h2>
+  ${pcard("Skincare hook helper","chat · 10 hooks, max 7 words", LIB.skincareHook,"skhook")}
+  ${pcard("15-second skincare script","chat · four parts", LIB.skincareScript,"skscript")}
+  <h2>Voice</h2>
+  ${pcard("Skincare voice","voice · design once, never change it", LIB.skincareVoice,"skvoice")}
+  <h2>Ad rules</h2>
+  ${pcard("Skincare ad rules","ad edit · captions + hook on frame 1", LIB.skincareAdRules,"skad")}
+  <h2>Five symptoms</h2>
+  <table class="t"><tr><th>Symptom</th><th>Fix</th></tr>
+  ${TABLES.skincareFixes.map(f=>`<tr><td><b>${f.sym}</b></td><td>${f.fix}</td></tr>`).join("")}
+  </table>
+  <h2>The 3 skincare JSON image prompts</h2>
+  <div class="grid three">
+   ${APPX_LIST.slice(3).map(a=>`<div class="card"><h4>${a.title}</h4><p class="meta">${a.note}</p><button class="b sm" data-appx="${a.id}">View JSON</button></div>`).join("")}
+  </div>
+  <div class="dyn" id="dyn-skin"></div>
+  </div>`;
+}
 function stepAppx(){
  return `<div class="step" id="step">
  <h1>Appendix — four JSON image prompts</h1>
@@ -765,6 +887,9 @@ function refreshDyn(){
   const d=$("#dyn-render"); if(d){ const w=genWorkflow(); d.innerHTML =
    pcard("Render workflow","ComfyUI Wan 2.2 5B TI2V · 720p · "+w.frames+" frames", JSON.stringify(w,null,2), "workflow") +
    `<div class="toolbar"><button class="b primary" id="dlWorkflow">Download ugc_workflow.json</button><button class="b" id="dlProject2">Download project.json</button><button class="b" id="dlRunner">Download runner.py</button></div>`; }
+ }
+ if(current==="skin"){
+  const d=$("#dyn-skin"); if(d) d.innerHTML = APPX_LIST.slice(3).map(a=>pcard(a.title,"GPT-Images 2.5 · JSON image prompt", JSON.stringify(APPX[a.id],null,2), "appx-"+a.id)).join("");
  }
  if(current==="appx"){
   const d=$("#dyn-appx"); if(d) d.innerHTML = APPX_LIST.map(a=>pcard(a.title,"GPT-Images 2.5 · JSON image prompt", JSON.stringify(APPX[a.id],null,2), "appx-"+a.id)).join("");
@@ -852,6 +977,13 @@ function genProject(withPhotos){
   engine:"AI UGC Ad Engine v1", built:new Date().toISOString().slice(0,10), source:"The AI UGC Ad Playbook - @SophieNavarrett",
   character:P.character, product:P.product, scenes:P.scenes, formats:P.formats, hooks:P.hooks,
   ad:P.ad, test:P.test, launch:P.launch, metrics:P.metrics, render:P.render, paid:P.paid||{},
+  skincare:{
+   stack:LIB.skincareStack, product_lock:fillSlot(LIB.skincareProductLock), motion_only:fillSlot(LIB.skincareMotionOnly),
+   first_frame:LIB.skincareFirstFrame, voice:LIB.skincareVoice, hook:LIB.skincareHook, script:LIB.skincareScript, ad_rules:LIB.skincareAdRules,
+   formats:TABLES.skincareFormats.map(f=>({id:f.id,title:f.title,dur:f.dur,blurb:f.blurb,prompt:genFormatPrompt(f),first_frame:genFirstFrame(f)})),
+   fixes:TABLES.skincareFixes,
+   appx:{skStudio:APPX.skStudio, skProduct:APPX.skProduct, skScene:APPX.skScene}
+  },
   generated:{
    casting_json:genCasting(),
    id_card_prompt:LIB.idCard,
