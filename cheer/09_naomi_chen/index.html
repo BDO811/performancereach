@@ -1,191 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naomi Chen — SUNSET CHEERS</title>
-    <meta name="description" content="Naomi Chen — Flyer on SUNSET CHEERS. Vancouver, BC (Chinese immigrant parents). Chinese-Canadian.">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --bg: #0f0f0f;
-            --card: #1a1a1a;
-            --fg: #f0f0f0;
-            --muted: #888;
-            --accent: #c8a45e;
-            --border: #2a2a2a;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--fg);
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-        header {
-            text-align: center;
-            padding: 3rem 0 2rem;
-        }
-        header h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
-        }
-        header .subtitle {
-            color: var(--muted);
-            font-size: 1rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-        header .origin {
-            color: var(--accent);
-            font-size: 0.9rem;
-            margin-top: 0.5rem;
-        }
-        .hero {
-            width: 100%;
-            aspect-ratio: 3/4;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            margin: 2rem 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .hero .placeholder {
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-        .gallery .photo {
-            aspect-ratio: 3/4;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--muted);
-            font-size: 0.8rem;
-        }
-        .about {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin: 2rem 0;
-        }
-        .about h2 {
-            font-size: 1.1rem;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-        }
-        .about p {
-            color: var(--fg);
-            margin-bottom: 0.75rem;
-        }
-        .about .detail {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.4rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .about .detail:last-child { border-bottom: none; }
-        .about .detail .label { color: var(--muted); }
-        .about .detail .value { color: var(--fg); font-weight: 500; }
-        .twitter-section {
-            margin: 2rem 0;
-        }
-        .twitter-section h2 {
-            font-size: 1.1rem;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.75rem;
-        }
-        .twitter-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--fg);
-            text-decoration: none;
-            font-weight: 500;
-            padding: 0.5rem 1rem;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-        }
-        .twitter-link:hover {
-            border-color: var(--accent);
-        }
-        footer {
-            text-align: center;
-            padding: 3rem 0 2rem;
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-        footer a { color: var(--accent); text-decoration: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐴 Naomi Chen — SUNSET CHEERS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f5f0e8;
+      color: #1a1a2e;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #e8e0d5; }
+    ::-webkit-scrollbar-thumb { background: #6348a8; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4d3a7e; }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e0d5c8;
+    }
+    .header a { text-decoration: none; color: #1a1a2e; }
+    .header .logo { font-weight: 800; font-size: 20px; letter-spacing: 3px; }
+    .header nav { display: flex; gap: 28px; font-size: 13px; }
+    .header nav a { color: #6b6b7b; transition: color 0.2s; }
+    .header nav a:hover { color: #1a1a2e; }
+    .header nav a.active { color: #6348a8; font-weight: 700; }
+
+    .hero {
+      position: relative;
+      height: 620px;
+      background: linear-gradient(180deg, #d9d2e9 0%, #c3b8e0 50%, #a8a0d0 100%);
+      margin-top: 56px;
+      overflow: hidden;
+    }
+    .hero img {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 60px 60px 40px;
+      background: linear-gradient(0deg, rgba(26,26,46,0.7) 0%, transparent 100%);
+    }
+    .hero .name { font-size: 48px; font-weight: 800; color: #fff; letter-spacing: 4px; }
+    .hero .subtitle { font-size: 15px; color: #c5b8e0; margin-top: 8px; letter-spacing: 1px; }
+
+    section { padding: 50px 60px; max-width: 900px; margin: 0 auto; }
+    section h2 { font-size: 32px; font-weight: 800; margin-bottom: 24px; }
+
+    .story-section {
+      padding: 44px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .story-card {
+      background: #fff;
+      border: 1px solid #e0d5c8;
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 24px rgba(26,26,46,0.06);
+    }
+    .story-card h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #1a1a2e;
+    }
+    .story-card p {
+      font-size: 15px;
+      color: #4a4a5e;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .story-card p:last-child { margin-bottom: 0; }
+    .story-card em { color: #6348a8; font-style: italic; }
+    .story-card strong { color: #1a1a2e; }
+
+    .about {
+      padding: 44px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .about h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
+    .about .detail {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #e8e0d5;
+      font-size: 14px;
+    }
+    .about .detail:last-child { border-bottom: none; }
+    .about .label { color: #6b6b7b; font-weight: 600; }
+    .about .value { color: #1a1a2e; font-weight: 500; text-align: right; }
+
+    .twitter-section {
+      padding: 44px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .twitter-section h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
+    .twitter-section .tweet-card {
+      background: #fff;
+      border: 1px solid #e0d5c8;
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 24px rgba(26,26,46,0.06);
+    }
+    .twitter-section .tweet-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .twitter-section .tweet-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6348a8, #4d3a7e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .twitter-section .tweet-name { font-weight: 700; font-size: 15px; }
+    .twitter-section .tweet-handle { color: #6b6b7b; font-size: 13px; }
+    .twitter-section .tweet-text {
+      font-size: 15px;
+      color: #4a4a5e;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .twitter-section .tweet-actions {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      color: #6b6b7b;
+    }
+    .twitter-section .tweet-actions span { cursor: pointer; transition: color 0.2s; }
+    .twitter-section .tweet-actions span:hover { color: #6348a8; }
+
+    .gallery {
+      padding: 44px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .gallery h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .photo {
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #c3b8e0, #a8a0d0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 40px 60px;
+      text-align: center;
+      color: #6b6b7b;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .header { padding: 12px 24px; }
+      .header nav { gap: 16px; font-size: 11px; }
+      section { padding: 40px 24px; }
+      .story-section { padding: 40px 24px; }
+      .about { padding: 40px 24px; }
+      .twitter-section { padding: 40px 24px; }
+      .gallery { padding: 40px 24px; }
+      .hero .name { font-size: 36px; }
+      .hero { height: 480px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Naomi Chen</h1>
-            <div class="subtitle">Flyer · SUNSET CHEERS</div>
-            <div class="origin">Vancouver, BC (Chinese immigrant parents)</div>
-        </header>
-        
-        <div class="hero">
-            <img src="images/09.png" alt="Naomi Chen" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
-        </div>
-        
-        <div class="gallery">
-            <div class="photo">[Photo 2 — practice]</div>
-            <div class="photo">[Photo 3 — outing]</div>
-            <div class="photo">[Photo 4 — gym]</div>
-            <div class="photo">[Photo 5 — casual]</div>
-        </div>
-        
-        <div class="about">
-            <h2>About</h2>
-            <p>Vancouver-born, parents from Shenzhen. Works IT support from home. Plays Valorant constantly. Posts gaming clips between practice. The one who replies with memes. Favorite color: slate.</p>
-            <div class="detail"><span class="label">Age</span><span class="value">24</span></div>
-            <div class="detail"><span class="label">Origin</span><span class="value">Vancouver, BC (Chinese immigrant parents)</span></div>
-            <div class="detail"><span class="label">Ethnicity</span><span class="value">Chinese-Canadian</span></div>
-            <div class="detail"><span class="label">Role</span><span class="value">Flyer</span></div>
-            <div class="detail"><span class="label">Height</span><span class="value">5'4"</span></div>
-            <div class="detail"><span class="label">Build</span><span class="value">slim, slightly short</span></div>
-            <div class="detail"><span class="label">Hair</span><span class="value">Long straight black hair with side part</span></div>
-            <div class="detail"><span class="label">Eyes</span><span class="value"> monolid eyes</span></div>
-            <div class="detail"><span class="label">Skin</span><span class="value"> pale yellow skin</span></div>
-        </div>
-        
-        <div class="twitter-section">
-            <h2>Twitter</h2>
-            <a href="https://twitter.com/naomi_chen_" class="twitter-link" target="_blank" rel="noopener">
-                @naomi_chen_
-            </a>
-        </div>
-        
-        <footer>
-            <p>SUNSET CHEERS · Naomi Chen · Flyer</p>
-            <p>Daily photos posted to <a href="https://twitter.com/naomi_chen_">@naomi_chen_</a></p>
-        </footer>
+  <header class="header">
+    <a href="../index.html" class="logo">SUNSET CHEERS</a>
+    <nav>
+      <a href="../index.html" class="active">Team</a>
+      <a href="#story">Story</a>
+      <a href="#school">School</a>
+      <a href="#about">About</a>
+      <a href="#twitter">Twitter</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <img src="images/09.png" alt="Naomi Chen — base identity photo" />
+    <div class="overlay">
+      <div class="name">Naomi Chen</div>
+      <div class="subtitle">Flyer · SUNSET CHEERS · Vancouver, BC (Chinese immigrant parents)</div>
     </div>
+  </div>
+
+  <section class="story-section" id="story">
+    <div class="story-card">
+      <h2>Background</h2>
+      <p>Naomi Chen was born in Vancouver to Chinese immigrant parents from Shenzhen. She works IT support from home and she plays Valorant constantly — the one who posts gaming clips between practice. She's twenty-four, the flyer with the long straight black hair, and she's the one who replies with memes. <em>Twenty-four, and she's the one who replies with memes.</em></p>
+    </div>
+  </section>
+
+  <section class="story-section" id="school">
+    <div class="story-card">
+      <h2>School & Accomplishments</h2>
+      <p>Graduated from <strong>Vancouver Tech</strong>, then took an IT course at a local college while working support from home. She's the one who's studying to be a network admin. <strong>Accomplishments:</strong> state qualifier · IT support since 2022 · the team's gaming clips · the one who replies with memes · Valorant ranked since high school.</p>
+    </div>
+  </section>
+
+  <section class="story-section" id="cheer">
+    <div class="story-card">
+      <h2>On the Team</h2>
+      <p>Flyer — the one who gets lifted and released. Naomi's job is the release: the corner twist, the clean landing, the moment the team exhales. <strong>Role:</strong> Flyer. <strong>Signature move:</strong> the corner release that lands like a katana.</p>
+    </div>
+  </section>
+
+  <div class="about" id="about">
+    <h2>Details</h2>
+    <div class="detail"><span class="label">Age</span><span class="value">24</span></div>
+    <div class="detail"><span class="label">Origin</span><span class="value">Vancouver, BC (Chinese immigrant parents)</span></div>
+    <div class="detail"><span class="label">Ethnicity</span><span class="value">Chinese-Canadian</span></div>
+    <div class="detail"><span class="label">Role</span><span class="value">Flyer</span></div>
+    <div class="detail"><span class="label">Height</span><span class="value">5'4"</span></div>
+    <div class="detail"><span class="label">Build</span><span class="value">slim, slightly short</span></div>
+    <div class="detail"><span class="label">Hair</span><span class="value">Long straight black hair with side part</span></div>
+    <div class="detail"><span class="label">Eyes</span><span class="value">monolid eyes</span></div>
+    <div class="detail"><span class="label">Skin</span><span class="value">pale yellow skin</span></div>
+    <div class="detail"><span class="label">Favorite color</span><span class="value">slate</span></div>
+  </div>
+
+  <div class="twitter-section" id="twitter">
+    <h2>Twitter</h2>
+    <div class="tweet-card">
+      <div class="tweet-header">
+        <div class="tweet-avatar">N</div>
+        <div>
+          <div class="tweet-name">Naomi Chen</div>
+          <div class="tweet-handle">@@naomi_chen_</div>
+        </div>
+      </div>
+      <div class="tweet-text">
+        The gamer — replies with memes — Flyer at Sunset Cheers. Follow for daily posts, replies, and practice clips.
+      </div>
+      <div class="tweet-actions">
+        <span>Reply</span>
+        <span>Retweet</span>
+        <span>Like</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <h2>Photos</h2>
+    <div class="gallery-grid">
+      <div class="photo">01</div>
+      <div class="photo">02</div>
+      <div class="photo">03</div>
+      <div class="photo">04</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Sunset Cheers · Naomi Chen · #09 of 20 · <a href="../index.html" style="color:#6348a8;text-decoration:none;">Team Hub</a></p>
+  </footer>
 </body>
 </html>
