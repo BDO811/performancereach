@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harper McKenzie — SUNSET CHEERS</title>
+    <meta name="description" content="Harper McKenzie — Base on SUNSET CHEERS. Charleston, SC. Anglo-American (Scots-Irish).">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0f0f0f;
+            --card: #1a1a1a;
+            --fg: #f0f0f0;
+            --muted: #888;
+            --accent: #c8a45e;
+            --border: #2a2a2a;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+        header .subtitle {
+            color: var(--muted);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        header .origin {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .hero {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero .placeholder {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .gallery .photo {
+            aspect-ratio: 3/4;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+        .about {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .about h2 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .about p {
+            color: var(--fg);
+            margin-bottom: 0.75rem;
+        }
+        .about .detail {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .about .detail:last-child { border-bottom: none; }
+        .about .detail .label { color: var(--muted); }
+        .about .detail .value { color: var(--fg); font-weight: 500; }
+        .twitter-section {
+            margin: 2rem 0;
+        }
+        .twitter-section h2 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+        .twitter-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--fg);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .twitter-link:hover {
+            border-color: var(--accent);
+        }
+        footer {
+            text-align: center;
+            padding: 3rem 0 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Harper McKenzie</h1>
+            <div class="subtitle">Base · SUNSET CHEERS</div>
+            <div class="origin">Charleston, SC</div>
+        </header>
+        
+        <div class="hero">
+            <img src="images/12.png" alt="Harper McKenzie" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">
+        </div>
+        
+        <div class="gallery">
+            <div class="photo">[Photo 2 — practice]</div>
+            <div class="photo">[Photo 3 — outing]</div>
+            <div class="photo">[Photo 4 — gym]</div>
+            <div class="photo">[Photo 5 — casual]</div>
+        </div>
+        
+        <div class="about">
+            <h2>About</h2>
+            <p>Charleston old money adjacent. Daddy's a real estate developer. Preppy but not mean about it. The polite one who says thank you. Favorite color: navy.</p>
+            <div class="detail"><span class="label">Age</span><span class="value">23</span></div>
+            <div class="detail"><span class="label">Origin</span><span class="value">Charleston, SC</span></div>
+            <div class="detail"><span class="label">Ethnicity</span><span class="value">Anglo-American (Scots-Irish)</span></div>
+            <div class="detail"><span class="label">Role</span><span class="value">Base</span></div>
+            <div class="detail"><span class="label">Height</span><span class="value">5'7"</span></div>
+            <div class="detail"><span class="label">Build</span><span class="value">lean but strong, swimmer's back</span></div>
+            <div class="detail"><span class="label">Hair</span><span class="value">Auburn strawberry-blonde wavy hair</span></div>
+            <div class="detail"><span class="label">Eyes</span><span class="value"> green eyes</span></div>
+            <div class="detail"><span class="label">Skin</span><span class="value"> pale skin with heavy freckles</span></div>
+        </div>
+        
+        <div class="twitter-section">
+            <h2>Twitter</h2>
+            <a href="https://twitter.com/harper_mckenzie" class="twitter-link" target="_blank" rel="noopener">
+                @harper_mckenzie
+            </a>
+        </div>
+        
+        <footer>
+            <p>SUNSET CHEERS · Harper McKenzie · Base</p>
+            <p>Daily photos posted to <a href="https://twitter.com/harper_mckenzie">@harper_mckenzie</a></p>
+        </footer>
+    </div>
+</body>
+</html>

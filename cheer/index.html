@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunset Cheers — The Team Hub</title>
+  <meta name="description" content="Sunset Cheers college cheerleading team — 20 women, 20 sites, one captain.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0b0e; --ink:#f3f1ec; --muted:#8b8896; --accent:#c9a24b; --card:#141419; --border:#26262d; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'Manrope',sans-serif; line-height:1.6; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+    a { color:inherit; text-decoration:none; }
+    .hero { padding:90px 0 60px; text-align:center; }
+    .hero .kicker { color:var(--accent); font-size:0.8rem; letter-spacing:0.3em; text-transform:uppercase; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,6vw,4.5rem); font-weight:600; line-height:1.05; margin:14px 0; }
+    .hero h1 .amp { color:var(--accent); font-style:italic; }
+    .hero p { color:var(--muted); max-width:640px; margin:0 auto; font-size:1.05rem; }
+    .captain-card { margin:40px auto 0; max-width:760px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; display:flex; gap:28px; align-items:center; }
+    .captain-card img { width:200px; height:266px; object-fit:cover; border-radius:12px; }
+    .captain-card h2 { font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:600; }
+    .captain-card .role { color:var(--accent); font-size:0.78rem; letter-spacing:0.2em; text-transform:uppercase; margin:4px 0 12px; }
+    .captain-card p { color:var(--muted); font-size:0.95rem; }
+    .captain-card .links { margin-top:16px; display:flex; gap:12px; }
+    .btn { display:inline-block; padding:10px 20px; border-radius:8px; font-size:0.85rem; font-weight:600; }
+    .btn.primary { background:var(--accent); color:#1a1a1a; }
+    .btn.ghost { border:1px solid var(--border); color:var(--ink); }
+    .section-title { text-align:center; margin:70px 0 40px; }
+    .section-title h2 { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:600; }
+    .section-title p { color:var(--muted); margin-top:6px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+    .tile { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:transform .2s, border-color .2s; }
+    .tile:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .tile img { width:100%; height:230px; object-fit:cover; }
+    .tile .body { padding:16px 18px 20px; }
+    .tile .num { color:var(--accent); font-size:0.72rem; letter-spacing:0.2em; }
+    .tile h3 { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-weight:600; margin:2px 0; }
+    .tile .role { color:var(--muted); font-size:0.8rem; }
+    .tile .origin { color:var(--muted); font-size:0.78rem; margin-top:6px; }
+    .tile .go { display:inline-block; margin-top:12px; font-size:0.8rem; color:var(--accent); }
+    footer { text-align:center; padding:60px 0 40px; color:var(--muted); font-size:0.85rem; }
+    @media (max-width:680px){ .captain-card { flex-direction:column; } .captain-card img { width:100%; height:auto; max-height:320px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Sunset Cheers · Captain Maya Reyes</div>
+      <h1>The Team <span class="amp">&</span> the Twenty</h1>
+      <p>Twenty women, twenty different backgrounds, twenty different looks — one cheerleading team. The captain's site links to every girl's site, her Twitter, and the daily photo feed.</p>
+      <div class="captain-card">
+        <img src="images/base_01_maya_reyes.png" alt="Maya Reyes">
+        <div>
+          <h2>Maya Reyes</h2>
+          <div class="role">Team Captain · Base</div>
+          <p>24-year-old Mexican-American captain. Leads the Sunset Cheers on the floor and runs the team's daily photo feed. Start here, then meet the other nineteen.</p>
+          <div class="links">
+            <a class="btn primary" href="./01_maya_reyes/index.html">My Site</a>
+            <a class="btn ghost" href="./01_maya_reyes/index.html#twitter">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <h2>The Twenty</h2>
+      <p>Every girl on the team has her own site. Click through to meet her.</p>
+    </div>
+    <div class="wrap">
+      <div class="grid">
+                <a class="tile" href="./01_maya_reyes/index.html">
+          <img src="images/base_01_maya_reyes.png" alt="Maya Reyes">
+          <div class="body">
+            <div class="num">#01</div>
+            <h3>Maya Reyes</h3>
+            <div class="role">Captain / Base</div>
+            <div class="origin">Tampa, FL</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./02_kayla_engstrom/index.html">
+          <img src="images/base_02.png" alt="Kayla Engström">
+          <div class="body">
+            <div class="num">#02</div>
+            <h3>Kayla Engström</h3>
+            <div class="role">Flyer / Top</div>
+            <div class="origin">Minneapolis, MN</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./03_aaliyah_brooks/index.html">
+          <img src="images/base_03.png" alt="Aaliyah Brooks">
+          <div class="body">
+            <div class="num">#03</div>
+            <h3>Aaliyah Brooks</h3>
+            <div class="role">Base</div>
+            <div class="origin">Atlanta, GA</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./04_yuki_tanaka/index.html">
+          <img src="images/base_04.png" alt="Yuki Tanaka">
+          <div class="body">
+            <div class="num">#04</div>
+            <h3>Yuki Tanaka</h3>
+            <div class="role">Flyer</div>
+            <div class="origin">Los Angeles, CA (born Osaka, Japan)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./05_priya_venkatesh/index.html">
+          <img src="images/base_05.png" alt="Priya Venkatesh">
+          <div class="body">
+            <div class="num">#05</div>
+            <h3>Priya Venkatesh</h3>
+            <div class="role">Base</div>
+            <div class="origin">Edison, NJ (Indian-American parents)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./06_camila_okafor/index.html">
+          <img src="images/base_06.png" alt="Camila Okafor">
+          <div class="body">
+            <div class="num">#06</div>
+            <h3>Camila Okafor</h3>
+            <div class="role">Center</div>
+            <div class="origin">Houston, TX (Nigerian mother, Brazilian </div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./07_sofia_lindqvist/index.html">
+          <img src="images/base_07.png" alt="Sofia Lindqvist">
+          <div class="body">
+            <div class="num">#07</div>
+            <h3>Sofia Lindqvist</h3>
+            <div class="role">Flyer / Stunt</div>
+            <div class="origin">Stockholm, Sweden (trained in Miami)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./08_renata_fuentes/index.html">
+          <img src="images/base_08.png" alt="Renata Fuentes">
+          <div class="body">
+            <div class="num">#08</div>
+            <h3>Renata Fuentes</h3>
+            <div class="role">Base</div>
+            <div class="origin">Miami, FL (Cuban mother, Colombian fathe</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./09_naomi_chen/index.html">
+          <img src="images/base_09.png" alt="Naomi Chen">
+          <div class="body">
+            <div class="num">#09</div>
+            <h3>Naomi Chen</h3>
+            <div class="role">Flyer</div>
+            <div class="origin">Vancouver, BC (Chinese immigrant parents</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./10_valentina_rojas/index.html">
+          <img src="images/base_10.png" alt="Valentina Rojas">
+          <div class="body">
+            <div class="num">#10</div>
+            <h3>Valentina Rojas</h3>
+            <div class="role">Base</div>
+            <div class="origin">Bogotá, Colombia</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./11_amara_diallo/index.html">
+          <img src="images/base_11.png" alt="Amara Diallo">
+          <div class="body">
+            <div class="num">#11</div>
+            <h3>Amara Diallo</h3>
+            <div class="role">Flyer / Top</div>
+            <div class="origin">Brooklyn, NY (Senegalese mother, Guinean</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./12_harper_mckenzie/index.html">
+          <img src="images/base_12.png" alt="Harper McKenzie">
+          <div class="body">
+            <div class="num">#12</div>
+            <h3>Harper McKenzie</h3>
+            <div class="role">Base</div>
+            <div class="origin">Charleston, SC</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./13_leila_haddad/index.html">
+          <img src="images/base_13.png" alt="Leila Haddad">
+          <div class="body">
+            <div class="num">#13</div>
+            <h3>Leila Haddad</h3>
+            <div class="role">Base</div>
+            <div class="origin">Dearborn, MI (Lebanese parents)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./14_ingrid_solis/index.html">
+          <img src="images/base_14.png" alt="Ingrid SolÍS">
+          <div class="body">
+            <div class="num">#14</div>
+            <h3>Ingrid SolÍS</h3>
+            <div class="role">Flyer</div>
+            <div class="origin">Mexico City, MX</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./15_zoe_park/index.html">
+          <img src="images/base_15.png" alt="Zoe Park">
+          <div class="body">
+            <div class="num">#15</div>
+            <h3>Zoe Park</h3>
+            <div class="role">Flyer / Stunt</div>
+            <div class="origin">Seoul, KR (immigrated to Chicago)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./16_thandiwe_mokoena/index.html">
+          <img src="images/base_16.png" alt="Thandiwe Mokoena">
+          <div class="body">
+            <div class="num">#16</div>
+            <h3>Thandiwe Mokoena</h3>
+            <div class="role">Base / Stunt</div>
+            <div class="origin">Johannesburg, SA (trained in Dallas)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./17_marina_petrova/index.html">
+          <img src="images/base_17.png" alt="Marina Petrova">
+          <div class="body">
+            <div class="num">#17</div>
+            <h3>Marina Petrova</h3>
+            <div class="role">Flyer</div>
+            <div class="origin">Kyiv, Ukraine (immigrated to Brighton, M</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./18_rosalind_osei/index.html">
+          <img src="images/base_18.png" alt="Rosalind Osei">
+          <div class="body">
+            <div class="num">#18</div>
+            <h3>Rosalind Osei</h3>
+            <div class="role">Base</div>
+            <div class="origin">Accra, Ghana (raised in Atlanta)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./19_esme_delacroix/index.html">
+          <img src="images/base_19.png" alt="Esme Delacroix">
+          <div class="body">
+            <div class="num">#19</div>
+            <h3>Esme Delacroix</h3>
+            <div class="role">Flyer / Top</div>
+            <div class="origin">New Orleans, LA (French-Creole mother, H</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+        <a class="tile" href="./20_lena_brandt/index.html">
+          <img src="images/base_20.png" alt="Lena Brandt">
+          <div class="body">
+            <div class="num">#20</div>
+            <h3>Lena Brandt</h3>
+            <div class="role">Base / Stunt</div>
+            <div class="origin">Hamburg, Germany (trained in Phoenix)</div>
+            <span class="go">Visit her site →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Sunset Cheers · eighthofadventures.com · 20 women, 20 sites, one captain.</div>
+  </footer>
+</body>
+</html>
