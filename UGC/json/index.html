@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JSON Creator · Athem Ventures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..700&family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0e0d0c; --bg2:#121110; --fg:#f7f5f2; --fg2:#c7c1b8; --fg3:#8f887e;
+ --border:#26231f; --border2:#343029; --accent:#33a2a6;
+ --serif:"Funnel Display","Arial",sans-serif; --mono:"JetBrains Mono",monospace;
+ --sans:"Funnel Display","Arial",sans-serif;
+ --pad:14px; --pad2:22px; --pad3:34px; --rad:8px;
+ --c-accent:oklch(64.6% .1222 201.34); --c-accent2:oklch(72.9% .1632 201.34);
+ --c-accent-bg:oklch(52.5% .0623 201.34); --c-accent-light:oklch(86.4% .0972 201.34);
+ --c-accent2-bg:oklch(33.2% .0832 122.83); --c-accent2-light:oklch(77.7% .0733 122.83);
+ --c-blue:oklch(62.3% .2143 259.72); --c-blue-bg:oklch(33.7% .095 259.42);
+ --c-red:oklch(63.68% .2078 25.37); --c-red-bg:oklch(34.4% .0871 25.23);
+ --c-orange:oklch(70.49% .1815 63.9); --c-orange-bg:oklch(34.2% .0535 65.14);
+ --c-white:oklch(94.5% .013 106.3); --c-gray:oklch(52.5% .0116 58.24);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2)}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1}
+h2{font-size:19px;margin:0 0 8px}
+h4{font-size:14px}
+p{margin:0 0 12px;color:var(--fg2);font-size:13.5px;line-height:1.55}
+.mono{font-family:var(--mono);font-size:12px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.5;margin:0;white-space:pre;overflow:auto;color:var(--fg)}
+::-webkit-scrollbar{height:8px;width:8px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px}
+.top{display:flex;align-items:center;gap:14px;padding:10px var(--pad2);border-bottom:1px solid var(--border);background:var(--bg2);flex-wrap:wrap}
+.crumb{font-family:var(--mono);font-size:11.5px;color:var(--fg3);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.crumb b{color:var(--fg2);font-weight:500}
+.crumb .sep{color:var(--fg3)}
+.top .title{font-family:var(--serif);font-weight:600;font-size:14px;white-space:nowrap}
+.top .pill{margin-left:auto;display:inline-flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--border2);border-radius:999px;background:var(--bg);color:var(--fg3);white-space:nowrap}
+.top .pill b{color:var(--fg2);font-weight:500}
+body{padding-bottom:40px}
+.layout{display:flex;min-height:calc(100vh - 44px)}
+#main{flex:1;min-width:0;padding:var(--pad3) var(--pad3) 60px}
+#nav{display:flex;flex-wrap:wrap;gap:8px;padding:var(--pad) var(--pad2);border-top:1px solid var(--border);background:var(--bg2);align-items:center}
+#nav .navitem{font-family:var(--mono);font-size:11.5px;color:var(--fg2);border:1px solid var(--border2);background:var(--bg);padding:6px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+#nav .navitem.active{color:var(--fg);border-color:var(--accent);background:var(--bg2)}
+#nav .navitem .n{color:var(--fg3);font-family:var(--mono);font-size:10px}
+#nav .navitem.active .n{color:var(--accent2)}
+.step h1{margin-bottom:10px}
+.step h2{margin-top:26px}
+.lede{font-size:14.5px;color:var(--fg2);line-height:1.55}
+.hint{font-size:12.5px;color:var(--fg3);line-height:1.5}
+label.f{display:block;font-family:var(--mono);font-size:11px;color:var(--fg3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+input[type=text],select{width:100%;font-family:var(--sans);font-size:13px;color:var(--fg);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rad);padding:9px 11px;outline:none}
+input[type=text]:focus,select:focus{border-color:var(--accent)}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+.grid.four{grid-template-columns:1fr 1fr 1fr 1fr}
+@media(max-width:900px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.b{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--fg);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rad);padding:9px 14px;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.b:hover{border-color:var(--accent)}
+.b.primary{background:var(--accent);border-color:var(--accent);color:oklch(20% .03 201)}
+.b.primary:hover{background:var(--accent2);border-color:var(--accent2)}
+.b.sm{font-size:12px;padding:6px 10px}
+.b:disabled{opacity:.5;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--sans);font-size:12.5px;color:var(--fg2);border:1px solid var(--border2);background:var(--bg2);border-radius:999px;padding:7px 13px;cursor:pointer;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--accent)}
+.chip.active{color:var(--fg);border-color:var(--accent);background:var(--c-accent-bg)}
+.chip.active .dot{display:inline-block}
+.chip .dot{width:5px;height:5px;border-radius:50%;background:var(--accent2);display:none;margin-right:6px}
+.pcard{border:1px solid var(--border2);border-radius:var(--rad);background:var(--bg2);overflow:hidden}
+.pcard .phead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 12px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.pcard .ptitle{font-family:var(--sans);font-weight:600;font-size:13px}
+.pcard .pmeta{font-family:var(--mono);font-size:10.5px;color:var(--fg3);text-align:right;white-space:nowrap}
+.pcard pre{padding:12px;max-height:420px}
+.pcard .pbtns{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--border);background:var(--bg)}
+.pcard .pbtns .b{font-size:12px}
+.card{border:1px solid var(--border2);border-radius:var(--rad);background:var(--bg2);padding:14px}
+.card h4{margin-bottom:6px}
+.card .meta{font-family:var(--mono);font-size:10.5px;color:var(--fg3);margin-bottom:10px;line-height:1.4}
+.badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--fg3);border:1px solid var(--border2);border-radius:999px;padding:3px 9px}
+.badge b{color:var(--fg2);font-weight:500}
+.preset{border:1px solid var(--border2);border-radius:var(--rad);background:var(--bg2);padding:12px 14px;cursor:pointer;transition:border-color .15s}
+.preset:hover{border-color:var(--accent)}
+.preset.active{border-color:var(--accent);background:var(--c-accent-bg)}
+.preset h4{font-size:13.5px;margin-bottom:4px}
+.preset .meta{font-family:var(--mono);font-size:10px;color:var(--fg3);line-height:1.35}
+.dyn{margin-top:14px}
+hr{border:none;border-top:1px solid var(--border);margin:24px 0}
+table.t{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.5px}
+table.t th{text-align:left;font-family:var(--mono);font-size:10.5px;color:var(--fg3);text-transform:uppercase;letter-spacing:.04em;padding:7px 10px;border-bottom:1px solid var(--border)}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--fg2);vertical-align:top}
+table.t td.mono{font-family:var(--mono);font-size:11.5px}
+@media(max-width:900px){.layout{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="crumb"><b>Athem Ventures</b><span class="sep">/</span> UGC <span class="sep">/</span> <b>JSON Creator</b></div>
+ <div class="title">JSON Creator</div>
+ <div class="pill">Scene · Face · Hair · Style <b>· v1</b></div>
+</header>
+<div class="layout">
+ <main id="main"></main>
+ <nav id="nav"></nav>
+</div>
+<script>
+/* ============================ CONSTANTS ============================ */
+const LS = "athem_ugc_json_creator_v1";
+const ENGINE_URL = "../index.html";
+const ENGINE_LS = "athem_ugc_engine_v1";
+
+const TABS = [
+ {id:"scene", label:"Scene"},
+ {id:"face",  label:"Face"},
+ {id:"hair",  label:"Hair"},
+ {id:"style", label:"Style"}
+];
+
+const SHOT = [
+ {id:"studio-casting", label:"Studio casting"},
+ {id:"car-selfie",     label:"Car selfie"},
+ {id:"bedroom",        label:"Bedroom"},
+ {id:"cafe",           label:"Café"},
+ {id:"beach",          label:"Beach"},
+ {id:"airport",        label:"Airport"}
+];
+
+const FORMAT = [
+ {id:"9:16", label:"9:16"},
+ {id:"4:5",  label:"4:5"}
+];
+
+const GENDER = [
+ {id:"woman", label:"Woman"},
+ {id:"man",   label:"Man"}
+];
+
+const FACES = [
+ {id:"oval",  label:"Oval"},
+ {id:"heart", label:"Heart"},
+ {id:"round", label:"Round"},
+ {id:"square",label:"Square"},
+ {id:"long",  label:"Long"}
+];
+
+const EYES = [
+ {id:"brown", label:"Brown"},
+ {id:"hazel", label:"Hazel"},
+ {id:"green", label:"Green"},
+ {id:"blue",  label:"Blue"},
+ {id:"amber", label:"Amber"}
+];
+
+const HAIRC = [
+ {id:"brown", label:"Brown"},
+ {id:"black", label:"Black"},
+ {id:"blonde",label:"Blonde"},
+ {id:"red",   label:"Red"},
+ {id:"pink",  label:"Pink"},
+ {id:"gray",  label:"Gray"}
+];
+
+const HAIRS = [
+ {id:"long",     label:"Long"},
+ {id:"bob",      label:"Bob"},
+ {id:"layers",   label:"Layers"},
+ {id:"bun",      label:"Bun"},
+ {id:"ponytail", label:"Ponytail"},
+ {id:"wavy",     label:"Wavy"},
+ {id:"short",    label:"Short"},
+ {id:"curly",    label:"Curly"}
+];
+
+const MARKS = [
+ {id:"freckles",     label:"Freckles"},
+ {id:"cheek-mole",   label:"Cheek mole"},
+ {id:"nose-ring",    label:"Nose ring"},
+ {id:"arm-tattoo",   label:"Arm tattoo"},
+ {id:"dimples",      label:"Dimples"}
+];
+
+const OUTFIT = [
+ {id:"white-tee",     label:"White tee"},
+ {id:"hoodie",        label:"Hoodie"},
+ {id:"knit",          label:"Knit"},
+ {id:"linen-shirt",   label:"Linen shirt"},
+ {id:"leather-jacket",label:"Leather jacket"},
+ {id:"sporty",        label:"Sporty"}
+];
+
+const SKIN = [
+ {id:"fair",    label:"Fair"},
+ {id:"light",   label:"Light"},
+ {id:"medium",  label:"Medium"},
+ {id:"olive",   label:"Olive"},
+ {id:"tan",     label:"Tan"},
+ {id:"deep",    label:"Deep"},
+ {id:"brown",   label:"Brown"}
+];
+
+const NEG = [
+ "extra fingers", "disfigured", "distorted", "noisy", "static frame",
+ "flickering", "watermark", "logo", "text", "subtitles",
+ "plastic skin", "waxy skin", "beauty filter", "cinematic color grading",
+ "low contrast", "overexposed", "static", "blurry details", "artwork",
+ "painting", "still", "gray", "worst quality", "low quality", "jpeg compression residue", "ugly", "incomplete"
+];
+
+/* ============================ STATE ============================ */
+let S = {
+ tab:"scene",
+ shot:"studio-casting",
+ format:"9:16",
+ gender:"woman",
+ face:"oval",
+ eyes:"brown",
+ hairColor:"brown",
+ hairStyle:"long",
+ marks:[],
+ outfit:"white-tee",
+ skin:"medium",
+ age:"25",
+ name:""
+};
+function loadS(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s) S = Object.assign(S, s); }catch(e){} }
+function saveS(){ localStorage.setItem(LS, JSON.stringify(S)); }
+
+/* ============================ JSON BUILD ============================ */
+function buildJSON(){
+ const j = {
+  output:{
+   aspect_ratio: S.format,
+   orientation:"vertical"
+  },
+  environment:{
+   location: locText(S.shot)
+  },
+  subject:{
+   gender: S.gender === "woman" ? "female" : "male",
+   age: parseInt(S.age) || 25,
+   face:{ shape: S.face },
+   eyes: S.eyes,
+   hair:{ color: S.hairColor, style: S.hairStyle },
+   marks: S.marks.slice(),
+   skin: S.skin,
+   outfit: outfitText(S.outfit)
+  },
+  negative_prompt: NEG.join(", ")
+ };
+ if(S.name) j.subject.name = S.name;
+ return j;
+}
+
+function locText(shot){
+ switch(shot){
+  case "studio-casting": return "photo studio · plain white background · soft even light";
+  case "car-selfie":     return "parked car · panoramic sunroof open · afternoon sun";
+  case "bedroom":        return "lived-in bedroom · unmade bed · window light";
+  case "cafe":           return "café corner table · warm window light";
+  case "beach":          return "beach kiosk · golden-hour sun";
+  case "airport":        return "airport terminal · overhead lights";
+ }
+ return "photo studio · plain white background · soft even light";
+}
+
+function outfitText(o){
+ switch(o){
+  case "white-tee":     return "oversized white t-shirt";
+  case "hoodie":        return "gray hoodie";
+  case "knit":          return "ribbed knit sweater";
+  case "linen-shirt":   return "linen shirt";
+  case "leather-jacket":return "leather jacket";
+  case "sporty":        return "sporty set";
+ }
+ return "oversized white t-shirt";
+}
+
+/* ============================ PRESETS (the 7 APPX JSON prompts) ============================ */
+const APPX = {
+ "studioCasting": "{\n \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"orientation\":\"vertical\",\"format\":\"authentic unretouched smartphone photograph\"},\n \"subject\": {\"gender\":\"female\",\"age\":25,\"appearance\":{\n  \"face\":{\"shape\":\"soft oval face with a slightly heart-shaped silhouette\",\"cheekbones\":\"naturally defined moderately high cheekbones\",\"jawline\":\"smooth narrow feminine jawline\",\"nose\":\"small delicate straight nose with a softly rounded tip\",\"proportions\":\"balanced compact facial proportions with subtle natural asymmetry\"},\n  \"hair\":{\"color\":\"deep dark chocolate brown\",\"style\":\"casual loosely tied updo with a center part\",\"details\":\"hair kept clear of the eyes and mouth so the whole face is readable\",\"texture\":\"natural individual hair strands, subtle flyaways, realistic shine, slightly messy appearance\"},\n  \"eyes\":{\"color\":\"dark brown\",\"shape\":\"slightly elongated almond-shaped eyes\",\"expression\":\"relaxed half-lidded gaze directed toward the camera\",\"eyeliner\":\"thin black winged eyeliner\"},\n  \"lips\":{\"shape\":\"full naturally plump lips, softly defined Cupid's bow\",\"color\":\"muted warm pinkish brown\",\"finish\":\"subtle transparent lip gloss\",\"texture\":\"visible natural vertical lip lines\"},\n  \"skin\":{\"tone\":\"warm light olive complexion\",\"texture\":\"authentic human skin with visible fine pores, subtle facial peach fuzz, natural microtexture and minor imperfections\",\"details\":\"slight redness around the nose, naturally uneven pigmentation, subtle under-eye texture\",\"retouching\":\"absolutely no beauty filters, no digital skin retouching\"}}},\n \"outfit\": {\"top\":\"plain fitted white cotton tank top\",\"bottom\":\"plain light blue denim jeans\",\"shoes\":\"simple white sneakers\",\"accessories\":\"none\"},\n \"pose\": {\"position\":\"standing, full body visible from head to shoes\",\"posture\":\"neutral and relaxed, weight even on both feet\",\"arms\":\"resting naturally at her sides\",\"head\":\"straight, facing the camera\",\"gaze\":\"looking directly into the camera with a calm neutral expression\"},\n \"environment\": {\"location\":\"photo studio\",\"background\":\"seamless plain white background\",\"props\":\"none\"},\n \"lighting\": {\"type\":\"soft even studio light\",\"direction\":\"frontal, wide and diffused\",\"shadows\":\"one faint soft shadow under her feet\",\"restrictions\":\"no dramatic shadows, no colored light, no rim light\"},\n \"camera\": {\"device\":\"ordinary smartphone camera\",\"lens\":\"50mm equivalent\",\"angle\":\"straight on at chest height\",\"framing\":\"full body, centered, small margin above the head and below the feet\",\"noise\":\"subtle authentic digital sensor noise\"},\n \"photographic_style\": {\"genre\":\"casting photo for a character reference\",\"realism\":\"indistinguishable from an ordinary real-life photograph\",\"beauty_filter\":false,\"skin_smoothing\":false,\"artificial_hdr\":false},\n \"negative_prompt\": [\"plastic skin\",\"waxy skin\",\"AI beauty filter\",\"airbrushed skin\",\"perfect facial symmetry\",\"generic AI influencer face\",\"doll-like appearance\",\"oversized lips\",\"exaggerated bust\",\"extra fingers\",\"malformed hands\",\"cinematic color grading\",\"excessive background blur\",\"3D render\",\"CGI\",\"watermark\",\"text\",\"room\",\"furniture\",\"props\",\"cropped feet\"]\n}",
+ "orangeSeats": "{\n \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"orientation\":\"vertical\",\"format\":\"authentic unretouched smartphone photograph\"},\n \"subject\": {\"gender\":\"female\",\"age\":25,\"appearance\":{\n  \"face\":{\"shape\":\"soft oval face with a slightly heart-shaped silhouette\",\"cheekbones\":\"naturally defined moderately high cheekbones\",\"jawline\":\"smooth narrow feminine jawline\",\"nose\":\"small delicate straight nose with a softly rounded tip\",\"proportions\":\"balanced compact facial proportions with subtle natural asymmetry\"},\n  \"hair\":{\"color\":\"deep dark chocolate brown\",\"style\":\"casual loosely tied updo with a center part\",\"details\":\"long loose strands framing both sides of the face, one prominent curved strand falling across the cheek and lips\",\"texture\":\"natural individual hair strands, subtle flyaways, realistic shine, slightly messy appearance\"},\n  \"eyes\":{\"color\":\"dark brown\",\"shape\":\"slightly elongated almond-shaped eyes\",\"expression\":\"relaxed half-lidded gaze directed toward the camera\",\"eyeliner\":\"thin black winged eyeliner\"},\n  \"lips\":{\"shape\":\"full naturally plump lips, softly defined Cupid's bow\",\"color\":\"muted warm pinkish brown\",\"finish\":\"subtle transparent lip gloss\",\"texture\":\"visible natural vertical lip lines\"},\n  \"skin\":{\"tone\":\"warm light olive complexion\",\"texture\":\"authentic human skin with visible fine pores, subtle facial peach fuzz, natural microtexture and minor imperfections\",\"details\":\"slight redness around the nose, naturally uneven pigmentation, subtle under-eye texture\",\"retouching\":\"absolutely no beauty filters, no digital skin retouching\"}}},\n \"outfit\": {\"top\":\"fitted white cotton camisole with thin shoulder straps\",\"bottom\":\"light blue denim jeans\",\"accessories\":\"medium-sized thin metallic hoop earrings\",\"nails\":\"long almond-shaped glossy bright red nails\"},\n \"pose\": {\"position\":\"sitting in the driver's seat of a parked car\",\"posture\":\"casual relaxed forward lean toward the steering wheel\",\"arms\":\"one arm extending across the foreground resting on the steering wheel, the other hand resting on the upper arm\",\"head\":\"slightly tilted head with chin subtly lowered\",\"gaze\":\"looking toward the camera with relaxed eyes\"},\n \"environment\": {\"location\":\"inside a modern sporty compact car\",\"seats\":\"dark charcoal gray fabric seats with bright orange inserts\",\"roof\":\"large panoramic glass sunroof\",\"exterior\":\"blue sky with white clouds, ordinary urban overpass visible through the windows, no luxury commercial atmosphere\"},\n \"lighting\": {\"type\":\"authentic natural afternoon sunlight\",\"direction\":\"sunlight entering diagonally through the side window and panoramic roof\",\"shadows\":\"naturally uneven shadows across the face, arms and car interior\",\"restrictions\":\"no studio lighting, no artificial rim light, no cinematic glow\"},\n \"camera\": {\"device\":\"ordinary smartphone camera\",\"lens\":\"26mm equivalent wide-angle lens\",\"angle\":\"slightly low close-range camera angle\",\"framing\":\"medium close-up showing the face, upper body, arms, steering wheel and car interior\",\"noise\":\"subtle authentic digital sensor noise\",\"exposure\":\"slightly imperfect automatic smartphone exposure\"},\n \"photographic_style\": {\"genre\":\"casual candid social media photography\",\"realism\":\"indistinguishable from an ordinary real-life photograph\",\"beauty_filter\":false,\"skin_smoothing\":false,\"artificial_hdr\":false},\n \"negative_prompt\": [\"plastic skin\",\"waxy skin\",\"AI beauty filter\",\"airbrushed skin\",\"perfect facial symmetry\",\"generic AI influencer face\",\"doll-like appearance\",\"oversized lips\",\"exaggerated bust\",\"extra fingers\",\"malformed hands\",\"studio photography\",\"cinematic color grading\",\"excessive background blur\",\"3D render\",\"CGI\",\"watermark\",\"text\"]\n}",
+ "redSeats": "{\n \"resolution\": \"1080x1920\",\"aspect_ratio\": \"9:16\",\n \"photography_style\": \"Authentic casual unedited iPhone selfie taken inside a parked luxury car, ordinary personal camera roll photograph, spontaneous and naturally imperfect\",\n \"subject\": {\"age\":24,\"gender\":\"female\",\"appearance\":\"Exceptionally pretty young adult woman with delicate Southern European facial features, soft feminine beauty, youthful adult appearance, naturally warm light beige complexion\",\n  \"face\":{\"shape\":\"Compact soft oval face with subtle heart-shaped proportions\",\"proportions\":\"Slightly wider upper cheeks, shorter lower facial third, delicate narrow jaw\",\"cheeks\":\"Soft naturally rounded cheeks with subtle fullness and warm peach blush\",\"jawline\":\"Smooth, petite, gently narrowing without angular definition\",\"chin\":\"Small delicate softly rounded chin\",\"expression\":\"Soft serious expression, slightly playful natural pout, relaxed eyes, quietly confident\",\"head_position\":\"Head tilted approximately 14 degrees toward the right side of the image, face slightly rotated, chin gently lowered\"},\n  \"eyes\":{\"shape\":\"Medium-large feminine almond-shaped eyes with a softly rounded central opening and subtly elongated outer corners\",\"color\":\"Rich dark chocolate brown\",\"iris\":\"Large natural brown irises with realistic radial details\",\"eyelids\":\"Delicate visible eyelid folds\",\"gaze\":\"Looking directly into the smartphone camera with soft slightly curious eyes\",\"eye_opening\":\"Naturally open and expressive, relaxed lower eyelids\",\"catchlights\":\"Small realistic daylight window reflections\",\"sclera\":\"Natural ivory white\"},\n  \"eyebrows\":{\"shape\":\"Medium thickness, elongated, mostly straight with a very subtle graceful arch\",\"color\":\"Natural medium-dark chocolate brown, slightly lighter than the hair\",\"density\":\"Moderate density with visible skin between individual hairs\",\"inner_brows\":\"Soft feathered beginnings with fine upwardgrowing hairs\",\"middle\":\"Neatly shaped, relatively slim and smooth\",\"tails\":\"Fine elongated tapered ends\",\"finish\":\"Naturally groomed, soft and feminine, minimal eyebrow makeup\",\"avoid\":\"Bushy eyebrows, extremely thick eyebrows, black blocky eyebrows, excessive brow lamination\"},\n  \"eyelashes\":{\"upper\":\"Long delicate black eyelashes with individually visible fine strands\",\"shape\":\"Naturally curled upward with a subtle outward sweep\",\"outer_corners\":\"Slightly longer wispy lashes creating a soft feminine cat-eye appearance\",\"lower\":\"Fine short individually separated lower eyelashes\",\"mascara\":\"Light black mascara with natural irregular spacing\",\"density\":\"Medium, elegant and realistic\"},\n  \"nose\":{\"shape\":\"Petite narrow straight nose\",\"bridge\":\"Slim delicate smooth bridge\",\"tip\":\"Small softly rounded slightly upturned tip\",\"nostrils\":\"Compact and delicate\",\"highlight\":\"Small natural daylight reflection on the nose tip\"},\n  \"lips\":{\"priority\":\"Very high\",\"shape\":\"Naturally very full plush lips with pronounced central volume and a compact mouth width\",\"upper_lip\":\"Thick pillowy upper lip with two softly rounded peaks and a shallow Cupid's bow\",\"lower_lip\":\"Full rounded cushion-like lower lip with prominent central fullness\",\"volume_ratio\":\"Upper lip 46 percent, lower lip 54 percent\",\"projection\":\"Both lips naturally projected slightly forward\",\"expression\":\"Soft closed-mouth pout, lips gently pressed together and subtly pushed forward as if about to blow a gentle kiss\",\"corners\":\"Relaxed slightly downward mouth corners\",\"lip_liner\":\"Clearly visible muted cocoa rose-brown lip pencil outlining both lips, softly blended inward\",\"lip_color\":\"Warm dusty pink nude with rosy mauve undertones\",\"center_color\":\"Slightly lighter natural rosy pink\",\"finish\":\"Moisturized satin finish with a subtle natural sheen\",\"texture\":\"Fine vertical lip creases, realistic soft lip tissue and natural pigmentation\",\"avoid\":\"Thin upper lip, wide mouth, flat lips, smile, exaggerated duck face, artificial filler appearance\"},\n  \"skin\":{\"complexion\":\"Light warm olive beige with gentle golden peach undertones\",\"texture\":\"Real healthy human skin photographed at normal smartphone selfie distance\",\"details\":[\"Subtle naturally visible pores\",\"Very fine facial peach fuzz\",\"Soft under-eye texture\",\"Slight uneven skin pigmentation\",\"Faint natural redness around the nose\",\"Soft pink cheeks\",\"Natural highlights on the nose\",\"Small realistic imperfections\"],\"finish\":\"Naturally hydrated skin with soft daylight reflections\",\"beauty_marks\":\"Very few tiny barely noticeable beauty marks\",\"freckles\":\"Almost none\",\"retouching\":\"None\",\"skin_smoothing\":false,\"beauty_filter\":false,\"airbrushing\":false},\n  \"makeup\":{\"style\":\"Soft feminine everyday clean makeup\",\"base\":\"Lightweight sheer skin tint\",\"blush\":\"Delicate warm peach-pink blush across upper cheeks\",\"eyes\":\"Minimal neutral brown eyeshadow and extremely thin brown lash line\",\"lips\":\"Defined nude brown lip liner with muted rosy pink satin lipstick\",\"contour\":\"Minimal\"},\n  \"hair\":{\"color\":\"Dark chocolate brown with soft natural chestnut reflections\",\"parting\":\"Straight central middle part\",\"texture\":\"Silky smooth naturally straight hair with gentle loose bends\",\"roots\":\"Relatively flat smooth roots with minimal volume\",\"length\":\"Long hair reaching the middle of the chest\",\"front\":\"Soft symmetrical curtain layers framing both sides of the face, curving gently outward near the cheeks\",\"ends\":\"Loose soft curved ends resting naturally on the shoulders\",\"placement\":\"Most hair falling behind the shoulders, several delicate strands falling forward\",\"details\":\"Fine individual strands and a few natural flyaways\"},\n  \"body\":{\"build\":\"Slim feminine hourglass figure with naturally soft curves\",\"shoulders\":\"Delicate relaxed shoulders\",\"collarbones\":\"Softly visible\",\"bust\":\"Naturally full and rounded, moderately generous volume, proportionate to a slender adult body\",\"waist\":\"Slim naturally defined waist\",\"posture\":\"Relaxed seated posture with upper body leaning slightly toward the camera\",\"anatomy\":\"Realistic natural body proportions and gravity\"}},\n \"clothing\": {\"top\":{\"type\":\"Tight fitted black sleeveless scoop-neck tank top\",\"color\":\"Deep matte black\",\"fabric\":\"Smooth stretchy cotton jersey\",\"neckline\":\"Wide low rounded U-shaped neckline\",\"straps\":\"Medium width approximately 3 centimeters\",\"fit\":\"Closely fitted with natural fabric tension across the chest and waist\",\"details\":\"Visible thin stitched neckline border and realistic fabric microtexture\"},\n  \"underlayer\":{\"priority\":\"High\",\"type\":\"Delicate white floral lace camisole underneath the black tank top\",\"color\":\"Soft ivory white\",\"visibility\":\"Approximately 1.5 to 2 centimeters of white floral lace clearly visible above the black scoop neckline\",\"pattern\":\"Intricate embroidered floral patterns with small flowers, delicate leaves and fine decorative threads\",\"edges\":\"Soft scalloped embroidered lace edges with tiny repeating floral shapes\",\"placement\":\"Following the entire curved neckline naturally, slightly more visible toward the center and upper sides\",\"texture\":\"Realistic fine white lace embroidery with delicate textile details and natural fabric folds\",\"layering\":\"Clearly distinguishable white lace inner garment underneath the fitted black outer tank top\",\"coverage\":\"Opaque white lining beneath the decorative floral embroidery\",\"fit\":\"Naturally fitted against the body with realistic fabric tension\",\"dominant_garment\":\"Black fitted tank top remains the dominant visible garment\",\"visual_balance\":\"Elegant subtle contrast between matte black cotton and delicate white floral lace\"},\n  \"bottom\":\"Dark charcoal washed denim jeans\",\"belt\":\"Slim black leather belt with small gold buckle\",\n  \"jewelry\":{\"earrings\":\"Tiny minimalist polished gold hoop earrings\",\"necklace\":{\"type\":\"Extremely thin delicate plain gold chain necklace\",\"material\":\"Warm yellow gold\",\"thickness\":\"Approximately 0.7 millimeters\",\"length\":\"Resting naturally slightly below the collarbones\",\"design\":\"Simple continuous fine gold chain with tiny individual links\",\"pendant\":false,\"letters\":false,\"charms\":false,\"decorations\":false,\"details\":\"Subtle realistic metallic reflections, natural curvature following the neck\"},\"additional_accessories\":\"None\"}},\n \"composition\":{\"photograph_type\":\"Handheld front-facing smartphone selfie\",\"framing\":\"Close upper-body selfie cropped immediately below the waist\",\"subject_scale\":\"Woman occupies approximately 75 percent of the image width\",\"face_position\":\"Slightly left of center\",\"face_width\":\"Approximately 34 percent of the total image width\",\"headroom\":\"19 percent\",\"camera_distance\":\"55-65 centimeters\",\"camera_height\":\"Slightly above eye level\",\"camera_angle\":\"Gentle downward angle\",\"head_tilt\":\"Noticeable gentle tilt toward image right\",\"pose\":\"One arm holding the smartphone outside the frame, opposite arm resting naturally toward the center console\",\"foreground\":\"Minimal visible extended arm, no oversized forearm\",\"crop\":\"Top of head to belt buckle\",\"perspective\":\"Natural smartphone selfie perspective\"},\n \"environment\":{\"location\":\"Inside a parked modern luxury sports SUV\",\"driver_seat\":\"Bright crimson red leather sports seat\",\"passenger_seat\":\"Empty vivid red leather sports seat with black horizontal decorative inserts and red stitching\",\"headrests\":\"Red rectangular padded leather headrests\",\"roof\":\"Deep black suede ceiling occupying most of the upper background\",\"sunroof\":\"Narrow visible section of panoramic glass roof along the very top edge\",\"outside\":\"Sunny green trees, grass and sidewalk visible through the right passenger window\",\"seatbelt\":\"Black seatbelt crossing diagonally along the lower waist\",\"steering_wheel\":\"Only a tiny cropped portion visible in the bottom right corner\"},\n \"lighting\":{\"source\":\"Bright soft natural daylight through the windshield\",\"direction\":\"Mostly frontal with gentle side illumination\",\"face_brightness\":\"Evenly illuminated face with soft warm highlights\",\"skin_shadows\":\"Delicate natural shadows under the chin and hair\",\"interior\":\"Dark ceiling contrasting with bright red leather seats\",\"sunlight\":\"Small direct sunlight patch on the passenger seat\",\"white_balance\":\"Neutral slightly warm daylight\",\"flash\":false,\"artificial_light\":false},\n \"camera\":{\"device\":\"iPhone 14 Pro front camera\",\"lens\":\"24mm equivalent\",\"mode\":\"Standard Photo\",\"portrait_mode\":false,\"focus\":\"Natural smartphone autofocus\",\"sharpness\":\"Slightly soft native smartphone detail\",\"contrast\":\"Moderate natural contrast\",\"noise\":\"Subtle realistic mobile sensor noise\",\"compression\":\"Light smartphone image compression\",\"background\":\"Naturally detailed and recognizable\",\"processing\":\"Unedited straight from the phone camera\"},\n \"realism_priority\":[\"Authentic human skin texture\",\"Natural facial asymmetry\",\"Realistic individual eyelashes\",\"Naturally groomed medium-thickness eyebrows\",\"Full naturally projected rosy nude lips\",\"Visible natural lip creases\",\"Realistic soft facial features\",\"Delicate white floral lace visible above black neckline\",\"Plain thin gold chain without any pendant\",\"Natural smartphone photography imperfections\",\"Realistic fabric tension and gravity\",\"Unfiltered personal camera roll aesthetic\"],\n \"negative_prompt\":[\"AI-generated appearance\",\"AI beauty aesthetic\",\"plastic skin\",\"waxy face\",\"porcelain skin\",\"rubber skin\",\"airbrushed skin\",\"beauty filter\",\"skin smoothing\",\"excessive skin detail\",\"artificial pores\",\"excessive freckles\",\"large facial moles\",\"mature facial features\",\"elongated face\",\"angular masculine jaw\",\"hollow cheeks\",\"long nose\",\"very thick eyebrows\",\"bushy eyebrows\",\"thin lips\",\"wide mouth\",\"flat upper lip\",\"smiling\",\"visible teeth\",\"heavy makeup\",\"fake eyelashes\",\"excessively voluminous hair\",\"messy hair\",\"oversized foreground arm\",\"distant camera\",\"full body framing\",\"large visible sunroof\",\"letter A pendant\",\"letter necklace\",\"initial necklace\",\"gold pendant\",\"necklace charms\",\"decorative necklace\",\"heart pendant\",\"thick gold chain\",\"multiple necklaces\",\"completely hidden white lace\",\"barely visible white lace\",\"excessive white lace\",\"white outer tank top\",\"transparent clothing\",\"unrealistic anatomy\",\"professional fashion photography\",\"studio lighting\",\"cinematic grading\",\"extreme HDR\",\"artificial bokeh\",\"oversharpening\",\"3D render\",\"CGI\",\"digital illustration\",\"text\",\"watermark\"]\n}",
+ "pinkBob": "{\n \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"style\":\"authentic unretouched iPhone selfie\"},\n \"subject\": {\"gender\":\"female\",\"age\":24,\"appearance\":\"Young woman with delicate Mediterranean features, warm sun-kissed caramel skin and a naturally slim build.\",\n  \"face\":{\"shape\":\"soft elongated oval with subtle heart-shaped proportions, naturally high cheekbones, youthful cheeks, delicate tapered jawline and small rounded chin\",\"skin\":\"warm golden olive tan, visible pores, subtle peach fuzz, natural pigmentation, tiny imperfections, sun-flushed cheeks and realistic skin microtexture\",\"eyes\":\"elongated almond-shaped dark espresso brown eyes, slightly hooded eyelids, lifted outer corners, long separated dark lashes\",\"eyebrows\":\"thick dark brown, predominantly straight with a gentle arch, naturally feathered individual hairs\",\"nose\":\"small delicate nose, narrow straight bridge, softly rounded slightly upturned tip, compact nostrils and a single thin gold hoop on the viewer's left nostril\",\"lips\":{\"shape\":\"naturally full compact lips, softly defined cupid's bow, rounded upper lip peaks and fuller centrally plump lower lip\",\"color\":\"muted warm dusty rose pink with subtle terracotta and mauve undertones, slightly darker natural lip borders\",\"upper_lip\":\"#A65F62\",\"lower_lip\":\"#C77A7C\",\"texture\":\"visible delicate vertical lip lines, soft satin finish and natural moisture\",\"position\":\"closed, gently compressed and slightly pushed forward\"}},\n  \"makeup\":\"Sheer skin tint, warm coral blush across cheeks and nose, subtle bronze, soft taupe eyeshadow, elongated black winged eyeliner, separated mascara lashes and muted dusty rose tinted lip balm.\"},\n \"expression\":{\"priority\":\"highest\",\"description\":\"Playful sun-induced grimace, slightly annoyed but cute and spontaneous. Looking directly into the camera, strongly squinting both eyes with one slightly more closed, eyebrows pulled inward, nose visibly scrunched upward with realistic horizontal and diagonal wrinkles across the bridge, raised cheeks, fine under-eye creases and closed lips forming a subtle pout. No visible teeth.\"},\n \"hair\":{\"style\":\"straight chin-length blunt bob with slightly longer front strands, central part and softly inward-curved ends\",\"color\":\"muted pastel dusty rose pink with warm strawberry and salmon undertones\",\"base\":\"#D58D98\",\"highlights\":\"#F0B4BA\",\"shadows\":\"#AF6575\",\"texture\":\"individual fine strands, slightly darker roots, natural flyaways, subtle wind movement and bright sunlight reflections\"},\n \"tattoos\":{\"placement\":\"Only on the raised arm on the viewer's left, from shoulder to wrist. Opposite arm completely tattoo-free.\",\"style\":\"delicate feminine single-needle fine-line patchwork tattoos, slightly faded charcoal black ink, minimalist vintage hand-drawn illustrations\",\"shoulder\":\"medium-sized barbed wire heart\",\"upper_arm\":\"delicate flying fairy, tiny house with a heart, vintage car, safety pin with hearts and small MADE IN HEAVEN lettering\",\"elbow\":\"tiny love letter envelope and playing dice\",\"forearm\":\"thin ribbon bow with flowing tails, vintage teddy bear, delicate long-stem rose and miniature hearts\",\"distribution\":\"independent scattered designs of different sizes with generous bare skin between them, approximately 65 percent clean skin\",\"realism\":\"healed ink embedded beneath natural skin texture, visible pores, subtle fading, realistic anatomical curvature and sunlight interaction. Several tattoos clearly visible on the raised forearm.\"},\n  \"pose\":{\"position\":\"Standing casually outdoors facing the camera, chin slightly lowered and shoulders relaxed\",\"raised_arm\":\"Tattooed arm raised from the left side of the frame, elbow extending outward, forearm diagonally visible, hand held horizontally above the eyebrows to shield the eyes from sunlight, palm facing downward, fingers naturally extended together toward the right\",\"other_arm\":\"clean untattooed arm naturally holding the smartphone outside the frame\",\"nails\":\"medium-long almond-shaped milky ivory white manicure\",\"jewelry\":\"two delicate gold rings, thin gold necklace with a tiny heart pendant and small gold nose hoop\"},\n \"clothing\":{\"outfit\":\"minimalist ivory white halter bikini top with thin straps, subtle bow detail and realistic matte fabric texture\"},\n \"environment\":{\"background\":\"uninterrupted vivid azure blue cloudless summer sky\",\"atmosphere\":\"hot sunny summer vacation afternoon\"},\n \"camera\":{\"device\":\"iPhone front-facing camera\",\"lens\":\"24mm equivalent\",\"distance\":\"75-85 cm\",\"angle\":\"slightly below eye level looking gently upward\",\"framing\":\"25 percent wider than a typical close-up selfie, framed from above the head to the lower ribcage, complete hairstyle, raised hand, tattooed forearm, shoulders and upper torso visible\",\"composition\":\"centered vertical portrait with natural blue sky around the subject and 10 percent headroom\",\"quality\":\"ordinary smartphone sharpness, subtle digital grain, natural autofocus, slight handheld imperfections and realistic color reproduction\"},\n \"lighting\":{\"source\":\"strong direct midday sunlight from above and slightly left\",\"details\":\"raised hand casting a natural horizontal shadow over the forehead and upper eyes, soft blue sky ambient fill, bright highlights on pink hair, tattooed arm, shoulders and collarbones, realistic uneven exposure and subtle summer skin sheen\"},\n \"negative_prompt\":\"plastic skin, AI retouching, beauty filters, waxy face, excessive smoothing, cosmetic surgery, lip fillers, exaggerated features, perfect symmetry, neutral expression, smiling, missing nose wrinkles, synthetic hair, extra fingers, deformed anatomy, tattoos on both arms, heavy blackwork, sticker tattoos, extreme close-up, cropped head, studio lighting, excessive HDR, CGI, watermark\"\n}",
+ "skStudio": "{\n  \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"orientation\":\"vertical\",\"format\":\"authentic unretouched smartphone photograph\"},\n  \"subject\": {\"gender\":\"female\",\"age\":\"24\",\"appearance\":{\"face\":{\"shape\":\"soft oval, heart\",\"skin\":\"warm light olive, natural texture, subtle under-eye\",\"details\":\"slight redness around the nose, naturally uneven pigmentation, subtle sensor noise\"}},\"hair\":\"dark chocolate brown loosely tied updo\",\"body\":\"slim, average height\"},\n  \"expression\": {\"description\":\"relaxed, mid-conversation, slight smile\",\"mouth\":\"muted warm pinkish-brown lips with gloss\"},\n  \"makeup\": {\"eyes\":\"thin black winged eyeliner\",\"lips\":\"muted warm pinkish-brown with gloss\",\"skin\":\"no filter, no makeup glow\"},\n  \"outfit\": {\"top\":\"white tank\",\"bottom\":\"light-blue denim\",\"shoes\":\"white sneakers\"},\n  \"environment\": {\"location\":\"photo studio\",\"light\":\"soft even frontal light\",\"background\":\"studio white\"},\n  \"camera\": {\"focal_length\":\"50mm equivalent\",\"framing\":\"chest-height\",\"angle\":\"eye-level\"},\n  \"lighting\": {\"type\":\"soft even frontal\",\"quality\":\"clean, no harsh shadows\"},\n  \"negative_prompt\": [\"AI-generated\",\"plastic skin\",\"beauty filter\",\"perfect symmetry\",\"over-saturated\",\"JPEG artifacts\",\"text overlay\",\"watermark\",\"logo\",\"cartoon\",\"illustration\",\"3D render\",\"CGI\",\"airbrushed\",\"heavy makeup\",\"glowing skin\",\"dewy skin\",\"shimmer skin\",\"wet skin\",\"flawless\",\"studio lighting rig\",\"visible stand\"]\n }",
+ "skProduct": "{\n  \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"orientation\":\"vertical\",\"format\":\"authentic product photograph\",\"product\":\"skincare jar + dropper\"},\n  \"product\": {\"name\":\"Vitamin C + Hyaluronic Acid serum\",\"shape\":\"frosted amber glass jar with white dropper\",\"label\":\"minimal white label, black sans-serif\",\"cap\":\"white matte cap\",\"texture\":\"frosted glass, slight gloss\",\"size\":\"50 ml\"},\n  \"details\": {\"seams\":\"clean glass seam\",\"logo\":\"small black mark on label\",\"color\":\"amber glass, white cap\",\"never_change\":[\"frosted amber jar\",\"white dropper\",\"minimal white label\"]},\n  \"environment\": {\"location\":\"bathroom counter\",\"light\":\"window light\",\"background\":\"white marble counter\",\"props\":[\"small stack of towels\",\"a green towel\"]},\n  \"camera\": {\"focal_length\":\"35mm\",\"framing\":\"product close-up\",\"angle\":\"slight overhead\",\"depth\":\"shallow\"},\n  \"lighting\": {\"type\":\"soft window light\",\"quality\":\"clean, soft shadows\"},\n  \"negative_prompt\": [\"redesign\",\"extra parts\",\"changed logo\",\"different cap\",\"different label\",\"redesign of the jar\",\"glossy plastic\",\"over-saturated\",\"text overlay\",\"watermark\"]\n }",
+ "skScene": "{\n  \"output\": {\"width\":1080,\"height\":1920,\"aspect_ratio\":\"9:16\",\"orientation\":\"vertical\",\"format\":\"authentic unretouched smartphone photograph\",\"scene\":\"bathroom mirror selfie\"},\n  \"subject\": {\"gender\":\"female\",\"age\":\"24\",\"appearance\":{\"face\":\"soft oval, heart\",\"skin\":\"warm light olive, natural texture\",\"hair\":\"dark chocolate brown loosely tied updo\",\"body\":\"slim\"},\"outfit\":{\"top\":\"white tank\",\"bottom\":\"light-blue denim\"}},\n  \"expression\": {\"description\":\"mid-routine, applying serum\",\"mouth\":\"relaxed, slight smile\"},\n  \"makeup\": {\"eyes\":\"thin black winged eyeliner\",\"lips\":\"muted warm pinkish-brown\",\"skin\":\"no filter, no makeup glow\"},\n  \"action\": {\"description\":\"applying serum to cheek\",\"hand\":\"right hand holding dropper near face\"},\n  \"environment\": {\"location\":\"small bathroom\",\"light\":\"overhead light\",\"background\":\"white tile, mirror, sink\",\"props\":[\"skincare jar\",\"dropper\",\"small stack of towels\"]},\n  \"camera\": {\"focal_length\":\"24mm wide-angle\",\"framing\":\"arm's-length selfie\",\"angle\":\"slight high\",\"depth\":\"deep\"},\n  \"lighting\": {\"type\":\"overhead bathroom light\",\"quality\":\"slightly flat, no harsh shadows\"},\n  \"negative_prompt\": [\"AI-generated\",\"plastic skin\",\"beauty filter\",\"perfect symmetry\",\"over-saturated\",\"JPEG artifacts\",\"text overlay\",\"watermark\",\"logo\",\"cartoon\",\"illustration\",\"3D render\",\"CGI\",\"airbrushed\",\"heavy makeup\",\"glowing skin\",\"dewy skin\",\"shimmer skin\",\"wet skin\",\"flawless\",\"studio lighting rig\"]\n }"
+};
+
+const PRESETS = [
+ {id:"studioCasting", title:"Studio casting photo", note:"GPT-Images 2.5 · image prompt. White background, full body, 9:16, real skin texture. Your casting anchor."},
+ {id:"orangeSeats",   title:"Car selfie, orange seats", note:"GPT-Images 2.5 · image prompt. Parked car, panoramic sunroof, afternoon sun."},
+ {id:"redSeats",      title:"Car selfie, red seats", note:"GPT-Images 2.5 · image prompt. Luxury SUV, crimson seats, lace camisole detail."},
+ {id:"pinkBob",       title:"Pink bob in the sun", note:"GPT-Images 2.5 · image prompt. Summer sky, squint expression, fine-line tattoos."},
+ {id:"skStudio",      title:"Skincare casting photo", note:"GPT-Images 2.5 · image prompt. Soft oval face, winged liner, white tank + denim. Skincare casting anchor."},
+ {id:"skProduct",     title:"Skincare product", note:"GPT-Images 2.5 · image prompt. Frosted amber jar, white dropper, minimal white label. Product lock anchor."},
+ {id:"skScene",       title:"Skincare scene", note:"GPT-Images 2.5 · image prompt. Bathroom mirror selfie, applying serum. First-frame anchor."}
+];
+
+/* ============================ DOM HELPERS ============================ */
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> [...(r||document).querySelectorAll(s)];
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function dl(name, text){ const b=new Blob([text],{type:"text/plain;charset=utf-8"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function copyText(t){ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); return Promise.resolve(); }
+function pcard(title, meta, text, id){
+ return `<div class="pcard" id="pc-${id}"><div class="phead"><span class="ptitle">${title}</span><span class="pmeta">${meta||""}</span></div><pre id="pre-${id}">${esc(text)}</pre><div class="pbtns"><button class="b sm" data-copy="pre-${id}">Copy</button><button class="b sm" data-dl="dl-${id}">Download</button></div></div>`;
+}
+function wire(root){
+ $$("[data-copy]",root).forEach(btn=>{ btn.onclick=()=>{ const el=document.getElementById(btn.dataset.copy); copyText(el.textContent); btn.textContent="Copied"; setTimeout(()=>btn.textContent="Copy",1200); }; });
+ $$("[data-dl]",root).forEach(btn=>{ btn.onclick=()=>{ const el=document.getElementById(btn.dataset.dl); dl(el.id.replace("dl-","")+".json", el.textContent); }; });
+}
+
+/* ============================ RENDER ============================ */
+let current = "creator";
+function stepHtml(id){
+ switch(id){
+  case "creator": return stepCreator();
+  case "presets": return stepPresets();
+  default: return stepCreator();
+ }
+}
+
+function render(){
+ renderNav();
+ const m = $("#main");
+ m.innerHTML = stepHtml(current);
+ refreshDyn();
+ wireStep(current);
+}
+
+function renderNav(){
+ $("#nav").innerHTML = [
+  {id:"creator", n:"1", label:"JSON Creator"},
+  {id:"presets", n:"2", label:"Prompt presets"}
+ ].map(s=>`<button class="navitem${current===s.id?" active":""}" data-step="${s.id}"><span class="n">${s.n}</span><span>${s.label}</span></button>`).join("");
+ $$("#nav [data-step]").forEach(b=> b.onclick=()=>{ current=b.dataset.step; render(); });
+}
+
+function refreshDyn(){
+ const root = $("#main");
+ if(current==="creator"){
+  const d = root.querySelector("#dyn-json");
+  if(d) d.innerHTML = pcard("my-ai-model.json","GPT-Images 2.5 · image prompt · your character, filled", JSON.stringify(buildJSON(),null,2), "json");
+ }
+ if(current==="presets"){
+  const d = root.querySelector("#dyn-presets");
+  if(d) d.innerHTML = PRESETS.map(p=>`<div class="card"><h4>${p.title}</h4><p class="meta">${p.note}</p><button class="b sm" data-appx="${p.id}">View JSON</button></div>`).join("");
+ }
+}
+
+function wireStep(id){
+ const root = $("#main");
+ if(id==="creator"){
+  $$(".chip[data-shot]",root).forEach(c=> c.onclick=()=>{ S.shot=c.dataset.shot; saveS(); refreshDyn(); });
+  $$(".chip[data-fmt]",root).forEach(c=> c.onclick=()=>{ S.format=c.dataset.fmt; saveS(); refreshDyn(); });
+  $$(".chip[data-gender]",root).forEach(c=> c.onclick=()=>{ S.gender=c.dataset.gender; saveS(); refreshDyn(); });
+  $$(".chip[data-face]",root).forEach(c=> c.onclick=()=>{ S.face=c.dataset.face; saveS(); refreshDyn(); });
+  $$(".chip[data-eye]",root).forEach(c=> c.onclick=()=>{ S.eyes=c.dataset.eye; saveS(); refreshDyn(); });
+  $$(".chip[data-hairc]",root).forEach(c=> c.onclick=()=>{ S.hairColor=c.dataset.hairc; saveS(); refreshDyn(); });
+  $$(".chip[data-hair]",root).forEach(c=> c.onclick=()=>{ S.hairStyle=c.dataset.hair; saveS(); refreshDyn(); });
+  $$(".chip[data-mark]",root).forEach(c=> c.onclick=()=>{ const m=c.dataset.mark; const i=S.marks.indexOf(m); if(i>=0) S.marks.splice(i,1); else S.marks.push(m); saveS(); refreshDyn(); });
+  $$(".chip[data-outfit]",root).forEach(c=> c.onclick=()=>{ S.outfit=c.dataset.outfit; saveS(); refreshDyn(); });
+  $$(".chip[data-skin]",root).forEach(c=> c.onclick=()=>{ S.skin=c.dataset.skin; saveS(); refreshDyn(); });
+  const age = root.querySelector("#ageInput"); if(age) age.oninput=()=>{ S.age=age.value; saveS(); refreshDyn(); };
+  const name = root.querySelector("#nameInput"); if(name) name.oninput=()=>{ S.name=name.value; saveS(); refreshDyn(); };
+  const cp = root.querySelector("#copyPrompt"); if(cp) cp.onclick=()=>{ copyText(JSON.stringify(buildJSON(),null,2)); cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy prompt",1200); };
+  const dn = root.querySelector("#dlJson"); if(dn) dn.onclick=()=>{ dl(S.name ? S.name.replace(/\s+/g,"_").toLowerCase()+"-json.json" : "json-creator.json", JSON.stringify(buildJSON(),null,2)); };
+  const sd = root.querySelector("#sendEngine"); if(sd) sd.onclick=()=>{ sendToEngine(); };
+ }
+ if(id==="presets"){
+  $("[data-appx]",root) && root.querySelectorAll("[data-appx]").forEach(b=> b.onclick=()=>{
+   const id = b.dataset.appx;
+   copyText(JSON.stringify(APPX[id],null,2));
+   b.textContent="Copied";
+   setTimeout(()=>b.textContent="View JSON",1200);
+  });
+ }
+}
+
+/* ============================ SEND TO ENGINE ============================ */
+function sendToEngine(){
+ const j = buildJSON();
+ const payload = {
+  source: "JSON Creator",
+  built: new Date().toISOString().slice(0,10),
+  json_prompt: j,
+  engine: "AI UGC Ad Engine v1"
+ };
+ const url = ENGINE_URL + "?json=" + encodeURIComponent(JSON.stringify(payload));
+ window.open(url, "_blank");
+}
+
+/* ============================ STEPS ============================ */
+function stepCreator(){
+ return `<div class="step" id="step">
+ <h1>JSON Creator</h1>
+ <p class="lede">Build your own model in JSON: <b>scene, face, hair, style</b>. Copy, paste, create — free. Every face started as a prompt. This is the same JSON schema the UGC engine feeds GPT-Images 2.5: <b>output, environment, subject, hair, marks, skin, outfit, negative_prompt</b>.</p>
+ <div class="toolbar">
+  <span class="badge">Source <b>sophienavarrett.online</b> · 29 prompts</span>
+  <span class="badge">PDF playbook <b>free</b></span>
+ </div>
+ <h2>Scene</h2>
+ <div class="grid two">
+  <div>
+   <label class="f">Shot</label>
+   <div class="chips">${SHOT.map(s=>`<button class="chip${S.shot===s.id?" active":""}" data-shot="${s.id}"><span class="dot"></span>${s.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Format</label>
+   <div class="chips">${FORMAT.map(f=>`<button class="chip${S.format===f.id?" active":""}" data-fmt="${f.id}"><span class="dot"></span>${f.label}</button>`).join("")}</div>
+  </div>
+ </div>
+ <h2>Face</h2>
+ <div class="grid three">
+  <div>
+   <label class="f">Who</label>
+   <div class="chips">${GENDER.map(g=>`<button class="chip${S.gender===g.id?" active":""}" data-gender="${g.id}"><span class="dot"></span>${g.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Face shape</label>
+   <div class="chips">${FACES.map(f=>`<button class="chip${S.face===f.id?" active":""}" data-face="${f.id}"><span class="dot"></span>${f.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Eyes</label>
+   <div class="chips">${EYES.map(e=>`<button class="chip${S.eyes===e.id?" active":""}" data-eye="${e.id}"><span class="dot"></span>${e.label}</button>`).join("")}</div>
+  </div>
+ </div>
+ <h2>Hair</h2>
+ <div class="grid three">
+  <div>
+   <label class="f">Color</label>
+   <div class="chips">${HAIRC.map(h=>`<button class="chip${S.hairColor===h.id?" active":""}" data-hairc="${h.id}"><span class="dot"></span>${h.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Style</label>
+   <div class="chips">${HAIRS.map(h=>`<button class="chip${S.hairStyle===h.id?" active":""}" data-hair="${h.id}"><span class="dot"></span>${h.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Marks (up to 3)</label>
+   <div class="chips">${MARKS.map(m=>`<button class="chip${S.marks.includes(m.id)?" active":""}" data-mark="${m.id}"><span class="dot"></span>${m.label}</button>`).join("")}</div>
+  </div>
+ </div>
+ <h2>Style</h2>
+ <div class="grid three">
+  <div>
+   <label class="f">Outfit</label>
+   <div class="chips">${OUTFIT.map(o=>`<button class="chip${S.outfit===o.id?" active":""}" data-outfit="${o.id}"><span class="dot"></span>${o.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Skin</label>
+   <div class="chips">${SKIN.map(s=>`<button class="chip${S.skin===s.id?" active":""}" data-skin="${s.id}"><span class="dot"></span>${s.label}</button>`).join("")}</div>
+  </div>
+  <div>
+   <label class="f">Age</label>
+   <input type="text" id="ageInput" value="${S.age}" />
+   <label class="f" style="margin-top:10px">Name (optional)</label>
+   <input type="text" id="nameInput" value="${S.name}" placeholder="e.g. Mira" />
+  </div>
+ </div>
+ <h2>Your prompt</h2>
+ <p class="hint">Copy, paste, create. The JSON panel updates live as you pick options. <b>Send to engine</b> hands it to the UGC ad engine.</p>
+ <div class="dyn" id="dyn-json"></div>
+ <div class="toolbar">
+  <button class="b primary" id="copyPrompt">Copy prompt</button>
+  <button class="b" id="dlJson">Download JSON</button>
+  <button class="b" id="sendEngine">Send to engine →</button>
+ </div>
+ </div>`;
+}
+
+function stepPresets(){
+ return `<div class="step" id="step">
+ <h1>Prompt presets</h1>
+ <p class="lede">The 7 JSON image prompts from the playbook, ready to copy. These are the character locks, product locks and first frames the engine ships with. <b>View JSON</b> copies the full prompt; the <b>JSON Creator</b> builds new ones from scene, face, hair and style.</p>
+ <div class="dyn" id="dyn-presets"></div>
+ </div>`;
+}
+
+/* ============================ BOOT ============================ */
+loadS();
+render();
+</script>
+</body>
+</html>
