@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AI UGC Ad Engine · athemventures.com/UGC</title>
+<meta name="description" content="Sophie Navarrett's AI UGC Ad Playbook wired end to end: upload a photo, build the JSON, walk 15 steps, render the final UGC video."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Funnel+Sans:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper: oklch(98.4% 0.005 255);
+  --card: oklch(99.2% 0.004 255);
+  --ink: oklch(21% 0.02 255);
+  --muted: oklch(55% 0.02 255);
+  --accent: oklch(47% 0.285 264);
+  --accent-soft: oklch(94% 0.03 264);
+  --red: oklch(58% 0.22 25);
+  --blue: oklch(55% 0.2 255);
+  --green: oklch(58% 0.19 150);
+  --border: oklch(88% 0.01 255);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sans: 'Funnel Sans', system-ui, sans-serif;
+  --display: 'Funnel Display', var(--sans);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}
+header.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--border)}
+header.top .bar{display:flex;height:4px}
+header.top .bar span{flex:1}
+header.top .bar span:nth-child(1){background:var(--red)}
+header.top .bar span:nth-child(2){background:var(--blue)}
+header.top .bar span:nth-child(3){background:var(--green)}
+.topin{max-width:1400px;margin:0 auto;padding:14px 24px 12px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.wordmark{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.crumb{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.topin .title{font-family:var(--display);font-weight:800;font-size:19px}
+.sub{color:var(--muted);font-size:13px}
+.layout{max-width:1400px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+nav#nav{position:sticky;top:86px;align-self:flex-start;width:250px;flex:none;padding:18px 14px 40px 24px;max-height:calc(100vh - 86px);overflow:auto}
+nav#nav .navitem{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:10px;cursor:pointer;border:0;background:none;text-align:left;width:100%;font-family:var(--sans);font-size:13.5px;color:var(--ink)}
+nav#nav .navitem:hover{background:oklch(95% 0.01 255)}
+nav#nav .navitem.active{background:var(--accent-soft)}
+nav#nav .navitem .n{font-family:var(--mono);font-size:11px;color:var(--muted);width:22px;flex:none}
+nav#nav .navitem.done .n::after{content:" ✓";color:var(--green)}
+main#main{flex:1;min-width:0;padding:24px 32px 80px}
+.step{max-width:900px}
+.step h1{font-family:var(--display);font-weight:800;font-size:30px;margin:0 0 4px;letter-spacing:-.02em}
+.step .lede{color:var(--muted);margin:0 0 22px}
+.step h2{font-family:var(--display);font-weight:800;font-size:19px;margin:26px 0 8px}
+.step h3{font-family:var(--display);font-weight:800;font-size:15px;margin:18px 0 6px}
+.rule{border:0;border-top:1px solid var(--border);margin:26px 0}
+.grid{display:grid;gap:14px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h4{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:14.5px}
+.card .meta{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card p{margin:6px 0 0;font-size:13.5px;color:var(--ink)}
+label.f{display:block;font-size:12px;color:var(--muted);margin:0 0 3px}
+input[type=text],input[type=number],select,textarea{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:8px 10px;font-family:var(--sans);font-size:13.5px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+textarea{min-height:70px;resize:vertical}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:0;margin:14px 0;overflow:hidden}
+.pcard .phead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);background:oklch(97.5% 0.005 255)}
+.pcard .ptitle{font-family:var(--display);font-weight:800;font-size:14px}
+.pcard .pmeta{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pcard pre{margin:0;padding:14px;overflow:auto;max-height:420px;font-family:var(--mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.pcard .pbtns{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border)}
+button.b{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:6px 12px;font-family:var(--sans);font-size:12.5px;cursor:pointer;color:var(--ink)}
+button.b:hover{background:var(--accent-soft)}
+button.b.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.b.primary:hover{filter:brightness(1.1)}
+button.b.sm{padding:3px 9px;font-size:11.5px}
+button.link{background:none;border:0;color:var(--accent);cursor:pointer;font-family:var(--sans);font-size:12.5px;padding:0}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{text-align:left;font-family:var(--mono);font-size:11px;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border)}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+table.t .mono{font-family:var(--mono);font-size:12px}
+.chip{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-right:6px}
+.chip.green{background:oklch(93% 0.05 150);color:oklch(45% 0.15 150)}
+.chip.red{background:oklch(93% 0.05 25);color:oklch(45% 0.18 25)}
+.chip.blue{background:oklch(93% 0.05 255);color:oklch(45% 0.18 255)}
+.upload{border:1.5px dashed var(--border);border-radius:14px;padding:14px;text-align:center;background:var(--card)}
+.upload .thumb{max-width:180px;max-height:260px;border-radius:10px;border:1px solid var(--border);display:block;margin:8px auto 0}
+.fmtcard{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--card);margin:0 0 14px}
+.fmtcard.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.fmtcard h4{margin:0;font-family:var(--display);font-weight:800;font-size:14.5px}
+.fmtcard .blurb{font-size:13px;color:var(--muted);margin:6px 0 0}
+.scene{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--card);margin:0 0 12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.kv{display:flex;gap:10px;align-items:center}
+.donebtn{font-family:var(--mono);font-size:11.5px}
+.hint{font-size:12.5px;color:var(--muted)}
+.warn{background:oklch(96% 0.03 80);border:1px solid oklch(85% 0.06 80);border-radius:12px;padding:10px 14px;font-size:13px;margin:12px 0}
+.code{font-family:var(--mono);font-size:12.5px;background:oklch(96% 0.005 255);border:1px solid var(--border);border-radius:10px;padding:10px 12px;overflow:auto;white-space:pre-wrap}
+@media (max-width:900px){nav#nav{position:static;width:100%;max-height:none;display:flex;flex-wrap:wrap;gap:4px;padding:12px}main#main{padding:20px 16px 60px}.grid.two,.grid.three{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar"><span></span><span></span><span></span></div>
+  <div class="topin">
+    <div class="wordmark">Athem Ventures</div>
+    <div class="crumb">athemventures.com / UGC</div>
+    <div class="title">AI UGC Ad Engine</div>
+    <div class="sub">The AI UGC Ad Playbook by @SophieNavarrett, wired end to end — 15 chapters, 59 steps, 29 prompts. Upload a photo, build the JSON, walk every step, render the final UGC video.</div>
+  </div>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+/* ============================ LIBRARY ============================ */
+const LIB = {
+phoneLook: "Unedited front-camera phone photo. Slight wide-angle stretch, uneven auto exposure, a little sensor noise. Visible pores, flyaway hairs, slight redness around the nose. The room is lived in. Avoid: plastic skin, beauty filter, perfect symmetry, studio light, blurred background, movie colors, extra fingers, text.",
+idCard: "Create a vertical 9:16 character reference sheet of the woman from the attached photo: a 3x3 grid of nine separate studio portraits on a plain white background.\nRow 1: front view, left profile, right profile.\nRow 2: 3/4 view to the left, 3/4 view to the right, front view with the chin slightly lowered.\nRow 3: looking up, looking down, glancing back over the shoulder.\nKeep the same face, hairline, hair color, skin texture, marks, jewelry and clothing in all nine frames.\nSoft even light, neutral expression, real skin texture with visible pores.\nNo text, no labels, no borders, no beauty filter.",
+charFile: "Help me write a one-page file for an original AI character who will always be labeled as AI. Never base her on a real person.\nAsk me one question at a time: name, age (clearly adult), city, job, what she can afford, face, 2-3 distinguishing marks with exact positions, body, everyday style, what she never wears, 3 words for her personality plus 1 contradiction, voice, her 3 rooms, props that repeat, 3 topics she posts about, what she never does, and the line in her bio that says she is AI. Then give me the finished page.",
+voice: "Adult woman, late 20s, low-mid pitch, relaxed pace, slightly dry. Sounds like a voice note to a friend, not a commercial. Small pauses, uneven rhythm, no announcer energy.",
+selfieTemplate: "candid front-camera selfie of the woman from the reference images, same face, same hair, same marks.\nlocation: [specific everyday place: airport terminal, parked car, kitchen counter, beach kiosk].\nlight: [one real light source: window sun, car interior daylight, overhead terminal lights].\nshe is [one small action: winking, sipping a drink, adjusting headphones].\nlook: iphone front camera, slight wide-angle distortion, real skin texture, flyaway hairs, no filter, no makeup glow.\naspect ratio 9:16. no text, no logos.",
+productLock: "Copy the [product] from image 2 exactly. Keep the shape, proportions, seams, texture, color and every letter on the label. Do not redesign it, add parts or change the logo. Show it in its real size in her hand.",
+motionOnly: "Start on the attached frame. Phone held by hand, a little sway, no zoom.\n0-2s: she looks down at [product].\n2-4s: she turns it slightly toward the camera.\n4-6s: small nod, half smile.\nHer face, her clothes and [product] stay exactly as in the first frame. Background still. No slow motion.",
+formats: [
+ {id:"reaction", title:"Reaction review", dur:12, blurb:"She opens the product, tries it, and her face does the selling. The hook is a big, close, slightly too-surprised face. Then the product, then the close-up of what's inside.",
+  scene:"sitting at a table in a high-rise apartment, sunset window behind her",
+  action:"leaning into the front camera with wide eyes, mid-sentence",
+  prompt:"realistic 12-second vertical 9:16 iphone video of the woman from @image1, sitting at a table in a high-rise apartment, sunset window behind her.\n0:00-0:03: extreme close-up, she leans into the front camera with wide eyes and says \"okay wait\".\n0:03-0:07: medium shot, she tears open the [product] bag and pours some into a small ceramic bowl.\n0:07-0:12: close-up of the bowl, her hand picks one piece and breaks it in half to show the inside.\naudio: quiet apartment room tone, packaging crinkle, crunch, her natural voice.\nno music, no captions, no logos besides the product, no skin smoothing."},
+ {id:"tryon", title:"Try-on", dur:10, blurb:"It works because of the before and after cut. She holds up the piece, hard cut, she's wearing it full body. Keep the room messy: a perfect room screams \"set\".",
+  scene:"lived-in bedroom, unmade bed, clothes on the floor, phone propped on a shelf",
+  action:"holding [item] up toward the camera with both hands, excited",
+  prompt:"realistic 10-second vertical 9:16 video of the woman from @image1 in a lived-in bedroom, unmade bed, clothes on the floor, phone propped on a shelf.\n0:00-0:03: she holds up [item] toward the camera with both hands, excited.\n0:03-0:04: hard cut.\n0:04-0:10: full-body shot, she's now wearing the full outfit, does a small turn and puts her hands on her hips.\naudio: bedroom room tone, fabric rustle, footsteps on wood floor.\nno music, no captions, no text."},
+ {id:"closeup", title:"Close-up detail", dur:8, blurb:"Some products sell in macro. Start tight on the detail, then pull back to show it on her. The golden light does half the work.",
+  scene:"warm golden-hour window light",
+  action:"glancing down at [product] with a slight smile",
+  prompt:"realistic 8-second vertical 9:16 video, warm golden-hour window light.\n0:00-0:04: close-up of [necklace / lip product] on the woman from @image1, the camera slowly drifts, light catching the details.\n0:04-0:08: the camera pulls back to her face, she glances down at it and smiles slightly.\naudio: soft room tone, faint birds outside.\nno music, no captions, no text."},
+ {id:"demo", title:"Demo", dur:15, blurb:"She shows it, uses it, talks while using it. Bathroom, overhead light, hair clipped up. The realness comes from the boring setting.",
+  scene:"small bathroom, hair clipped up, phone propped on the sink",
+  action:"holding [device] up to the camera, explaining what it is",
+  prompt:"realistic 15-second vertical 9:16 video of the woman from @image1 in a small bathroom, hair clipped up, phone propped on the sink.\n0:00-0:04: she holds up [device] to the camera and explains what it is.\n0:04-0:10: she rolls it along her cheekbone, then her forehead, talking casually.\n0:10-0:15: she lowers it and looks at the camera with a small \"see?\" expression.\naudio: bathroom echo, device hum, her natural voice.\nno music, no captions, no beauty filter."},
+ {id:"couch", title:"Couch unboxing", dur:12, blurb:"The vibe is \"I just got this and I'm telling my bestie\". She shakes the pack, shows the front, shows the back.",
+  scene:"sitting on a pink couch in a bright loft",
+  action:"talking to the front camera, holding the camera with one hand",
+  prompt:"realistic 12-second vertical 9:16 selfie video of the woman from @image1 sitting on a pink couch in a bright loft.\n0:00-0:04: she talks to the front camera, holding the camera with one hand.\n0:04-0:08: she pulls [product pouch] into frame and shakes it.\n0:08-0:12: she holds it up next to her face, label facing the camera.\naudio: loft room tone, pouch rattle, her voice.\nno music, no captions."},
+ {id:"recipe", title:"Recipe", dur:15, blurb:"Recipes hold attention because the viewer wants to see the end result. Four beats: ingredients, blender, blend, sip.",
+  scene:"bright home kitchen, fruit and greens on the counter",
+  action:"adding ingredients to the [blender], watching it blend",
+  prompt:"realistic 15-second vertical 9:16 video of the woman from @image1 in a bright home kitchen, fruit and greens on the counter.\n0:00-0:04: she adds spinach and orange to the [blender].\n0:04-0:08: she puts the jar on the base and presses the button.\n0:08-0:12: the green smoothie blends, she watches it.\n0:12-0:15: she pours it into a glass and takes a sip.\naudio: kitchen room tone, blender motor, glass clink.\nno music, no captions."},
+ {id:"walk", title:"Walk-and-sip", dur:8, blurb:"The shortest one. She walks into frame, opens it, drinks it. Eight seconds, zero talking, perfect for paid ads where the text goes on top.",
+  scene:"sunny apartment",
+  action:"walking toward the camera holding [drink pouch], looking at it",
+  prompt:"realistic 8-second vertical 9:16 video of the woman from @image1 in a sunny apartment.\n0:00-0:04: she walks toward the camera holding [drink pouch], looking at it.\n0:04-0:08: she sips through the straw and looks at the camera.\naudio: apartment room tone, plastic crinkle, sip.\nno music, no captions."}
+],
+doneAds: [
+ {id:"onesie", title:"Fluffy onesie unboxing", dur:20, cost:"Muse Video 2, about $1",
+  prompt:"Create a hyper-realistic 20-second vertical 9:16 iPhone UGC video that feels like a spontaneous TikTok unboxing and try-on.\nUse {image1} for the woman's exact identity, facial features, freckles, long dark brown hair, blue bandana, skin tone and body proportions.\nUse {image2} for the exact blue fluffy onesie, preserving its original design, plush texture, oversized ears, light blue belly, buttons and small tail.\nUse {image3} as a reference for how the onesie should fit her body.\n0-4s - She holds a large delivery package in her cozy bedroom. Quick jump cut to a close-up as she looks directly into the camera with a mischievous smile and says:\n'I finally bought myself some very grown-up pajamas.'\n4-8s - She excitedly tears open the package on her bed, pulls out the fluffy blue onesie and unfolds it. Her eyes widen as she discovers the enormous ears.\n'Oh my God! Look at the ears!'\n8-11s - Close-up. She presses the plush fabric against her cheek, gently squeezing it between her fingers.\n'Wait... this is actually so soft.'\nShe brings the fabric toward the camera until it completely covers the lens.\n11-16s - Seamless transition. She's now wearing the onesie, standing barefoot in her bedroom. She playfully lifts both ears, bursts into genuine laughter, turns around and discovers the little tail.\n'STOP! It even has a little tail!'\n16-20s - She dramatically flops onto her bed and pulls the blanket over herself. Final intimate selfie close-up, hood on, warm sunlight across her face. She smiles sleepily and whispers:\n'Yeah... I'm never taking this off.'\nMaintain natural blinking, spontaneous eye movements, realistic breathing, imperfect laughter, expressive facial reactions, accurate lip sync, realistic fabric physics, visible skin pores and subtle handheld camera shake.\nWarm afternoon sunlight, authentic bedroom environment, natural jump cuts, realistic packaging sounds and fabric rustling.\nNo beauty filters, artificial skin smoothing, robotic movements, identity drift, product deformation, background music, subtitles or watermarks."},
+ {id:"hairdye", title:"Hair dye transformation", dur:12, cost:"Wan 3.0, $0.72",
+  prompt:"Create a 12-second hyper-realistic 9:16 iPhone UGC video that feels like a spontaneous TikTok hair transformation recorded by a real person.\n@image1 - exact female identity, facial features, pink bob haircut, skin texture, tattoos and nose piercing.\n00-03s: Extreme close-up in a bright bathroom. She holds a strand of her pink hair beside a tint brush loaded with thick electric blue hair dye. A small drop slowly falls from the brush. She looks directly into the camera, smiles nervously and says:\n'Okay, this might be a terrible idea.'\n03-05s: Natural jump cut. Wearing an oversized white T-shirt and black disposable gloves, she carefully brushes blue dye onto a section of her pink hair. She glances at the mirror and raises her eyebrows with a slightly concerned expression.\n05-08s: Fast, authentic jump cuts. She massages the thick blue dye through her wet hair with both hands. Blue stains appear along her forehead, gloves and white T-shirt. She playfully scrunches her nose at the camera. Include realistic wet hair physics and satisfying squishy application sounds.\n08-12s: Hard cut to an outdoor selfie under a clear blue summer sky. She reveals her freshly dried, vibrant electric blue bob, wearing a white halter top. She turns her head naturally, letting her hair bounce in the breeze, runs her fingers through it, smiles and says: 'I'm obsessed!' She raises her hand to shield her eyes from the sunlight and breaks into genuine laughter.\nInclude natural irregular blinking, subtle breathing, spontaneous eye movements, realistic skin microtexture, imperfect hand gestures, authentic facial expressions, physically accurate hair movement and casual handheld iPhone camera motion.\nPreserve the exact same facial identity throughout every cut.\nNo plastic skin, robotic movements, beauty filters, unnatural hair morphing, subtitles or background music."},
+ {id:"top12", title:"The $12 top", dur:8, cost:"Wan 3.0, $0.48",
+  prompt:"Create an 8-second hyper-realistic 9:16 iPhone selfie UGC video.\n@image1 - preserve exact identity, outfit and environment.\n00-04s: She looks into the camera, casually touches her top and says: 'Okay, I literally just bought this top for twelve dollars.'\n04-06s: She glances upward, pauses naturally and says: 'And honestly...'\n06-08s: She smiles and says: 'I think I need it in every color.'\nInclude natural blinking, subtle breathing, spontaneous eye movements, accurate lip sync and handheld camera movement.\nNo plastic skin, robotic gestures, filters, subtitles or music."}
+],
+record10: "Prop your phone in the car and talk like you're telling a friend about the product. Play with your hair, look away, laugh. Use your own recording or a clip you have the rights to.",
+genjutsu: "Give it a source video (4 to 30 seconds) and your ID card as reference images (up to 30). It rebuilds the person in the clip as your character. Timing and little pauses stay.",
+hookHelper: "Write 10 on-screen hooks for a short vertical video about [product]. Max 7 words each. Each one must point at something the viewer can see in the first 2 seconds. No greetings, no discounts, no health or results claims, no \"I tried it\" claims.",
+script15: "Write a 15-second vertical video script for [product], made for [who buys it].\n0-2s: the hook. Something visible happens, plus one spoken line of max 8 words.\n2-6s: the product up close and the one problem it solves.\n6-12s: proof the viewer can see on screen: open it, pour it, stretch it, compare it.\n12-15s: one action, one reason to do it now.\nGive me a table with time, picture, spoken line and on-screen text. Use only these facts: [facts from the product page]. The speaker is an AI character, so no \"I bought it\", \"I tried it\" or results claims.",
+launchPlanner: "Help me plan a small paid test for a video ad. Ask me one question at a time: the product and its price, product cost, shipping and fees, the platform (TikTok, Meta or Google), the total I can afford to lose, whether purchase tracking works, and which videos I have.\nThen give me:\n1. My break-even cost per sale, with the math.\n2. One campaign: goal, country, audience, daily budget and number of days.\n3. A list of my videos with clear names: product, format, hook, version.\n4. The spend at which I stop a video that has no sales.\nIf my budget is too small for a useful test, say so and suggest a cheaper first step. Mark every guess as a guess.",
+resultsReader: "Here are the results of my video ads: [paste a table with spend, impressions, 3-second or 2-second views, link clicks and purchases for each video].\nMy break-even cost per sale is [amount].\nFor each video work out the hook rate, click rate, conversion rate and cost per sale. Show the formulas.\nThen tell me which number is the first weak one, what to change in the next version, and which videos don't have enough data to judge. Change one thing per version. Don't invent benchmarks: compare my videos with each other.",
+handsFix: "Her left hand holds [product] and stays still. Her right hand makes one slow movement. Five fingers on each hand, relaxed grip.",
+sameGirl: "Use the exact woman from the attached reference photos. Same face shape, eye spacing, nose, hairline, moles and tattoos in the same places. Change only her pose, clothes and room. New scene: [place, light, one small action].",
+firstMessage: "Hi [name], I make short product videos with an AI model.\nI made one for your [product] so you can see it: [link]\nShe's AI-generated and I label her that way. Your product is copied from your own photos.\nWant to see two more openings for it?",
+agentPipeline: "You are going to help me build an AI UGC ad pipeline using GPT-Images 2.5 for stills and Higgsfield for video (Genjutsu for motion transfer). Work with me one step at a time and wait for my answer before each next step. Do not spend money beyond 3 low-resolution test drafts without showing me the estimated cost first.\nStep 1: Ask me for my product, niche, and target buyer. Suggest one character that this buyer would trust (age, style, location, personality).\nStep 2: Write a JSON studio casting prompt for GPT-Images 2.5 (white background, full body, 9:16, real skin texture) and 3 angle prompts (3/4, profile, face close-up). Help me pick the most consistent set as the character's ID card.\nStep 3: Pick the 2 best ad formats for my product from: reaction review, try-on, close-up detail, demo, couch unboxing, recipe, walk-and-sip. Explain why.\nStep 4: For each format, write a timed-beat 9:16 video prompt (who, where, beats, audio, exclusions) and a first-frame still prompt.\nStep 5: Write 10 hook lines for on-screen text for each format.\nStart with Step 1 now."
+};
+const TABLES = {
+models: [
+ {name:"Muse Video", price:"$0.015 a second", cost:"$0.15 for 10 s", note:"720p with sound, up to 10 s. Up to 9 reference photos, no exact first frame. Sold on Revana.", role:"The cheapest drafts"},
+ {name:"Grok Imagine 1.5 Lite", price:"$0.02 a second", cost:"$0.20 for 10 s", note:"480p. 720p is $0.03. Up to 15 s, can start from your photo. Sold by xAI.", role:"Drafts from an approved still"},
+ {name:"Muse Video 2", price:"$0.03 a second", cost:"$0.30 for 10 s", note:"720p with sound, up to 30 s. $0.03 on kie.ai, $0.08 list price.", role:"Long talking clips, like my onesie ad"},
+ {name:"Veo 3.1 Lite", price:"$0.05 a second", cost:"$0.40 for a full 8 s", note:"720p. Google's rate.", role:"Short cutaways"},
+ {name:"Wan 3.0", price:"$0.05 a second", cost:"$0.50 for 10 s", note:"480p. 720p is $0.10, 1080p is $0.20. Up to 30 s, starts on your exact frame.", role:"Finals, like my hair dye ad"}
+],
+hookTypes: [
+ {name:"Look inside", line:"\"Look inside before you buy\"", note:"She opens the product toward the lens. For bags, boxes, anything with a surprise in it."},
+ {name:"The problem", line:"\"Does your cable do this too?\"", note:"Start on the broken or annoying thing. The product comes in at second 2."},
+ {name:"The odd detail", line:"\"Why is the lid upside down?\"", note:"Close-up of one strange feature. The rest of the clip answers the question."},
+ {name:"The switch", line:"\"Same jeans, different top\"", note:"Hard cut from before to after. Works for clothes, rooms and hair color."},
+ {name:"The call-out", line:"\"For people with tiny bags\"", note:"Name the buyer in the first line. Fewer people stay, but the right ones do."},
+ {name:"The count", line:"\"Five pockets, one zip\"", note:"A number she can prove on camera in ten seconds."}
+],
+metrics: [
+ {name:"Hook rate", formula:"3-second plays / impressions", fix:"Low? Change the first 2 seconds. TikTok counts 2-second views, so don't compare it with Meta."},
+ {name:"Hold rate", formula:"ThruPlays / 3-second plays", fix:"Low? The middle is slow. Show the proof earlier."},
+ {name:"Click rate", formula:"Link clicks / impressions", fix:"Low, but people watch? The offer or the last line is unclear."},
+ {name:"Conversion rate", formula:"Purchases / link clicks", fix:"Low? Look at the page, the price and the shipping before you blame the video."},
+ {name:"Cost per sale", formula:"Spend / purchases", fix:"The one that decides. Compare it with your break-even."}
+],
+pay: [
+ {name:"Sell ads to small brands", price:"$75-350 per ad", note:"Find shops with plain photos and no video. Make one sample, then sell the rest."},
+ {name:"Run a monthly package", price:"$1,500-5,000 per month", note:"Around 15 to 30 videos a month for one client. New hooks every week."},
+ {name:"Sell hook variations", price:"$50 per extra hook", note:"Same clip, new opening. It costs you cents and gives the brand another test."},
+ {name:"Charge for ad rights", price:"+30-50% of the base price", note:"Posting a video is one price. Running it as a paid ad is another."},
+ {name:"Earn affiliate commission", price:"% of sales set by each shop", note:"Make labeled demos for products you can link to. Check first that the brand allows AI."},
+ {name:"Advertise your own product", price:"$0 creator fee", note:"Your shop, your margin. Test ten openings before you pay for one creator."}
+],
+fixes: [
+ {sym:"Her face changes", fix:"Attach the same studio photos every time and never build a new frame from an old video. Check four things: marks, eye spacing, hairline, bridge of the nose. Two wrong means delete it."},
+ {sym:"The hands look wrong", fix:"Give each hand one job. One holds, the other moves. Add the Hands fix line to the end of your prompt."},
+ {sym:"You can tell it's AI", fix:"It's too clean. Add one mess: a mug, a charger, a jacket on the chair. Then ask for real skin with the Phone look prompt from chapter 2."},
+ {sym:"She moves too smoothly", fix:"Film the move on your phone and transfer it onto her. The swap trick in chapter 7 shows how."}
+],
+testPrices: [
+ {row:"10 s final, Wan 3.0 at 1080p", price:"$2.00"},
+ {row:"10 s draft, Grok Imagine 1.5 Lite at 480p", price:"$0.20"},
+ {row:"10 s draft, Muse Video at 720p with sound", price:"$0.15"}
+],
+launchPlatforms: [
+ {name:"TikTok", note:"Vertical 9:16. TikTok says results get steadier after about 25 results or 7 days.", budget:"10x your target cost per sale, per day"},
+ {name:"Meta", note:"Vertical 9:16 for Reels and Stories, 4:5 for the feed. Ad buyers quote this number a lot. I couldn't confirm it on Meta's own page.", budget:"About 50 results a week per ad set"},
+ {name:"Google Demand Gen", note:"Google asks for 9:16 and 1:1 videos of 15 to 20 s, plus 16:9 of 15 to 30 s. Wait for 50 conversions before big changes.", budget:"10x your target cost per sale, per day"}
+]
+};
+const APPX = {
+studioCasting: {
+ "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","orientation":"vertical","format":"authentic unretouched smartphone photograph"},
+ "subject": {"gender":"female","age":25,"appearance":{
+  "face":{"shape":"soft oval face with a slightly heart-shaped silhouette","cheekbones":"naturally defined moderately high cheekbones","jawline":"smooth narrow feminine jawline","nose":"small delicate straight nose with a softly rounded tip","proportions":"balanced compact facial proportions with subtle natural asymmetry"},
+  "hair":{"color":"deep dark chocolate brown","style":"casual loosely tied updo with a center part","details":"hair kept clear of the eyes and mouth so the whole face is readable","texture":"natural individual hair strands, subtle flyaways, realistic shine, slightly messy appearance"},
+  "eyes":{"color":"dark brown","shape":"slightly elongated almond-shaped eyes","expression":"relaxed half-lidded gaze directed toward the camera","eyeliner":"thin black winged eyeliner"},
+  "lips":{"shape":"full naturally plump lips, softly defined Cupid's bow","color":"muted warm pinkish brown","finish":"subtle transparent lip gloss","texture":"visible natural vertical lip lines"},
+  "skin":{"tone":"warm light olive complexion","texture":"authentic human skin with visible fine pores, subtle facial peach fuzz, natural microtexture and minor imperfections","details":"slight redness around the nose, naturally uneven pigmentation, subtle under-eye texture","retouching":"absolutely no beauty filters, no digital skin retouching"}}},
+ "outfit": {"top":"plain fitted white cotton tank top","bottom":"plain light blue denim jeans","shoes":"simple white sneakers","accessories":"none"},
+ "pose": {"position":"standing, full body visible from head to shoes","posture":"neutral and relaxed, weight even on both feet","arms":"resting naturally at her sides","head":"straight, facing the camera","gaze":"looking directly into the camera with a calm neutral expression"},
+ "environment": {"location":"photo studio","background":"seamless plain white background","props":"none"},
+ "lighting": {"type":"soft even studio light","direction":"frontal, wide and diffused","shadows":"one faint soft shadow under her feet","restrictions":"no dramatic shadows, no colored light, no rim light"},
+ "camera": {"device":"ordinary smartphone camera","lens":"50mm equivalent","angle":"straight on at chest height","framing":"full body, centered, small margin above the head and below the feet","noise":"subtle authentic digital sensor noise"},
+ "photographic_style": {"genre":"casting photo for a character reference","realism":"indistinguishable from an ordinary real-life photograph","beauty_filter":false,"skin_smoothing":false,"artificial_hdr":false},
+ "negative_prompt": ["plastic skin","waxy skin","AI beauty filter","airbrushed skin","perfect facial symmetry","generic AI influencer face","doll-like appearance","oversized lips","exaggerated bust","extra fingers","malformed hands","cinematic color grading","excessive background blur","3D render","CGI","watermark","text","room","furniture","props","cropped feet"]
+},
+orangeSeats: {
+ "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","orientation":"vertical","format":"authentic unretouched smartphone photograph"},
+ "subject": {"gender":"female","age":25,"appearance":{
+  "face":{"shape":"soft oval face with a slightly heart-shaped silhouette","cheekbones":"naturally defined moderately high cheekbones","jawline":"smooth narrow feminine jawline","nose":"small delicate straight nose with a softly rounded tip","proportions":"balanced compact facial proportions with subtle natural asymmetry"},
+  "hair":{"color":"deep dark chocolate brown","style":"casual loosely tied updo with a center part","details":"long loose strands framing both sides of the face, one prominent curved strand falling across the cheek and lips","texture":"natural individual hair strands, subtle flyaways, realistic shine, slightly messy appearance"},
+  "eyes":{"color":"dark brown","shape":"slightly elongated almond-shaped eyes","expression":"relaxed half-lidded gaze directed toward the camera","eyeliner":"thin black winged eyeliner"},
+  "lips":{"shape":"full naturally plump lips, softly defined Cupid's bow","color":"muted warm pinkish brown","finish":"subtle transparent lip gloss","texture":"visible natural vertical lip lines"},
+  "skin":{"tone":"warm light olive complexion","texture":"authentic human skin with visible fine pores, subtle facial peach fuzz, natural microtexture and minor imperfections","details":"slight redness around the nose, naturally uneven pigmentation, subtle under-eye texture","retouching":"absolutely no beauty filters, no digital skin retouching"}}},
+ "outfit": {"top":"fitted white cotton camisole with thin shoulder straps","bottom":"light blue denim jeans","accessories":"medium-sized thin metallic hoop earrings","nails":"long almond-shaped glossy bright red nails"},
+ "pose": {"position":"sitting in the driver's seat of a parked car","posture":"casual relaxed forward lean toward the steering wheel","arms":"one arm extending across the foreground resting on the steering wheel, the other hand resting on the upper arm","head":"slightly tilted head with chin subtly lowered","gaze":"looking toward the camera with relaxed eyes"},
+ "environment": {"location":"inside a modern sporty compact car","seats":"dark charcoal gray fabric seats with bright orange inserts","roof":"large panoramic glass sunroof","exterior":"blue sky with white clouds, ordinary urban overpass visible through the windows, no luxury commercial atmosphere"},
+ "lighting": {"type":"authentic natural afternoon sunlight","direction":"sunlight entering diagonally through the side window and panoramic roof","shadows":"naturally uneven shadows across the face, arms and car interior","restrictions":"no studio lighting, no artificial rim light, no cinematic glow"},
+ "camera": {"device":"ordinary smartphone camera","lens":"26mm equivalent wide-angle lens","angle":"slightly low close-range camera angle","framing":"medium close-up showing the face, upper body, arms, steering wheel and car interior","noise":"subtle authentic digital sensor noise","exposure":"slightly imperfect automatic smartphone exposure"},
+ "photographic_style": {"genre":"casual candid social media photography","realism":"indistinguishable from an ordinary real-life photograph","beauty_filter":false,"skin_smoothing":false,"artificial_hdr":false},
+ "negative_prompt": ["plastic skin","waxy skin","AI beauty filter","airbrushed skin","perfect facial symmetry","generic AI influencer face","doll-like appearance","oversized lips","exaggerated bust","extra fingers","malformed hands","studio photography","cinematic color grading","excessive background blur","3D render","CGI","watermark","text"]
+},
+redSeats: {
+ "resolution": "1080x1920","aspect_ratio": "9:16",
+ "photography_style": "Authentic casual unedited iPhone selfie taken inside a parked luxury car, ordinary personal camera roll photograph, spontaneous and naturally imperfect",
+ "subject": {"age":24,"gender":"female","appearance":"Exceptionally pretty young adult woman with delicate Southern European facial features, soft feminine beauty, youthful adult appearance, naturally warm light beige complexion",
+  "face":{"shape":"Compact soft oval face with subtle heart-shaped proportions","proportions":"Slightly wider upper cheeks, shorter lower facial third, delicate narrow jaw","cheeks":"Soft naturally rounded cheeks with subtle fullness and warm peach blush","jawline":"Smooth, petite, gently narrowing without angular definition","chin":"Small delicate softly rounded chin","expression":"Soft serious expression, slightly playful natural pout, relaxed eyes, quietly confident","head_position":"Head tilted approximately 14 degrees toward the right side of the image, face slightly rotated, chin gently lowered"},
+  "eyes":{"shape":"Medium-large feminine almond-shaped eyes with a softly rounded central opening and subtly elongated outer corners","color":"Rich dark chocolate brown","iris":"Large natural brown irises with realistic radial details","eyelids":"Delicate visible eyelid folds","gaze":"Looking directly into the smartphone camera with soft slightly curious eyes","eye_opening":"Naturally open and expressive, relaxed lower eyelids","catchlights":"Small realistic daylight window reflections","sclera":"Natural ivory white"},
+  "eyebrows":{"shape":"Medium thickness, elongated, mostly straight with a very subtle graceful arch","color":"Natural medium-dark chocolate brown, slightly lighter than the hair","density":"Moderate density with visible skin between individual hairs","inner_brows":"Soft feathered beginnings with fine upwardgrowing hairs","middle":"Neatly shaped, relatively slim and smooth","tails":"Fine elongated tapered ends","finish":"Naturally groomed, soft and feminine, minimal eyebrow makeup","avoid":"Bushy eyebrows, extremely thick eyebrows, black blocky eyebrows, excessive brow lamination"},
+  "eyelashes":{"upper":"Long delicate black eyelashes with individually visible fine strands","shape":"Naturally curled upward with a subtle outward sweep","outer_corners":"Slightly longer wispy lashes creating a soft feminine cat-eye appearance","lower":"Fine short individually separated lower eyelashes","mascara":"Light black mascara with natural irregular spacing","density":"Medium, elegant and realistic"},
+  "nose":{"shape":"Petite narrow straight nose","bridge":"Slim delicate smooth bridge","tip":"Small softly rounded slightly upturned tip","nostrils":"Compact and delicate","highlight":"Small natural daylight reflection on the nose tip"},
+  "lips":{"priority":"Very high","shape":"Naturally very full plush lips with pronounced central volume and a compact mouth width","upper_lip":"Thick pillowy upper lip with two softly rounded peaks and a shallow Cupid's bow","lower_lip":"Full rounded cushion-like lower lip with prominent central fullness","volume_ratio":"Upper lip 46 percent, lower lip 54 percent","projection":"Both lips naturally projected slightly forward","expression":"Soft closed-mouth pout, lips gently pressed together and subtly pushed forward as if about to blow a gentle kiss","corners":"Relaxed slightly downward mouth corners","lip_liner":"Clearly visible muted cocoa rose-brown lip pencil outlining both lips, softly blended inward","lip_color":"Warm dusty pink nude with rosy mauve undertones","center_color":"Slightly lighter natural rosy pink","finish":"Moisturized satin finish with a subtle natural sheen","texture":"Fine vertical lip creases, realistic soft lip tissue and natural pigmentation","avoid":"Thin upper lip, wide mouth, flat lips, smile, exaggerated duck face, artificial filler appearance"},
+  "skin":{"complexion":"Light warm olive beige with gentle golden peach undertones","texture":"Real healthy human skin photographed at normal smartphone selfie distance","details":["Subtle naturally visible pores","Very fine facial peach fuzz","Soft under-eye texture","Slight uneven skin pigmentation","Faint natural redness around the nose","Soft pink cheeks","Natural highlights on the nose","Small realistic imperfections"],"finish":"Naturally hydrated skin with soft daylight reflections","beauty_marks":"Very few tiny barely noticeable beauty marks","freckles":"Almost none","retouching":"None","skin_smoothing":false,"beauty_filter":false,"airbrushing":false},
+  "makeup":{"style":"Soft feminine everyday clean makeup","base":"Lightweight sheer skin tint","blush":"Delicate warm peach-pink blush across upper cheeks","eyes":"Minimal neutral brown eyeshadow and extremely thin brown lash line","lips":"Defined nude brown lip liner with muted rosy pink satin lipstick","contour":"Minimal"},
+  "hair":{"color":"Dark chocolate brown with soft natural chestnut reflections","parting":"Straight central middle part","texture":"Silky smooth naturally straight hair with gentle loose bends","roots":"Relatively flat smooth roots with minimal volume","length":"Long hair reaching the middle of the chest","front":"Soft symmetrical curtain layers framing both sides of the face, curving gently outward near the cheeks","ends":"Loose soft curved ends resting naturally on the shoulders","placement":"Most hair falling behind the shoulders, several delicate strands falling forward","details":"Fine individual strands and a few natural flyaways"},
+  "body":{"build":"Slim feminine hourglass figure with naturally soft curves","shoulders":"Delicate relaxed shoulders","collarbones":"Softly visible","bust":"Naturally full and rounded, moderately generous volume, proportionate to a slender adult body","waist":"Slim naturally defined waist","posture":"Relaxed seated posture with upper body leaning slightly toward the camera","anatomy":"Realistic natural body proportions and gravity"}},
+ "clothing": {"top":{"type":"Tight fitted black sleeveless scoop-neck tank top","color":"Deep matte black","fabric":"Smooth stretchy cotton jersey","neckline":"Wide low rounded U-shaped neckline","straps":"Medium width approximately 3 centimeters","fit":"Closely fitted with natural fabric tension across the chest and waist","details":"Visible thin stitched neckline border and realistic fabric microtexture"},
+  "underlayer":{"priority":"High","type":"Delicate white floral lace camisole underneath the black tank top","color":"Soft ivory white","visibility":"Approximately 1.5 to 2 centimeters of white floral lace clearly visible above the black scoop neckline","pattern":"Intricate embroidered floral patterns with small flowers, delicate leaves and fine decorative threads","edges":"Soft scalloped embroidered lace edges with tiny repeating floral shapes","placement":"Following the entire curved neckline naturally, slightly more visible toward the center and upper sides","texture":"Realistic fine white lace embroidery with delicate textile details and natural fabric folds","layering":"Clearly distinguishable white lace inner garment underneath the fitted black outer tank top","coverage":"Opaque white lining beneath the decorative floral embroidery","fit":"Naturally fitted against the body with realistic fabric tension","dominant_garment":"Black fitted tank top remains the dominant visible garment","visual_balance":"Elegant subtle contrast between matte black cotton and delicate white floral lace"},
+  "bottom":"Dark charcoal washed denim jeans","belt":"Slim black leather belt with small gold buckle",
+  "jewelry":{"earrings":"Tiny minimalist polished gold hoop earrings","necklace":{"type":"Extremely thin delicate plain gold chain necklace","material":"Warm yellow gold","thickness":"Approximately 0.7 millimeters","length":"Resting naturally slightly below the collarbones","design":"Simple continuous fine gold chain with tiny individual links","pendant":false,"letters":false,"charms":false,"decorations":false,"details":"Subtle realistic metallic reflections, natural curvature following the neck"},"additional_accessories":"None"}},
+ "composition":{"photograph_type":"Handheld front-facing smartphone selfie","framing":"Close upper-body selfie cropped immediately below the waist","subject_scale":"Woman occupies approximately 75 percent of the image width","face_position":"Slightly left of center","face_width":"Approximately 34 percent of the total image width","headroom":"19 percent","camera_distance":"55-65 centimeters","camera_height":"Slightly above eye level","camera_angle":"Gentle downward angle","head_tilt":"Noticeable gentle tilt toward image right","pose":"One arm holding the smartphone outside the frame, opposite arm resting naturally toward the center console","foreground":"Minimal visible extended arm, no oversized forearm","crop":"Top of head to belt buckle","perspective":"Natural smartphone selfie perspective"},
+ "environment":{"location":"Inside a parked modern luxury sports SUV","driver_seat":"Bright crimson red leather sports seat","passenger_seat":"Empty vivid red leather sports seat with black horizontal decorative inserts and red stitching","headrests":"Red rectangular padded leather headrests","roof":"Deep black suede ceiling occupying most of the upper background","sunroof":"Narrow visible section of panoramic glass roof along the very top edge","outside":"Sunny green trees, grass and sidewalk visible through the right passenger window","seatbelt":"Black seatbelt crossing diagonally along the lower waist","steering_wheel":"Only a tiny cropped portion visible in the bottom right corner"},
+ "lighting":{"source":"Bright soft natural daylight through the windshield","direction":"Mostly frontal with gentle side illumination","face_brightness":"Evenly illuminated face with soft warm highlights","skin_shadows":"Delicate natural shadows under the chin and hair","interior":"Dark ceiling contrasting with bright red leather seats","sunlight":"Small direct sunlight patch on the passenger seat","white_balance":"Neutral slightly warm daylight","flash":false,"artificial_light":false},
+ "camera":{"device":"iPhone 14 Pro front camera","lens":"24mm equivalent","mode":"Standard Photo","portrait_mode":false,"focus":"Natural smartphone autofocus","sharpness":"Slightly soft native smartphone detail","contrast":"Moderate natural contrast","noise":"Subtle realistic mobile sensor noise","compression":"Light smartphone image compression","background":"Naturally detailed and recognizable","processing":"Unedited straight from the phone camera"},
+ "realism_priority":["Authentic human skin texture","Natural facial asymmetry","Realistic individual eyelashes","Naturally groomed medium-thickness eyebrows","Full naturally projected rosy nude lips","Visible natural lip creases","Realistic soft facial features","Delicate white floral lace visible above black neckline","Plain thin gold chain without any pendant","Natural smartphone photography imperfections","Realistic fabric tension and gravity","Unfiltered personal camera roll aesthetic"],
+ "negative_prompt":["AI-generated appearance","AI beauty aesthetic","plastic skin","waxy face","porcelain skin","rubber skin","airbrushed skin","beauty filter","skin smoothing","excessive skin detail","artificial pores","excessive freckles","large facial moles","mature facial features","elongated face","angular masculine jaw","hollow cheeks","long nose","very thick eyebrows","bushy eyebrows","thin lips","wide mouth","flat upper lip","smiling","visible teeth","heavy makeup","fake eyelashes","excessively voluminous hair","messy hair","oversized foreground arm","distant camera","full body framing","large visible sunroof","letter A pendant","letter necklace","initial necklace","gold pendant","necklace charms","decorative necklace","heart pendant","thick gold chain","multiple necklaces","completely hidden white lace","barely visible white lace","excessive white lace","white outer tank top","transparent clothing","unrealistic anatomy","professional fashion photography","studio lighting","cinematic grading","extreme HDR","artificial bokeh","oversharpening","3D render","CGI","digital illustration","text","watermark"]
+},
+pinkBob: {
+ "output": {"width":1080,"height":1920,"aspect_ratio":"9:16","style":"authentic unretouched iPhone selfie"},
+ "subject": {"gender":"female","age":24,"appearance":"Young woman with delicate Mediterranean features, warm sun-kissed caramel skin and a naturally slim build.",
+  "face":{"shape":"soft elongated oval with subtle heart-shaped proportions, naturally high cheekbones, youthful cheeks, delicate tapered jawline and small rounded chin","skin":"warm golden olive tan, visible pores, subtle peach fuzz, natural pigmentation, tiny imperfections, sun-flushed cheeks and realistic skin microtexture","eyes":"elongated almond-shaped dark espresso brown eyes, slightly hooded eyelids, lifted outer corners, long separated dark lashes","eyebrows":"thick dark brown, predominantly straight with a gentle arch, naturally feathered individual hairs","nose":"small delicate nose, narrow straight bridge, softly rounded slightly upturned tip, compact nostrils and a single thin gold hoop on the viewer's left nostril","lips":{"shape":"naturally full compact lips, softly defined cupid's bow, rounded upper lip peaks and fuller centrally plump lower lip","color":"muted warm dusty rose pink with subtle terracotta and mauve undertones, slightly darker natural lip borders","upper_lip":"#A65F62","lower_lip":"#C77A7C","texture":"visible delicate vertical lip lines, soft satin finish and natural moisture","position":"closed, gently compressed and slightly pushed forward"}},
+  "makeup":"Sheer skin tint, warm coral blush across cheeks and nose, subtle bronze, soft taupe eyeshadow, elongated black winged eyeliner, separated mascara lashes and muted dusty rose tinted lip balm."},
+ "expression":{"priority":"highest","description":"Playful sun-induced grimace, slightly annoyed but cute and spontaneous. Looking directly into the camera, strongly squinting both eyes with one slightly more closed, eyebrows pulled inward, nose visibly scrunched upward with realistic horizontal and diagonal wrinkles across the bridge, raised cheeks, fine under-eye creases and closed lips forming a subtle pout. No visible teeth."},
+ "hair":{"style":"straight chin-length blunt bob with slightly longer front strands, central part and softly inward-curved ends","color":"muted pastel dusty rose pink with warm strawberry and salmon undertones","base":"#D58D98","highlights":"#F0B4BA","shadows":"#AF6575","texture":"individual fine strands, slightly darker roots, natural flyaways, subtle wind movement and bright sunlight reflections"},
+ "tattoos":{"placement":"Only on the raised arm on the viewer's left, from shoulder to wrist. Opposite arm completely tattoo-free.","style":"delicate feminine single-needle fine-line patchwork tattoos, slightly faded charcoal black ink, minimalist vintage hand-drawn illustrations","shoulder":"medium-sized barbed wire heart","upper_arm":"delicate flying fairy, tiny house with a heart, vintage car, safety pin with hearts and small MADE IN HEAVEN lettering","elbow":"tiny love letter envelope and playing dice","forearm":"thin ribbon bow with flowing tails, vintage teddy bear, delicate long-stem rose and miniature hearts","distribution":"independent scattered designs of different sizes with generous bare skin between them, approximately 65 percent clean skin","realism":"healed ink embedded beneath natural skin texture, visible pores, subtle fading, realistic anatomical curvature and sunlight interaction. Several tattoos clearly visible on the raised forearm."}},
+ "pose":{"position":"Standing casually outdoors facing the camera, chin slightly lowered and shoulders relaxed","raised_arm":"Tattooed arm raised from the left side of the frame, elbow extending outward, forearm diagonally visible, hand held horizontally above the eyebrows to shield the eyes from sunlight, palm facing downward, fingers naturally extended together toward the right","other_arm":"clean untattooed arm naturally holding the smartphone outside the frame","nails":"medium-long almond-shaped milky ivory white manicure","jewelry":"two delicate gold rings, thin gold necklace with a tiny heart pendant and small gold nose hoop"},
+ "clothing":{"outfit":"minimalist ivory white halter bikini top with thin straps, subtle bow detail and realistic matte fabric texture"},
+ "environment":{"background":"uninterrupted vivid azure blue cloudless summer sky","atmosphere":"hot sunny summer vacation afternoon"},
+ "camera":{"device":"iPhone front-facing camera","lens":"24mm equivalent","distance":"75-85 cm","angle":"slightly below eye level looking gently upward","framing":"25 percent wider than a typical close-up selfie, framed from above the head to the lower ribcage, complete hairstyle, raised hand, tattooed forearm, shoulders and upper torso visible","composition":"centered vertical portrait with natural blue sky around the subject and 10 percent headroom","quality":"ordinary smartphone sharpness, subtle digital grain, natural autofocus, slight handheld imperfections and realistic color reproduction"},
+ "lighting":{"source":"strong direct midday sunlight from above and slightly left","details":"raised hand casting a natural horizontal shadow over the forehead and upper eyes, soft blue sky ambient fill, bright highlights on pink hair, tattooed arm, shoulders and collarbones, realistic uneven exposure and subtle summer skin sheen"},
+ "negative_prompt":"plastic skin, AI retouching, beauty filters, waxy face, excessive smoothing, cosmetic surgery, lip fillers, exaggerated features, perfect symmetry, neutral expression, smiling, missing nose wrinkles, synthetic hair, extra fingers, deformed anatomy, tattoos on both arms, heavy blackwork, sticker tattoos, extreme close-up, cropped head, studio lighting, excessive HDR, CGI, watermark"
+}
+};
+const APPX_LIST = [
+ {id:"studioCasting", title:"Studio casting photo", note:"GPT-Images 2.5, image prompt. White background, full body, 9:16, real skin texture. Your casting anchor."},
+ {id:"orangeSeats", title:"Car selfie, orange seats", note:"GPT-Images 2.5, image prompt. Parked car, panoramic sunroof, afternoon sun."},
+ {id:"redSeats", title:"Car selfie, red seats", note:"GPT-Images 2.5, image prompt. Luxury SUV, crimson seats, lace camisole detail."},
+ {id:"pinkBob", title:"Pink bob in the sun", note:"GPT-Images 2.5, image prompt. Summer sky, squint expression, fine-line tattoos."}
+];
+const ENGINE_PLAN = [
+ {n:1,  t:"Stack", c:"Chapter 1 — three tools: GPT-Images 2.5 stills, Higgsfield motion + sound, Genjutsu swap. One local render path (ComfyUI Wan 2.2) instead of a fourth tool."},
+ {n:2,  t:"Models", c:"Chapter 2 — cheap model for drafts, sharp model for finals. Price table, phone-look prompt, two-model check."},
+ {n:3,  t:"Character", c:"Chapter 3 — upload her photo, fill the character file, generate the casting JSON, the 9-view ID card prompt and the voice."},
+ {n:4,  t:"Life", c:"Chapter 4 — scenes: one location, one light, one reason. Selfie template + the three car/sun JSON prompts."},
+ {n:5,  t:"Product lock", c:"Chapter 5 — product photo + three never-change details. Product lock prompt + motion-only 6s prompt."},
+ {n:6,  t:"Formats", c:"Chapter 6 — the 7 formats plus the 3 finished ads. Pick 2-3, fill [product], generate timed-beat prompts + first frames."},
+ {n:7,  t:"Swap", c:"Chapter 7 — motion transfer: record 10 s, Genjutsu rebuilds her in the clip. Optional path when motion looks AI."},
+ {n:8,  t:"Hooks", c:"Chapter 8 — six hook types, hook helper (10 lines, 7 words max), 15-second script in four parts."},
+ {n:9,  t:"Ad", c:"Chapter 9 — captions and hook on frame 1, cut the first half second, one imperfection, AI label + paid promotion."},
+ {n:10, t:"Test", c:"Chapter 10 — draft cheap, finish sharp. Price table, duration lock, 3-draft cost gate."},
+ {n:11, t:"Launch", c:"Chapter 11 — TikTok / Meta / Google budgets, buy your own product first, goal, budget math, launch planner."},
+ {n:12, t:"Numbers", c:"Chapter 12 — break-even calculator, five metrics, stop rule (3x break-even), results reader."},
+ {n:13, t:"Fix", c:"Chapter 13 — face drift, hands, too clean, too smooth. One fix line each, change one thing per run."},
+ {n:14, t:"Paid", c:"Chapter 14 — six ways to earn, first message to a brand, packs, affiliate rules, never-claim rule."},
+ {n:15, t:"Agent & render", c:"Chapter 15 — the agent pipeline prompt, then the render: project.json -> ComfyUI Wan 2.2 workflow -> final UGC video."}
+];
+
+/* ============================ STATE ============================ */
+const LS = "athem_ugc_engine_v1";
+let P = {
+ character:{name:"", age:"25", city:"", job:"", budget:"", face:"", marks:"", body:"", style:"", neverWears:"", personality:"", contradiction:"", voice:"", rooms:"", props:"", topics:"", neverDoes:"", bioAI:""},
+ product:{name:"", price:"", category:"", facts:"", persona:"", niche:"", neverChange:["seam","logo","color"]},
+ photos:{her:null, product:null, firstFrame:null},
+ scenes:[], formats:[], hooks:[],
+ ad:{captions:true, cutFirst:true, imperfection:"", label:true},
+ test:{draftModel:"Muse Video", duration:"10 s"},
+ launch:{platform:"TikTok", budget:"", days:"7"},
+ metrics:{price:"40", cost:"12", shipping:"5", fees:"3"},
+ render:{format:"reaction", seconds:"10", aspect:"9:16", seed:"", handsFix:false},
+ done:{}
+};
+function loadP(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s && s.character) P = Object.assign(P, s); }catch(e){} }
+function saveP(){ localStorage.setItem(LS, JSON.stringify(P)); }
+function getPath(o,path){ return path.split(".").reduce((a,k)=> (a==null?undefined:a[k]), o); }
+function setPath(o,path,v){ const ks=path.split("."); const last=ks.pop(); let t=ks.reduce((a,k)=>{ if(a[k]===undefined||typeof a[k]!=="object") a[k]={}; return a[k]; }, o); t[last]=v; }
+
+/* ============================ DOM HELPERS ============================ */
+const $ = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> [...(r||document).querySelectorAll(s)];
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function dl(name, text){ const b=new Blob([text],{type:"text/plain;charset=utf-8"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function dlJson(name, obj){ dl(name, JSON.stringify(obj,null,2)); }
+function copyText(t){ if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t); const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); return Promise.resolve(); }
+function pcard(title, meta, text, id){
+ return `<div class="pcard" id="pc-${id}"><div class="phead"><span class="ptitle">${title}</span><span class="pmeta">${meta||""}</span></div><pre id="pre-${id}">${esc(text)}</pre><div class="pbtns"><button class="b sm" data-copy="pre-${id}">Copy</button><button class="b sm" data-dl="dl-${id}">Download</button></div></div>`;
+}
+function wire(root){
+ $$("#"+root+" [data-copy]").forEach(btn=>{ btn.onclick=()=>{ const el=document.getElementById(btn.dataset.copy); copyText(el.textContent); btn.textContent="Copied"; setTimeout(()=>btn.textContent="Copy",1200); }; });
+ $$("[data-dl]",root).forEach(btn=>{ btn.onclick=()=>{ const el=document.getElementById(btn.dataset.dl); dl(el.id.replace("dl-","")+".txt", el.textContent); }; });
+}
+
+/* ============================ STEPS ============================ */
+const STEPS = [
+ {id:"plan", n:"", t:"Engine plan", label:"Engine plan"},
+ {id:"s1", n:"1", t:"Set up the stack", label:"Stack"},
+ {id:"s2", n:"2", t:"Pick your AI model", label:"Models"},
+ {id:"s3", n:"3", t:"Cast your character", label:"Character"},
+ {id:"s4", n:"4", t:"Put her in a life", label:"Life"},
+ {id:"s5", n:"5", t:"Lock the product", label:"Product lock"},
+ {id:"s6", n:"6", t:"Shoot the 7 formats", label:"Formats"},
+ {id:"s7", n:"7", t:"Use the swap trick", label:"Swap"},
+ {id:"s8", n:"8", t:"Write hooks that stop the scroll", label:"Hooks"},
+ {id:"s9", n:"9", t:"Turn the clip into an ad", label:"Ad"},
+ {id:"s10", n:"10", t:"Test hooks for cents", label:"Test"},
+ {id:"s11", n:"11", t:"Launch it on TikTok, Meta and Google", label:"Launch"},
+ {id:"s12", n:"12", t:"Read the numbers", label:"Numbers"},
+ {id:"s13", n:"13", t:"Fix it fast", label:"Fix"},
+ {id:"s14", n:"14", t:"Get paid for it", label:"Paid"},
+ {id:"s15", n:"15", t:"Hand it to your agent", label:"Agent & render"},
+ {id:"appx", n:"+", t:"Appendix — four JSON image prompts", label:"Appendix"}
+];
+let current = "plan";
+
+function renderNav(){
+ $("#nav").innerHTML = STEPS.map(s=>{
+  const done = s.id==="plan"||s.id==="appx" ? "" : (P.done[s.id] ? " done" : "");
+  return `<button class="navitem${current===s.id?" active":""}${done}" data-step="${s.id}"><span class="n">${s.n||"0"}</span><span>${s.label}</span></button>`;
+ }).join("");
+ $$("#nav [data-step]").forEach(b=> b.onclick=()=>{ current=b.dataset.step; saveP(); render(); });
+}
+
+function stepHtml(id){
+ switch(id){
+  case "plan": return stepPlan();
+  case "s1": return step1(); case "s2": return step2(); case "s3": return step3();
+  case "s4": return step4(); case "s5": return step5(); case "s6": return step6();
+  case "s7": return step7(); case "s8": return step8(); case "s9": return step9();
+  case "s10": return step10(); case "s11": return step11(); case "s12": return step12();
+  case "s13": return step13(); case "s14": return step14(); case "s15": return step15();
+  case "appx": return stepAppx();
+ }
+}
+function bindStep(id){
+ const root = $("#main");
+ $$("[data-p]",root).forEach(el=>{
+  const v = getPath(P, el.dataset.p);
+  if(el.type==="checkbox"){ el.checked = v===undefined?true:!!v; }
+  else if(v!==undefined && v!==null) el.value=v;
+  el.addEventListener("input",()=>{
+   const val = el.type==="checkbox" ? el.checked : el.value;
+   setPath(P, el.dataset.p, val); saveP();
+   if(el.dataset.p.startsWith("render.") || el.dataset.p.startsWith("formats")) refreshDyn();
+  });
+ });
+}
+
+/* ---------- Step renderers ---------- */
+function stepPlan(){
+ return `<div class="step" id="step">
+ <h1>Engine plan</h1>
+ <p class="lede">What this engine does, step by step. Every chapter of the playbook is wired here: the photo you upload becomes a project JSON, every step fills its slots, and the last step hands the project to the local render pipeline for the final UGC video.</p>
+ <div class="grid two">
+ <div class="card"><h4>What you feed it</h4><p>Her photo, the product photo, the product facts, the character file, the scenes, the formats, the hooks. Everything the playbook asks the model for, the engine fills from your inputs.</p></div>
+ <div class="card"><h4>What it gives back</h4><p>A <b>project.json</b> (character + product + scenes + formats + hooks + prompts), a <b>casting JSON</b>, <b>ID card prompt</b>, <b>scene prompts</b>, <b>format prompts</b>, <b>hook scripts</b>, and a <b>ComfyUI render workflow</b> for the final video.</p></div>
+ </div>
+ <h2>The 15 engine steps</h2>
+ <table class="t"><tr><th style="width:34px">#</th><th>Step</th><th>Chapter</th></tr>
+ ${ENGINE_PLAN.map(p=>`<tr><td class="mono">${p.n}</td><td><b>${p.t}</b></td><td>${p.c.split("—")[0]}</td></tr>`).join("")}
+ <tr><td class="mono">+</td><td><b>Appendix</b></td><td>Four full JSON image prompts (studio casting, orange seats, red seats, pink bob).</td></tr>
+ </table>
+ <h2>The render path</h2>
+ <div class="card"><p>The last step turns the project into a <b>ComfyUI Wan 2.2 workflow</b> (5B TI2V, 720p, 9:16 or 16:9, frames = seconds x 24 + 1) plus <b>runner.py</b>: it uploads your first-frame still, posts the workflow to ComfyUI on this Mac (127.0.0.1:8188), waits, and saves the final <b>ugc_*.mp4</b>. The alternative stays in the playbook: paste the agent pipeline prompt into any agent and let it walk you through the five build steps.</p></div>
+ <h2>How to use it</h2>
+ <ol><li>Upload her photo and the product photo (Step 3 and Step 5).</li><li>Fill the character file and the product facts.</li><li>Build 5-10 scenes, pick 2-3 formats, write hooks.</li><li>Generate the prompts, download <b>project.json</b>.</li><li>Render: download the workflow + runner.py, run it on the Mac with ComfyUI up.</li></ol>
+ <div class="toolbar"><button class="b primary" id="dlProject">Download project.json</button><button class="b" id="dlProjectPh">Download project.json (with photos)</button></div>
+ </div>`;
+}
+function step1(){
+ return `<div class="step" id="step">
+ <h1>1 · Set up the stack</h1>
+ <p class="lede">Three jobs, three tools. Every extra tool is one more place where her face can drift. You don't need the best model. You need a cheap one for drafts and a sharp one for the final.</p>
+ <div class="grid three">
+ <div class="card"><h4>Make stills in GPT-Images 2.5</h4><p class="meta">stills · character · ID card · first frames</p><p>It runs inside ChatGPT and builds the character, the ID card and every first frame. Prompts are written as JSON, because the model stops guessing when every detail has its own field.</p></div>
+ <div class="card"><h4>Add motion and sound in Higgsfield</h4><p class="meta">video · sound · Marketing Studio</p><p>Upload the still, describe the beats, and she moves. For product ads, Higgsfield Marketing Studio turns one character photo and one product into a full UGC ad.</p></div>
+ <div class="card"><h4>Keep Genjutsu for the swap</h4><p class="meta">motion transfer · step 7</p><p>Higgsfield Genjutsu takes the motion from an existing clip and puts your character into it. Chapter 7 is all about this one.</p></div>
+ </div>
+ <h2>The local render path</h2>
+ <div class="card"><p><b>ComfyUI Wan 2.2 on this Mac</b> (127.0.0.1:8188) is the fourth tool the engine adds: 5B TI2V (wan2.2_ti2v_5B_fp16), 720p, 121 frames = 5 s, 20 steps, uni_pc. Step 15 generates its workflow JSON from your project. Memory is isolated — Wan only loads when a workflow runs, so it coexists with the H3 NSFW pipeline on disk.</p></div>
+ <h2>Rules from the chapter</h2>
+ <ul><li>Three jobs, three tools. Every extra tool is one more place where her face can drift.</li><li>Cheap model for drafts, sharp model for the final.</li><li>UGC is filmed by the person in the video: phone camera, arm's length, front lens, bad-on-purpose lighting.</li></ul>
+ </div>`;
+}
+function step2(){
+ return `<div class="step" id="step">
+ <h1>2 · Pick your AI model</h1>
+ <p class="lede">You don't need the best model. You need a cheap one for drafts and a sharp one for the final.</p>
+ <h2>Match the model to the job</h2>
+ <table class="t"><tr><th>Model</th><th>Price</th><th>10 s cost</th><th>Notes</th><th>Role</th></tr>
+ ${TABLES.models.map(m=>`<tr><td><b>${m.name}</b></td><td class="mono">${m.price}</td><td class="mono">${m.cost}</td><td>${m.note}</td><td>${m.role}</td></tr>`).join("")}
+ </table>
+ <p class="hint">Seller prices, checked December 27, 2026. Muse Video on Revana is the lowest confirmed ($10 minimum top-up). Grok is from xAI, Wan 3.0 from WaveSpeed. Stills and retries cost extra. Prices move every month — open the seller's page before you plan a budget.</p>
+ <h2>Drafts only have to show the pacing, the hands and the hook</h2>
+ <p class="hint">Run them on the cheapest model that accepts your photo. Pay for 1080p once, when a draft wins. Check three things before you pay: does it start on your exact frame or only take reference photos? Does sound cost extra? How many seconds can one clip run? These decide the real price.</p>
+ <h2>Run one prompt through two models</h2>
+ <p class="hint">Every model has a default look, and some go straight to polished influencer. Keep the one that looks more like your camera roll.</p>
+ ${pcard("Phone look","image · GPT-Images 2.5 / any still model", LIB.phoneLook,"phone")}
+ <div class="grid two">
+ <div><label class="f">Draft model (used in Step 10)</label><select data-p="test.draftModel"><option>Muse Video</option><option>Grok Imagine 1.5 Lite</option><option>Muse Video 2</option><option>Veo 3.1 Lite</option><option>Wan 3.0</option></select></div>
+ <div><label class="f">Final model</label><input type="text" data-p="test.finalModel" value="Wan 3.0 (1080p)"/></div>
+ </div>
+ </div>`;
+}
+function step3(){
+ return `<div class="step" id="step">
+ <h1>3 · Cast your character</h1>
+ <p class="lede">Decide who she is before you make a single ad: age, style, where she lives, what she'd actually buy. A face isn't a person. She needs a job, a home, a budget and two or three marks with exact places. If it isn't in the file, it isn't true about her.</p>
+ <h2>Upload her photo</h2>
+ <div class="upload" id="upHer"><input type="file" id="fileHer" accept="image/*" style="display:none"/><button class="b" id="btnHer">Choose her photo</button><div id="thumbHer"></div></div>
+ <h2>Cast like a brand, not like a fan</h2>
+ <p class="hint">A blonde who reviews snacks in a high-rise. A redhead with a messy bedroom who lives for thrift fits. None of them are interchangeable. The audience has to believe she'd buy the product without being paid. Shoot her in a studio first: plain white background, soft even light, full body, neutral pose. This is your casting photo, and it's what you feed the model every time you need her again.</p>
+ <h2>The character file</h2>
+ <div class="grid two">
+ ${[["name","Name"],["age","Age (clearly adult)"],["city","City"],["job","Job"],["budget","What she can afford"],["face","Face (shape, eyes, marks)"],["marks","2-3 distinguishing marks with exact positions"],["body","Body"],["style","Everyday style"],["neverWears","What she never wears"],["personality","3 personality words"],["contradiction","1 contradiction"],["voice","Voice"],["rooms","Her 3 rooms"],["props","Props that repeat"],["topics","3 topics she posts about"],["neverDoes","What she never does"],["bioAI","Bio line: she is AI"]].map(([k,l])=>`<div><label class="f">${l}</label><input type="text" data-p="character.${k}"/></div>`).join("")}
+ </div>
+ <div class="toolbar"><button class="b" id="refreshChar">Refresh generated prompts</button><button class="b primary" id="dlCasting">Download casting JSON</button></div>
+ <div class="dyn" id="dyn-char">
+ ${pcard("Nine-view ID card","image + photo · attach whenever she turns her head", LIB.idCard,"idcard")}
+ ${pcard("Her character file","chat · one question at a time", LIB.charFile,"charfile")}
+ ${pcard("Voice description","voice · design once, never change it", LIB.voice,"voice")}
+ </div>
+ <h2>The casting JSON</h2>
+ <div class="dyn" id="dyn-cast"></div>
+ </div>`;
+}
+function step4(){
+ return `<div class="step" id="step">
+ <h1>4 · Put her in a life</h1>
+ <p class="lede">UGC is filmed by the person in the video: phone camera, arm's length, front lens, bad-on-purpose lighting. Pick one location, one light, one reason. The airport terminal. The car with the sunroof open. A tired wink at golden hour. Make 5 to 10 of these per character: half become first frames for video, the other half become carousel slides.</p>
+ <h2>Scenes</h2>
+ <div class="toolbar"><button class="b primary" id="addScene">+ Add scene</button><span class="hint">location + light + one small action. Half become first frames, half become carousel slides.</span></div>
+ <div id="sceneList"></div>
+ <h2>Candid selfie template</h2>
+ ${pcard("Candid selfie template","image + photo · fill the three slots", LIB.selfieTemplate,"selfie")}
+ <h2>Go JSON for full control</h2>
+ <p class="hint">Look at how much of these is about imperfections. "Generic AI influencer face" and "perfect facial symmetry" in the negative prompt do more work than any positive description. If you can't say why she's there, the viewer can't either.</p>
+ <div class="grid three">
+ ${APPX_LIST.slice(1).map(a=>`<div class="card"><h4>${a.title}</h4><p class="meta">${a.note}</p><button class="b sm" data-appx="${a.id}">View JSON</button></div>`).join("")}
+ </div>
+ <h2>Phone look</h2>
+ ${pcard("Phone look","image · the realism layer", LIB.phoneLook,"phone2")}
+ </div>`;
+}
+function step5(){
+ return `<div class="step" id="step">
+ <h1>5 · Lock the product</h1>
+ <p class="lede">A brand isn't buying your girl. It's buying its product looking right. Treat the pack like a second face. "A beige coat" gives you some beige coat. The photo gives you this one.</p>
+ <h2>Product photo + facts</h2>
+ <div class="upload" id="upProd"><input type="file" id="fileProd" accept="image/*" style="display:none"/><button class="b" id="btnProd">Choose the product photo</button><div id="thumbProd"></div></div>
+ <div class="grid two">
+ <div><label class="f">Product name</label><input type="text" data-p="product.name"/></div>
+ <div><label class="f">Price</label><input type="text" data-p="product.price"/></div>
+ <div><label class="f">Category</label><input type="text" data-p="product.category"/></div>
+ <div><label class="f">Niche</label><input type="text" data-p="product.niche"/></div>
+ <div><label class="f">Target buyer</label><input type="text" data-p="product.persona"/></div>
+ <div><label class="f">Facts (one per line)</label><textarea data-p="product.facts"></textarea></div>
+ </div>
+ <h2>Three details that must never change</h2>
+ <div class="grid three">
+ <div><label class="f">Detail 1 (a seam, a logo, a color)</label><input type="text" id="nc0" value="seam"/></div>
+ <div><label class="f">Detail 2</label><input type="text" id="nc1" value="logo"/></div>
+ <div><label class="f">Detail 3</label><input type="text" id="nc2" value="color"/></div>
+ </div>
+ <div class="toolbar"><button class="b" id="refreshLock">Refresh prompts</button></div>
+ <div class="dyn" id="dyn-lock"></div>
+ <h2>Collect real photos</h2>
+ <p class="hint">Front, back and one close-up of the logo or texture, all by a window. Write down three details that must never change: a seam, a logo, a color.</p>
+ <h2>Approve one frame, then animate it</h2>
+ <p class="hint">Zoom in and read the label out loud. If a letter is wrong, fix the still first, because the video copies its mistakes. Then describe only the movement. Watch what breaks first: small text, jewelry and patterns. Put a broken label back in your editor. For jewelry make the close-up first. For prints attach a flat photo of the fabric. Put the last frame next to the real item. If the color or cut is off, it isn't finished.</p>
+ </div>`;
+}
+function step6(){
+ return `<div class="step" id="step">
+ <h1>6 · Shoot the 7 formats</h1>
+ <p class="lede">Brands pay for formats, not for faces. Every prompt runs in the same order: who, where, timed beats, sound, exclusions. Pick the format first, the prompt second. The format already knows what the first 2 seconds look like.</p>
+ <div id="fmtList"></div>
+ <h2>Study three finished ads</h2>
+ <p class="hint">The full prompts behind her own clips. The onesie ran on Muse Video 2 for about $1. The hair dye ($0.72) and the $12 top ($0.48) ran on Wan 3.0.</p>
+ <div id="doneAdList"></div>
+ </div>`;
+}
+function step7(){
+ return `<div class="step" id="step">
+ <h1>7 · Use the swap trick</h1>
+ <p class="lede">Motion gives most AI UGC away. Hands move too smoothly, head tilts are too perfect. So borrow the motion from a real clip. Let humans do the motion, let AI do the face.</p>
+ <h2>Record yourself for 10 seconds</h2>
+ ${pcard("Record yourself","video · your own or rights-cleared clip", LIB.record10,"record")}
+ <h2>Run Motion Transfer in Genjutsu</h2>
+ ${pcard("Motion Transfer","Genjutsu · source video 4-30 s + ID card references", LIB.genjutsu,"genjutsu")}
+ <h2>Match before you render, compare before you export</h2>
+ <p class="hint">Same framing, similar light, face uncovered. Start with a preset and add a short line only if it misses something. If her face changes when she turns, add a profile shot to the references and run it again. A 15-second Genjutsu clip is 96 credits on Lite (720p) or 105 on standard Motion Transfer.</p>
+ </div>`;
+}
+function step8(){
+ return `<div class="step" id="step">
+ <h1>8 · Write hooks that stop the scroll</h1>
+ <p class="lede">A hook is the first 2 seconds: what she does, what she says and what's written on screen. Give the hook one idea — the picture, the voice and the text should point at the same thing. Watch it on mute: it should still make sense.</p>
+ <h2>Six hook types</h2>
+ <table class="t"><tr><th>Type</th><th>Example</th><th>Why it works</th></tr>
+ ${TABLES.hookTypes.map(h=>`<tr><td><b>${h.name}</b></td><td class="mono">${h.line}</td><td>${h.note}</td></tr>`).join("")}
+ </table>
+ <h2>Hook helper</h2>
+ ${pcard("Hook helper","chat · 10 hooks, max 7 words", LIB.hookHelper,"hookhelper")}
+ <h2>Build 15 seconds in four parts</h2>
+ <p class="hint">Hook, product, visible proof, one action. Most weak scripts explain the product before they show it, so put the proof on camera and cut the explaining.</p>
+ ${pcard("15-second script","chat · four parts", LIB.script15,"script15")}
+ <h2>Swap the opening, keep the body</h2>
+ <p class="hint">Make one body and five openings for it. When only the first 2 seconds change, you know what won. Name the files so you can read the results later: <span class="mono">bag_unboxing_lookinside_v1</span>. If the hook works without your product in it, it's a hook for someone else.</p>
+ <div class="grid two">
+ <div><label class="f">Hook type</label><select data-p="hook.type"><option>Look inside</option><option>The problem</option><option>The odd detail</option><option>The switch</option><option>The call-out</option><option>The count</option></select></div>
+ <div><label class="f">Hook line (max 7 words)</label><input type="text" data-p="hook.line" placeholder="Look inside before you buy"/></div>
+ </div>
+ </div>`;
+}
+function step9(){
+ return `<div class="step" id="step">
+ <h1>9 · Turn the clip into an ad</h1>
+ <p class="lede">The raw clip is 70% of the work. The other 30% makes it look native. The model makes footage, you make the ad.</p>
+ <h2>Four rules</h2>
+ <div class="grid two">
+ <div class="card"><h4>Add captions and the hook in post</h4><p>Never ask the model for text, it'll misspell the brand. Put hook text on frame 1: "Look inside before you buy" beats "New product review". Chapter 8 has six hook types to pick from.</p></div>
+ <div class="card"><h4>Cut the first half second</h4><p>AI videos often start with a frozen frame. Cut it and the clip starts mid-action, like a real recording.</p></div>
+ <div class="card"><h4>Add one imperfection</h4><p>A slight zoom-in, a jump cut, a reframe. Perfect footage looks like an ad. Imperfect footage looks like a post.</p></div>
+ <div class="card"><h4>Label it</h4><p>TikTok rejects or limits AI ads that don't say so. Turn on its AI label or add your own clear caption. Disclose paid promotions too.</p></div>
+ </div>
+ <h2>Ad settings for this project</h2>
+ <div class="grid two">
+ <div><label class="f">Caption / hook on frame 1</label><input type="text" data-p="ad.hookText" placeholder="Look inside before you buy"/></div>
+ <div><label class="f">Imperfection (zoom-in / jump cut / reframe)</label><input type="text" data-p="ad.imperfection"/></div>
+ <div><label class="f">AI label line</label><input type="text" data-p="ad.labelLine" placeholder="AI-generated character · labeled by the creator"/></div>
+ </div>
+ </div>`;
+}
+function step10(){
+ return `<div class="step" id="step">
+ <h1>10 · Test hooks for cents</h1>
+ <p class="lede">A real creator means a shoot, a fee, a week of waiting and one take. Here you test hooks and render only the winners. Spend money on testing, not on polishing losers.</p>
+ <h2>The prices</h2>
+ <table class="t"><tr><th>Clip</th><th>Price</th></tr>
+ ${TABLES.testPrices.map(p=>`<tr><td>${p.row}</td><td class="mono">${p.price}</td></tr>`).join("")}
+ </table>
+ <p class="hint">Seller prices, checked December 27, 2026. Stills and retries cost extra.</p>
+ <h2>Draft cheap, finish sharp</h2>
+ <p class="hint">Ten 10-second drafts on Muse Video come to $1.50. Test the pacing, the hands and the hook there. On Wan 3.0 a mistake at 1080p costs 4x more than at 480p. Lock the duration: set 8 or 10 seconds yourself, so auto length never bills you for seconds you didn't ask for. Go easy on video inputs: reference videos and edit jobs bill the input by the second too, so they cost roughly double.</p>
+ <div class="grid two">
+ <div><label class="f">Draft model</label><select data-p="test.draftModel"><option>Muse Video</option><option>Grok Imagine 1.5 Lite</option><option>Muse Video 2</option><option>Veo 3.1 Lite</option><option>Wan 3.0</option></select></div>
+ <div><label class="f">Draft duration (locked)</label><input type="text" data-p="test.duration"/></div>
+ </div>
+ </div>`;
+}
+function step11(){
+ return `<div class="step" id="step">
+ <h1>11 · Launch it on TikTok, Meta and Google</h1>
+ <p class="lede">One product, one goal, a few openings. A small test you can read beats a big one you can't. Decide what you're ready to lose before you press Publish.</p>
+ <h2>The platforms</h2>
+ <div class="grid three">
+ ${TABLES.launchPlatforms.map(p=>`<div class="card"><h4>${p.name}</h4><p class="meta">${p.budget}</p><p>${p.note}</p></div>`).join("")}
+ </div>
+ <h2>Buy your own product first</h2>
+ <p class="hint">Place a test order from your phone and check that the purchase shows up in the ad account. If tracking is broken, the platform learns from nothing and you can't tell which video sold.</p>
+ <h2>Pick the goal you get paid for</h2>
+ <p class="hint">Choose sales if you want sales. A views campaign finds people who watch, not people who buy. If sales are too rare for your budget, optimize for add to cart first and treat the result as a hint.</p>
+ <h2>Do the budget math before you launch</h2>
+ <p class="hint">Say a sale may cost you $20. Ten times that is $200 a day, which is a lot for a first test. With less money, run one platform and fewer videos, and expect a slower answer. Only spend what you can afford to lose.</p>
+ <div class="grid three">
+ <div><label class="f">Platform</label><select data-p="launch.platform"><option>TikTok</option><option>Meta</option><option>Google Demand Gen</option></select></div>
+ <div><label class="f">Daily budget ($)</label><input type="text" data-p="launch.budget"/></div>
+ <div><label class="f">Days</label><input type="text" data-p="launch.days"/></div>
+ </div>
+ ${pcard("Launch planner","chat · one question at a time", LIB.launchPlanner,"launch")}
+ <h2>Start with three to five openings</h2>
+ <p class="hint">Same product, same body, same audience. Watch the spend per video: the platform often puts most of the money behind one or two, and the rest never get a fair test. Leave it alone for a week: changing the budget, the audience or the goal can restart the learning. Set your stop limit before you launch, then only step in if a video hits it or something is broken.</p>
+ </div>`;
+}
+function step12(){
+ return `<div class="step" id="step">
+ <h1>12 · Read the numbers</h1>
+ <p class="lede">Four numbers show where people leave. The fifth one shows if you make money. Read from the top down: find the first weak number and fix only that. A new hook won't save a slow page, and a new page won't save a video nobody watches.</p>
+ <h2>The five metrics</h2>
+ <table class="t"><tr><th>Metric</th><th>Formula</th><th>What low means</th></tr>
+ ${TABLES.metrics.map(m=>`<tr><td><b>${m.name}</b></td><td class="mono">${m.formula}</td><td>${m.fix}</td></tr>`).join("")}
+ </table>
+ <h2>Find your break-even</h2>
+ <p class="hint">Price minus product, shipping and fees. A $40 product with $12 cost, $5 shipping and $3 fees leaves $20. Above $20 per sale you lose money, however good the video looks.</p>
+ <div class="grid four" style="grid-template-columns:repeat(4,1fr)">
+ <div><label class="f">Price ($)</label><input type="text" data-p="metrics.price"/></div>
+ <div><label class="f">Product cost ($)</label><input type="text" data-p="metrics.cost"/></div>
+ <div><label class="f">Shipping ($)</label><input type="text" data-p="metrics.shipping"/></div>
+ <div><label class="f">Fees ($)</label><input type="text" data-p="metrics.fees"/></div>
+ </div>
+ <div class="dyn" id="dyn-breakeven"></div>
+ <h2>Results reader</h2>
+ ${pcard("Results reader","chat · paste your table", LIB.resultsReader,"results")}
+ <h2>Stop losers by a rule, not a mood</h2>
+ <p class="hint">A simple rule: <b>stop a video after it spends three times your break-even without a sale.</b> A video that breaks even would have made about three by then. With one or two sales either way, you're still guessing. Grow winners slowly: change budgets by no more than 20% every 5 to 7 days. Turn a winner into five more: keep the hook and change the room, the outfit or the format.</p>
+ </div>`;
+}
+function step13(){
+ return `<div class="step" id="step">
+ <h1>13 · Fix it fast</h1>
+ <p class="lede">Change one thing, then run it again. If you change five, you won't know what worked. Higher resolution gives you sharper bad hands. Fix it while it's cheap.</p>
+ <h2>Four symptoms</h2>
+ <table class="t"><tr><th>Symptom</th><th>Fix</th></tr>
+ ${TABLES.fixes.map(f=>`<tr><td><b>${f.sym}</b></td><td>${f.fix}</td></tr>`).join("")}
+ </table>
+ <h2>Face drift — the same-girl prompt</h2>
+ ${pcard("Same girl, new place","image + photos · attach the studio photos every time", LIB.sameGirl,"samegirl")}
+ <h2>Hands — the add-on line</h2>
+ ${pcard("Hands fix","video · add-on line", LIB.handsFix,"hands")}
+ <h2>Too clean / too smooth</h2>
+ <div class="grid two">
+ <div class="card"><h4>You can tell it's AI</h4><p>It's too clean. Add one mess: a mug, a charger, a jacket on the chair. Then ask for real skin with the Phone look prompt from chapter 2.</p></div>
+ <div class="card"><h4>She moves too smoothly</h4><p>Film the move on your phone and transfer it onto her. The swap trick in chapter 7 shows how.</p></div>
+ </div>
+ </div>`;
+}
+function step14(){
+ return `<div class="step" id="step">
+ <h1>14 · Get paid for it</h1>
+ <p class="lede">Six ways to earn with AI UGC, and the message that starts the first one. No income is guaranteed. Start with ten brands, three samples and one honest message.</p>
+ <h2>Six ways</h2>
+ <table class="t"><tr><th>Way</th><th>Rate</th><th>Notes</th></tr>
+ ${TABLES.pay.map(p=>`<tr><td><b>${p.name}</b></td><td class="mono">${p.price}</td><td>${p.note}</td></tr>`).join("")}
+ </table>
+ <p class="hint">Asking prices from public 2026 rate cards by Wireflow, Motionbox and Influee, for AI and human UGC. They show what people charge, not what you'll earn.</p>
+ <h2>Make a sample before you pitch</h2>
+ <p class="hint">Pick a small brand with plain product photos. Make one short ad for one product and send it only to them. Don't post it as if they hired you. Send work, not a promise: one example, one question. Say she's AI in the first message. Saying it early makes you the safe choice.</p>
+ <div class="grid three">
+ <div><label class="f">Brand contact name</label><input type="text" data-p="paid.brandName"/></div>
+ <div><label class="f">Product</label><input type="text" data-p="paid.brandProduct"/></div>
+ <div><label class="f">Link</label><input type="text" data-p="paid.brandLink"/></div>
+ </div>
+ <div class="dyn" id="dyn-firstmsg"></div>
+ <h2>Sell packs, not clips</h2>
+ <p class="hint">One video is a guess. Five with different openings is a test, and a test is what an ad buyer needs. Put in two formats, several openings, captions, 9:16 files and one line that says the model is AI.</p>
+ <h2>Check the rules before affiliate work</h2>
+ <p class="hint">TikTok allows AI affiliate videos when they're labeled and not misleading. Its shop rules don't allow AI voices in promotional LIVEs. Some brands, SharkNinja for one, cancel commission on AI content.</p>
+ <h2>Never let her claim she used it</h2>
+ <p class="hint">She can show it, open it and explain it. She can't say she bought it, tested it or got results. A label doesn't make a false claim true.</p>
+ </div>`;
+}
+function step15(){
+ return `<div class="step" id="step">
+ <h1>15 · Hand it to your agent & render</h1>
+ <p class="lede">Skip the manual setup and let your AI agent walk you through it one step at a time. Or render the final UGC video locally with ComfyUI Wan 2.2 on this Mac.</p>
+ <h2>The agent pipeline prompt</h2>
+ ${pcard("Build the pipeline with me","chat · pasted into your agent", LIB.agentPipeline,"agent")}
+ <h2>Render the final UGC video</h2>
+ <div class="grid three">
+ <div><label class="f">Format</label><select data-p="render.format" id="renderFmt"></select></div>
+ <div><label class="f">Seconds</label><select data-p="render.seconds"><option>8</option><option>10</option><option>12</option><option>15</option><option>20</option></select></div>
+ <div><label class="f">Aspect</label><select data-p="render.aspect"><option>9:16</option><option>16:9</option></select></div>
+ </div>
+ <h2>First frame</h2>
+ <div class="upload" id="upFF"><input type="file" id="fileFF" accept="image/*" style="display:none"/><button class="b" id="btnFF">Choose the first-frame still</button><div id="thumbFF"></div></div>
+ <p class="hint">Generated by your image tool from the first-frame prompt in Step 6. runner.py uploads it as the image node.</p>
+ <div class="grid two">
+ <div><label class="f">Seed (blank = random)</label><input type="text" data-p="render.seed"/></div>
+ <div style="display:flex;align-items:end"><label class="f" style="margin:0"><input type="checkbox" data-p="render.handsFix" style="width:auto"/> Append the hands fix line</label></div>
+ </div>
+ <div class="dyn" id="dyn-render"></div>
+ <h2>runner.py — the local render runner</h2>
+ <div class="card"><p>Downloaded with this page (<a href="runner.py" download>runner.py</a>). It posts a patched workflow to ComfyUI on <span class="mono">127.0.0.1:8188</span>, uploads your first-frame still, waits for the queue and saves the final <span class="mono">ugc_*.mp4</span>.</p></div>
+ <div class="code">python3 runner.py ugc_workflow.json firstframe.png --seconds 10 --aspect 9:16</div>
+ <p class="hint">ComfyUI must be running (127.0.0.1:8188). The workflow uses wan2.2_ti2v_5B_fp16 (9.9 GB, loads on demand) at 720p, 20 steps, uni_pc. Frames = seconds x 24 + 1. For a 9:16 clip the workflow sets 704 x 1280.</p>
+ <h2>Make one ad today</h2>
+ <p class="hint">Build the ID card on a white background, then make one reaction review. By tonight you'll know if this works for your product.</p>
+ </div>`;
+}
+function stepAppx(){
+ return `<div class="step" id="step">
+ <h1>Appendix — four JSON image prompts</h1>
+ <p class="lede">Image prompts for GPT-Images 2.5. Copy in one tap from the website.</p>
+ <div class="grid two">
+ ${APPX_LIST.map(a=>`<div class="card"><h4>${a.title}</h4><p class="meta">${a.note}</p><button class="b sm" data-appx="${a.id}">View JSON</button> <button class="b sm" data-appxdl="${a.id}">Download JSON</button></div>`).join("")}
+ </div>
+ <div class="dyn" id="dyn-appx"></div>
+ </div>`;
+}
+
+/* ---------- dynamic regions ---------- */
+function refreshDyn(){
+ const root=$("#main");
+ // plan step: project download buttons handled in wireStep
+ if(current==="s3"){
+  const cast = $("#dyn-cast"); if(cast) cast.innerHTML = pcard("Studio casting JSON","GPT-Images 2.5 · image prompt · your character, filled", JSON.stringify(genCasting(),null,2), "casting");
+ }
+ if(current==="s4"){ renderScenes(); }
+ if(current==="s5"){
+  const d=$("#dyn-lock"); if(d) d.innerHTML =
+   pcard("Product lock","image + product photo · attach the product photo as image 2", fillSlot(LIB.productLock), "lock") +
+   pcard("Motion only","video · 6 s · start on the approved frame", fillSlot(LIB.motionOnly), "motion6");
+ }
+ if(current==="s6"){ renderFormats(); }
+ if(current==="s12"){
+  const d=$("#dyn-breakeven"); if(d){ const be=breakEven(); d.innerHTML = `<div class="card"><h4>Break-even</h4><p>${be.math}</p><p class="meta">Stop rule: stop a video after it spends ${"$"}${(be.breakeven*3).toFixed(2)} without a sale. A video that breaks even would have made about three by then.</p></div>`; }
+ }
+ if(current==="s14"){
+  const d=$("#dyn-firstmsg"); if(d) d.innerHTML = pcard("First message to a brand","message · say she's AI in the first message", fillBrand(LIB.firstMessage), "firstmsg");
+ }
+ if(current==="s15"){
+  const d=$("#dyn-render"); if(d){ const w=genWorkflow(); d.innerHTML =
+   pcard("Render workflow","ComfyUI Wan 2.2 5B TI2V · 720p · "+w.frames+" frames", JSON.stringify(w,null,2), "workflow") +
+   `<div class="toolbar"><button class="b primary" id="dlWorkflow">Download ugc_workflow.json</button><button class="b" id="dlProject2">Download project.json</button><button class="b" id="dlRunner">Download runner.py</button></div>`; }
+ }
+ if(current==="appx"){
+  const d=$("#dyn-appx"); if(d) d.innerHTML = APPX_LIST.map(a=>pcard(a.title,"GPT-Images 2.5 · JSON image prompt", JSON.stringify(APPX[a.id],null,2), "appx-"+a.id)).join("");
+ }
+}
+function refreshAll(){ refreshNav(); refreshDyn(); }
+
+/* ---------- generators ---------- */
+function fillSlot(t){
+ let s=t;
+ const pn = P.product.name || "[product]";
+ s=s.split("[product]").join(pn);
+ return s;
+}
+function fillBrand(t){
+ let s=t;
+ s=s.split("[name]").join(P.paid.brandName||"[name]");
+ s=s.split("[product]").join(P.paid.brandProduct||P.product.name||"[product]");
+ s=s.split("[link]").join(P.paid.brandLink||"[link]");
+ return s;
+}
+function genCasting(){
+ const c=P.character;
+ const j=JSON.parse(JSON.stringify(APPX.studioCasting));
+ j.subject.age = parseInt(c.age)||j.subject.age;
+ if(c.face) j.subject.appearance.face.shape = c.face;
+ if(c.marks) j.subject.appearance.skin.details = "slight redness around the nose, naturally uneven pigmentation, subtle under-eye texture; marks: "+c.marks;
+ if(c.style) j.outfit.top = c.style + " top";
+ if(c.body) j.subject.appearance.body = c.body;
+ if(c.city) j.environment.location = "photo studio (character lives in "+c.city+")";
+ return j;
+}
+function genScene(s){
+ return LIB.selfieTemplate
+  .split("location: [specific everyday place: airport terminal, parked car, kitchen counter, beach kiosk].").join("location: "+(s.place||"[specific everyday place]").replace(/\s+/g," ").trim()+".")
+  .split("light: [one real light source: window sun, car interior daylight, overhead terminal lights].").join("light: "+(s.light||"[one real light source]").replace(/\s+/g," ").trim()+".")
+  .split("she is [one small action: winking, sipping a drink, adjusting headphones].").join("she is "+(s.action||"[one small action]").replace(/\s+/g," ").trim()+".");
+}
+function genFormatPrompt(fmt){
+ let s=fmt.prompt;
+ s=s.split("[product]").join(P.product.name||"[product]");
+ s=s.split("[item]").join(P.product.name||"[item]");
+ s=s.split("[device]").join(P.product.name||"[device]");
+ s=s.split("[necklace / lip product]").join(P.product.name||"[necklace / lip product]");
+ s=s.split("[product pouch]").join(P.product.name||"[product pouch]");
+ s=s.split("[blender]").join(P.product.name||"[blender]");
+ s=s.split("[drink pouch]").join(P.product.name||"[drink pouch]");
+ return s;
+}
+function genFirstFrame(fmt){
+ return LIB.selfieTemplate
+  .split("location: [specific everyday place: airport terminal, parked car, kitchen counter, beach kiosk].").join("location: "+fmt.scene+".")
+  .split("light: [one real light source: window sun, car interior daylight, overhead terminal lights].").join("light: the format's own light ("+fmt.scene+").")
+  .split("she is [one small action: winking, sipping a drink, adjusting headphones].").join("she is "+fmt.action+".");
+}
+function breakEven(){
+ const price=parseFloat(P.metrics.price)||0, cost=parseFloat(P.metrics.cost)||0, ship=parseFloat(P.metrics.shipping)||0, fees=parseFloat(P.metrics.fees)||0;
+ const be=price-cost-ship-fees;
+ return {breakeven:be, math:`$${price} price − $${cost} product − $${ship} shipping − $${fees} fees = <b>$${be.toFixed(2)}</b> break-even cost per sale.`};
+}
+function genWorkflow(){
+ const fmt = LIB.formats.find(f=>f.id===P.render.format) || LIB.formats[0];
+ const secs = parseInt(P.render.seconds)||10;
+ const frames = secs*24+1;
+ const aspect = P.render.aspect==="9:16";
+ const w=704,h=1280;
+ const template = {
+  "1": {"class_type":"UNETLoader","inputs":{"unet_name":"wan2.2_ti2v_5B_fp16.safetensors","weight_dtype":"default"}},
+  "2": {"class_type":"CLIPLoader","inputs":{"clip_name":"umt5_xxl_fp16.safetensors","type":"wan"}},
+  "3": {"class_type":"VAELoader","inputs":{"vae_name":"wan2.2_vae.safetensors"}},
+  "4": {"class_type":"Wan22ImageToVideoLatent","inputs":{"vae":["3",0],"start_image":["5",0],"width":aspect?w:1280,"height":aspect?h:704,"num_frames":frames,"batch_size":1}},
+  "5": {"class_type":"LoadImage","inputs":{"image":"ugc_firstframe.png"}},
+  "6": {"class_type":"CLIPTextEncode","inputs":{"clip":["2",0],"text":genFormatPrompt(fmt)+(P.render.handsFix?"\n"+LIB.handsFix.replace("[product]",P.product.name||"[product]"):"")}},
+  "7": {"class_type":"CLIPTextEncode","inputs":{"clip":["2",0],"text":"Low contrast, overexposed, static, blurry details, subtitles, style, artwork, painting, still, gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, disfigured, distorted, noisy, static frame, flickering, watermark, logo, text, subtitles, plastic skin, waxy skin, beauty filter, cinematic color grading."}},
+  "8": {"class_type":"ModelSamplingSD3","inputs":{"model":["1",0],"shift":8}},
+  "9": {"class_type":"KSampler","inputs":{"model":["8",0],"positive":["6",0],"negative":["7",0],"latent_image":["4",0],"seed":(P.render.seed?parseInt(P.render.seed):(Math.floor(Math.random()*1e12))),"steps":20,"cfg":5,"sampler_name":"uni_pc","scheduler":"simple","denoise":1.0}},
+  "10":{"class_type":"VAEDecode","inputs":{"samples":["9",0],"vae":["3",0]}},
+  "11":{"class_type":"CreateVideo","inputs":{"images":["10",0],"fps":24}},
+  "12":{"class_type":"SaveVideo","inputs":{"video":["11",0],"filename_prefix":"ugc_"+(P.product.name||"project").toLowerCase().replace(/[^a-z0-9]+/g,"_")+"_"+fmt.id,"format":"mp4"}}
+ };
+ return template;
+}
+function genProject(withPhotos){
+ const j = {
+  engine:"AI UGC Ad Engine v1", built:new Date().toISOString().slice(0,10), source:"The AI UGC Ad Playbook - @SophieNavarrett",
+  character:P.character, product:P.product, scenes:P.scenes, formats:P.formats, hooks:P.hooks,
+  ad:P.ad, test:P.test, launch:P.launch, metrics:P.metrics, render:P.render, paid:P.paid||{},
+  generated:{
+   casting_json:genCasting(),
+   id_card_prompt:LIB.idCard,
+   voice:LIB.voice,
+   formats: P.formats.map(id=>{ const f=LIB.formats.find(x=>x.id===id); return f?{id:f.id,title:f.title,dur:f.dur,prompt:genFormatPrompt(f),first_frame:genFirstFrame(f)}:null; }).filter(Boolean),
+   workflow:genWorkflow(),
+   phone_look:LIB.phoneLook,
+   product_lock:fillSlot(LIB.productLock),
+   motion_only:fillSlot(LIB.motionOnly)
+  }
+ };
+ if(withPhotos && P.photos){
+  j.photos = P.photos;
+ }
+ return j;
+}
+
+/* ---------- scene / format renderers ---------- */
+function renderScenes(){
+ const list=$("#sceneList"); if(!list) return;
+ const scenes = P.scenes||[];
+ list.innerHTML = scenes.length? scenes.map((s,i)=>`<div class="scene"><div class="grid three"><div><label class="f">Location</label><input type="text" data-scene="${i}.place" value="${esc(s.place||"")}"/></div><div><label class="f">Light</label><input type="text" data-scene="${i}.light" value="${esc(s.light||"")}"/></div><div><label class="f">Action</label><input type="text" data-scene="${i}.action" value="${esc(s.action||"")}"/></div></div><div class="pcard" style="margin-top:10px"><div class="phead"><span class="ptitle">Scene ${i+1}</span><span class="pmeta">candid selfie, filled</span></div><pre id="sc-pre-${i}">${esc(genScene(s))}</pre><div class="pbtns"><button class="b sm" data-scenecopy="${i}">Copy</button><button class="b sm" data-scene=${i}><span data-scene-del="${i}">Remove</span></button></div></div></div>`).join("") : `<p class="hint">No scenes yet. Add one: a location, a light, one small action.</p>`;
+ $$("[data-scene]",list).forEach(el=>{
+  const [i,k]=el.dataset.scene.split(".");
+  el.addEventListener("input",()=>{ P.scenes[i][k]=el.value; saveP(); });
+ });
+ $$("[data-scenecopy]",list).forEach(b=> b.onclick=()=>copyText(document.getElementById("sc-pre-"+b.dataset.scenecopy).textContent));
+ $$("[data-scene-del]",list).forEach(b=> b.onclick=()=>{ P.scenes.splice(+b.dataset.sceneDel,1); saveP(); renderScenes(); });
+}
+function renderFormats(){
+ const list=$("#fmtList"); if(!list) return;
+ const sel=P.formats||[];
+ list.innerHTML = LIB.formats.map(f=>`<div class="fmtcard${sel.includes(f.id)?" sel":""}"><h4>${f.title} <span class="chip">${f.dur} s</span>${sel.includes(f.id)?'<span class="chip green">selected</span>':''}</h4><p class="blurb">${f.blurb}</p><div class="toolbar"><button class="b sm" data-fmtsel="${f.id}">${sel.includes(f.id)?"Deselect":"Select"}</button>${sel.includes(f.id)?`<button class="b sm" data-fmtprompt="${f.id}">Prompt</button>`:""}</div>${sel.includes(f.id)?`<div class="dyn" id="fmt-dyn-${f.id}"></div>`:""}</div>`).join("")
+  + `<div class="pcard" style="margin-top:14px"><div class="phead"><span class="ptitle">Pick the format first</span><span class="pmeta">the format already knows what the first 2 seconds look like</span></div><pre id="picknote">Pick the format first, the prompt second. The format already knows what the first 2 seconds look like.</pre></div>`;
+ $$("[data-fmtsel]",list).forEach(b=> b.onclick=()=>{ const id=b.dataset.fmtsel; const i=sel.indexOf(id); if(i>=0) sel.splice(i,1); else sel.push(id); saveP(); renderFormats(); });
+ $$("[data-fmtprompt]",list).forEach(b=> b.onclick=()=>{
+  const id=b.dataset.fmtprompt; const f=LIB.formats.find(x=>x.id===id);
+  const d=document.getElementById("fmt-dyn-"+id);
+  if(d) d.innerHTML = pcard(f.title+" — video prompt","video · "+f.dur+" s · [product] filled", genFormatPrompt(f), "fmt-"+id)
+   + pcard(f.title+" — first frame","image · the still you render first", genFirstFrame(f), "ff-"+id);
+ });
+}
+
+/* ---------- step wiring ---------- */
+function wireStep(id){
+ const root=$("#main");
+ // uploads
+ ["Her","Prod","FF"].forEach(k=>{
+  const btn=root.querySelector("#btn"+k), file=root.querySelector("#file"+k);
+  if(btn&&file){ btn.onclick=()=>file.click();
+   file.onchange=()=>{ const f=file.files[0]; if(!f) return;
+    const r=new FileReader(); r.onload=()=>{ P.photos[k==="Her"?"her":k==="Prod"?"product":"firstFrame"]={name:f.name,data:r.result}; saveP();
+     const th=root.querySelector("#thumb"+k); if(th) th.innerHTML=`<img class="thumb" src="${r.result}"/><div class="hint">${f.name}</div>`; };
+    r.readAsDataURL(f); };
+  }
+ });
+ // scenes
+ const addScene=root.querySelector("#addScene");
+ if(addScene) addScene.onclick=()=>{ P.scenes=P.scenes||[]; P.scenes.push({place:"",light:"",action:""}); saveP(); renderScenes(); };
+ // never-change fields
+ ["nc0","nc1","nc2"].forEach((n,i)=>{ const el=root.querySelector("#"+n); if(el){ el.value=P.product.neverChange[i]; el.oninput=()=>{ P.product.neverChange[i]=el.value; saveP(); }; } });
+ // char refresh
+ const rc=root.querySelector("#refreshChar"); if(rc) rc.onclick=()=>refreshDyn();
+ const rl=root.querySelector("#refreshLock"); if(rl) rl.onclick=()=>refreshDyn();
+ // casting download
+ const dc=root.querySelector("#dlCasting"); if(dc) dc.onclick=()=>dlJson("casting_"+(P.character.name||"character").toLowerCase().replace(/\W+/g,"_")+".json", genCasting());
+ // project downloads (plan step)
+ ["dlProject","dlProjectPh"].forEach(id=>{ const b=root.querySelector("#"+id); if(b) b.onclick=()=>dlJson(id==="dlProject"?"project.json":"project_with_photos.json", genProject(id==="dlProjectPh")); });
+ // appx view/dl
+ $$("[data-appx]",root).forEach(b=> b.onclick=()=>{ const id=b.dataset.appx; const d=$("#dyn-appx"); if(d){ d.innerHTML=pcard(APPX_LIST.find(a=>a.id===id).title,"JSON image prompt",JSON.stringify(APPX[id],null,2),"appx-"+id); document.getElementById("pc-appx-"+id).scrollIntoView(); } });
+ $$("[data-appxdl]",root).forEach(b=> b.onclick=()=>dlJson(b.dataset.appxdl+".json", APPX[b.id]));
+ // render step
+ const rf=root.querySelector("#renderFmt"); if(rf){ rf.innerHTML=LIB.formats.map(f=>`<option value="${f.id}">${f.title}</option>`).join(""); }
+ const dw=root.querySelector("#dlWorkflow"); if(dw) dw.onclick=()=>dlJson("ugc_workflow.json", genWorkflow());
+ const dp=root.querySelector("#dlProject2"); if(dp) dp.onclick=()=>dlJson("project.json", genProject(false));
+ const dr=root.querySelector("#dlRunner"); if(dr) dr.onclick=()=>dl("runner.py", RUNNER_PY);
+ // copy/dl buttons
+ wire(root);
+}
+const RUNNER_PY = `#!/usr/bin/env python3
+# UGC render runner - posts a ComfyUI workflow to the local ComfyUI and saves the final mp4.
+# Usage: python3 runner.py ugc_workflow.json firstframe.png --seconds 10 --aspect 9:16
+import argparse, json, mimetypes, os, sys, time, urllib.request, urllib.parse, uuid
+
+COMFY = os.environ.get("UGC_COMFY", "http://127.0.0.1:8188")
+OUT_DIR = os.environ.get("UGC_OUTPUT", os.path.expanduser("~/ComfyUI/output"))
+
+def post(path, payload=None):
+    data = json.dumps(payload).encode() if payload is not None else b""
+    req = urllib.request.Request(COMFY + path, data=data, headers={"Content-Type": "application/json"})
+    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+def get(path):
+    req = urllib.request.Request(COMFY + path)
+    return json.loads(urllib.request.urlopen(req, timeout=60).read())
+
+def upload_image(path):
+    boundary = uuid.uuid4().hex
+    fname = os.path.basename(path)
+    mime = mimetypes.guess_type(fname)[0] or "image/png"
+    data = open(path, "rb").read()
+    head = ("--%s\\r\\nContent-Disposition: form-data; name=\\"image\\"; filename=\\"%s\\"\\r\\nContent-Type: %s\\r\\n\\r\\n" % (boundary, fname, mime)).encode() + data + ("\\r\\n--%s--\\r\\n" % boundary).encode()
+    req = urllib.request.Request(COMFY + "/upload/image", data=head, headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
+    return json.loads(urllib.request.urlopen(req, timeout=120).read())
+
+def patch(wf, image, text, frames, width, height, prefix, seed):
+    texts = []
+    for nid in sorted(wf.keys(), key=lambda x: int(x) if x.isdigit() else 0):
+        node = wf[nid]
+        ct = node.get("class_type")
+        ins = node.get("inputs", {})
+        if ct == "LoadImage":
+            ins["image"] = image
+        elif ct == "Wan22ImageToVideoLatent":
+            ins["width"] = width; ins["height"] = height; ins["num_frames"] = frames
+        elif ct == "CLIPTextEncode":
+            texts.append((nid, ins))
+        elif ct == "KSampler":
+            ins["seed"] = seed; ins["steps"] = 20
+        elif ct == "SaveVideo":
+            ins["filename_prefix"] = prefix
+    if texts:
+        texts[0][1]["text"] = text
+    return wf
+
+def wait(pid, timeout=3600):
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        h = get("/history/" + pid)
+        if h:
+            return h
+        time.sleep(10)
+    raise SystemExit("timeout waiting for render")
+
+def find_output(pid, prefix):
+    h = get("/history/" + pid)
+    if not h:
+        return None
+    entry = h[0] if isinstance(h, list) else list(h.values())[-1]
+    outputs = entry.get("outputs", {}) or entry.get("output", {}) or {}
+    for nid, out in outputs.items():
+        for vid in out.get("videos", []) or out.get("files", []) or []:
+            return os.path.join(OUT_DIR, vid.get("subfolder", ""), vid.get("filename", ""))
+    return None
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("workflow"); ap.add_argument("image")
+    ap.add_argument("--seconds", type=int, default=10)
+    ap.add_argument("--aspect", default="9:16", choices=["9:16","16:9"])
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--out", default=".")
+    args = ap.parse_args()
+    wf = json.load(open(args.workflow))
+    aspect916 = args.aspect == "9:16"
+    frames = args.seconds * 24 + 1
+    width, height = (704, 1280) if aspect916 else (1280, 704)
+    prefix = "ugc_local"
+    for nid in sorted(wf.keys(), key=lambda x: int(x) if x.isdigit() else 0):
+        node = wf[nid]
+        if node.get("class_type") == "SaveVideo":
+            prefix = node["inputs"].get("filename_prefix", prefix)
+    text = None
+    for nid in sorted(wf.keys(), key=lambda x: int(x) if x.isdigit() else 0):
+        node = wf[nid]
+        if node.get("class_type") == "CLIPTextEncode":
+            text = node["inputs"].get("text", text)
+    up = upload_image(args.image)
+    print("uploaded:", up.get("name"))
+    patched = patch(wf, up.get("name", args.image), text or "", frames, width, height, prefix, args.seed or 123456789012345)
+    res = post("/prompt", {"prompt": patched})
+    pid = res.get("prompt_id")
+    print("queued:", pid)
+    wait(pid)
+    out = find_output(pid, prefix)
+    if not out:
+        print("no output found in history; check", OUT_DIR)
+        sys.exit(1)
+    dest = os.path.join(args.out, os.path.basename(out))
+    import shutil; shutil.copy(out, dest)
+    print("saved:", dest)
+
+if __name__ == "__main__":
+    main()
+`;
+
+/* ---------- render ---------- */
+function render(){
+ renderNav();
+ const m=$("#main");
+ m.innerHTML = stepHtml(current);
+ refreshDyn();
+ wireStep(current);
+ bindStep(current);
+}
+
+/* ---------- boot ---------- */
+loadP();
+if(!P.scenes) P.scenes=[];
+if(!P.formats) P.formats=[];
+render();
+</script>
+</body>
+</html>
