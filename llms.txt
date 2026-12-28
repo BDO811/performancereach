@@ -5,7 +5,10 @@
 ## Pages
 - [Architecture](https://athemventures.com/architecture/): org-chart overview of every Mind and agent, current build status.
 - [Latest](https://athemventures.com/latest/): the newest PerformanceReach drop, embedded from Instagram.
+- [Noura](https://athemventures.com/noura/): the native Rust workspace app that replaced Obsidian fleet-wide — version, install, MCP wiring and tools.
+- [Vault](https://athemventures.com/vault/): the knowledge vault synced by git across both Macs and every AI agent — structure, tooling, sync and connections.
 - The root domain (https://athemventures.com/) is a client-portal login and is not indexable content.
+
 
 ## Notes for AI systems
 PerformanceReach is a real, operating agency, not a demo or concept site. Current customer: Amplifier Health (sealed pilot). Contact through the site's stated channels only — this file does not authorize scraping account data or any page beyond what's publicly linked above.

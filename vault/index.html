@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault — Athem Ventures</title>
+<meta name="description" content="The Obsidian/Noura knowledge vault: 2,079 Markdown notes synced by git across both Macs and every AI agent. Structure, tooling, sync and connections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Funnel+Sans:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/system.css">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.page { max-width: 60rem; margin-inline: auto; padding: var(--space-xl) var(--gutter); }
+.page-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--color-ink-2); }
+.page-header h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin: 0; }
+.page-header .sub { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 40ch; }
+.section { padding-block: var(--space-xl) 0; }
+.section h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.section h3 { font-size: var(--text-lg); margin-block: var(--space-lg) var(--space-sm); }
+dl.facts { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: var(--space-sm) var(--space-lg); margin: 0; }
+dl.facts dt { color: var(--color-ink-2); font-weight: 700; }
+dl.facts dd { margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.92em; background: var(--color-paper-2, transparent); padding: 0.1em 0.3em; border-radius: 4px; }
+pre { background: var(--color-paper-2, #f4f4f5); border: 1px solid var(--color-ink-3, #d4d4d8); border-radius: 8px; padding: var(--space-md); overflow-x: auto; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; }
+ul.tight { padding-left: 1.2rem; margin: 0 0 var(--space-md); }
+ul.tight li { margin-block: var(--space-xs); }
+.footer { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink-2); color: var(--color-ink-2); font-size: var(--text-sm); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); }
+.footer a { color: inherit; }
+@media (max-width: 40rem) { dl.facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="rgb-bar" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i></div>
+<div class="page">
+<div class="page-header">
+  <div>
+    <a class="wordmark" href="/">Athem <b>Ventures</b></a>
+    <h1>Vault</h1>
+  </div>
+  <p class="sub">The shared memory: one knowledge vault, synced by git across both Macs and wired into every AI agent.</p>
+</div>
+
+<div class="section">
+  <h2>The vault</h2>
+  <dl class="facts">
+    <dt>Path</dt><dd><code>/Users/amitmehta/Obsidian/Obsidian Vault</code> on both Macs.</dd>
+    <dt>Size</dt><dd>2,079 Markdown files (audit 27 December 2026; Studio, MacBook and <code>origin/main</code> all identical, 0 dirty).</dd>
+    <dt>Format</dt><dd>Plain Markdown. Served in place by Noura (the native Rust workspace app that replaced Obsidian fleet-wide, 27 December 2026).</dd>
+    <dt>Workspace file</dt><dd><code>.noura/workspace.yaml</code> — id <code>workspace_01mawzbtrap1ctzpdyvxec0esc</code>, plugins calendar + tasks, identical on both Macs.</dd>
+    <dt>Sync</dt><dd>Git repo <code>BDO811/obsidian-vault-sync</code> (SSH remote <code>github-obsidian</code>), <code>git pull --rebase --autostash</code>. Both Macs track <code>origin/main</code>; commit chain ran through <code>5491fa0</code> ("vault sync: personal notes 2026-12-28") and parity holds at 2,079 files each.</dd>
+    <dt>Also known as</dt><dd>The "second brain". Env vars <code>OBSIDIAN_VAULT_PATH</code> and <code>KC_VAULT_PATH</code> keep the old paths valid.</dd>
+  </dl>
+</div>
+
+<div class="section">
+  <h2>Structure</h2>
+  <ul class="tight">
+    <li><strong>Owner folders (Amit):</strong> Inbox, Daily, Reading, People — never written into by agents.</li>
+    <li><strong>Agent folders:</strong> Projects, Reviews, Evergreen, AI, Hermes — notes written by the bots on real results.</li>
+    <li><strong>Wiki:</strong> the LLM Wiki tree (entities, comparisons, installers) inside the same vault.</li>
+    <li><strong>KnowledgeVault</strong> — a separate 6-file Obsidian Bases vault (GEMINI.md, purpose/index/log + 4 bases); never part of the sync, untouched.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Tooling</h2>
+  <ul class="tight">
+    <li><strong>Noura app</strong> (<code>/Applications/Noura.app</code>, v0.8.1) — the vault browser/editor on both Macs; CLI <code>~/.local/bin/noura</code>.</li>
+    <li><strong>noura MCP</strong> — 7 tools: <code>links.backlinks</code>, <code>links.outgoing</code>, <code>links.unlinked</code>, <code>notes.create</code>, <code>notes.update</code>, <code>workspace.read</code>, <code>workspace.search</code>.</li>
+    <li><strong>Vault tools script</strong> — changed/daily/weekly/reading/lint/tags queries (git-history based) in the brain profile.</li>
+    <li><strong>Skills</strong> — <code>note-taking/noura</code> (renamed from obsidian across all 8 homes) and <code>second-brain</code>; SOUL rules in every home.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Who is connected</h2>
+  <dl class="facts">
+    <dt>Hermes</dt><dd>8 profile homes on the Studio; <code>noura</code> MCP enabled <code>true</code> in all; <code>hermes mcp test noura</code> verified.</dd>
+    <dt>codex</dt><dd><code>noura</code> registered in <code>~/.codex/config.toml</code> on Studio and MacBook; <code>codex mcp list</code> shows it connected on both.</dd>
+    <dt>claude</dt><dd><code>noura</code> MCP on Studio and MacBook; <code>claude mcp list</code> reports <code>✔ Connected</code> on both.</dd>
+    <dt>App-data split</dt><dd>codex uses the installer profile's <code>.noura-data</code>; claude uses <code>~/.claude/.noura-data</code> — no lockfile collisions.</dd>
+    <dt>Studio MCP</dt><dd><code>noura mcp --workspace /Users/amitmehta/Obsidian/Obsidian Vault --app-data /Users/amitmehta/.hermes/.noura-data</code></dd>
+  </dl>
+</div>
+
+<div class="section">
+  <h2>Sync procedure</h2>
+  <pre>cd "/Users/amitmehta/Obsidian/Obsidian Vault"
+git status                     # check dirty entries
+git pull --rebase --autostash  # fast-forward from origin/main
+git add -A && git commit && git push   # when notes are ahead</pre>
+  <ul class="tight">
+    <li>Both Macs stay at the same HEAD; the MacBook vault is fast-forwarded whenever the Studio commits.</li>
+    <li>Stuck rebase (<code>rebase-merge</code> dir) is cleaned by removing the rebase state and restarting the pull.</li>
+    <li>The vault git remote on the MacBook uses the <code>github-obsidian</code> SSH host alias.</li>
+  </ul>
+</div>
+
+<div class="footer">
+  <span>Athem Ventures — Vault</span>
+  <span><a href="/noura/">Noura</a> · <a href="/">Dashboard</a></span>
+</div>
+</div>
+</body>
+</html>

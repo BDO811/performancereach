@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noura — Athem Ventures</title>
+<meta name="description" content="Noura: the native Rust workspace app that replaced Obsidian fleet-wide. Version, install, MCP wiring, tools and the vault it serves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@800&family=Funnel+Sans:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="/assets/system.css">
+<style>
+html, body { overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.page { max-width: 60rem; margin-inline: auto; padding: var(--space-xl) var(--gutter); }
+.page-header { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--color-ink-2); }
+.page-header h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin: 0; }
+.page-header .sub { color: var(--color-ink-2); font-size: var(--text-lead); max-width: 40ch; }
+.section { padding-block: var(--space-xl) 0; }
+.section h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.section h3 { font-size: var(--text-lg); margin-block: var(--space-lg) var(--space-sm); }
+dl.facts { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: var(--space-sm) var(--space-lg); margin: 0; }
+dl.facts dt { color: var(--color-ink-2); font-weight: 700; }
+dl.facts dd { margin: 0; }
+code { font-family: var(--font-mono); font-size: 0.92em; background: var(--color-paper-2, transparent); padding: 0.1em 0.3em; border-radius: 4px; }
+pre { background: var(--color-paper-2, #f4f4f5); border: 1px solid var(--color-ink-3, #d4d4d8); border-radius: 8px; padding: var(--space-md); overflow-x: auto; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.5; }
+ul.tight { padding-left: 1.2rem; margin: 0 0 var(--space-md); }
+ul.tight li { margin-block: var(--space-xs); }
+.footer { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-ink-2); color: var(--color-ink-2); font-size: var(--text-sm); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-md); }
+.footer a { color: inherit; }
+@media (max-width: 40rem) { dl.facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="rgb-bar" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i></div>
+<div class="page">
+<div class="page-header">
+  <div>
+    <a class="wordmark" href="/">Athem <b>Ventures</b></a>
+    <h1>Noura</h1>
+  </div>
+  <p class="sub">The native Rust workspace app that replaced Obsidian fleet-wide across every Mac and every AI agent.</p>
+</div>
+
+<div class="section">
+  <h2>What it is</h2>
+  <dl class="facts">
+    <dt>App</dt><dd>Noura — a single native Rust workspace app built with egui. Tasks, boards, calendar, transcription, dictation and local AI agents (Orbs) built in.</dd>
+    <dt>Repo</dt><dd><a href="https://github.com/lobbystack/noura">github.com/lobbystack/noura</a> (MIT, Rust + egui)</dd>
+    <dt>Version</dt><dd>v0.8.1 (released 27 December 2026), ships Noura-macOS.dmg</dd>
+    <dt>License</dt><dd>MIT</dd>
+    <dt>Platforms</dt><dd>macOS, Windows, Linux</dd>
+    <dt>Size</dt><dd>370 MB, replacing Obsidian (600 MB, 5 Electron processes)</dd>
+    <dt>Signing</dt><dd>Universal build, signed as <code>org.noura.desktop</code>, TeamID <code>Y4H9M4X9HQ</code></dd>
+    <dt>Replaces</dt><dd>Obsidian.app — trashed (not the notes) on both Macs, 27 December 2026</dd>
+  </dl>
+</div>
+
+<div class="section">
+  <h2>Install</h2>
+  <ul class="tight">
+    <li><code>/Applications/Noura.app</code> on both Macs — Mac Studio and MacBook Pro.</li>
+    <li>CLI symlink: <code>~/.local/bin/noura</code> pointing at the app binary.</li>
+    <li>The vault stays at its old path <code>/Users/amitmehta/Obsidian/Obsidian Vault</code> and is served in place; Noura reads <code>.noura/workspace.yaml</code> from the vault root.</li>
+  </ul>
+  <h3>Reinstall procedure (both Macs)</h3>
+  <pre>cp -R /Volumes/Noura/Noura.app /Applications/ && xattr -cr /Applications/Noura.app
+ln -sf /Applications/Noura.app/Contents/MacOS/noura ~/.local/bin/noura</pre>
+</div>
+
+<div class="section">
+  <h2>MCP wiring</h2>
+  <p>The <code>noura</code> MCP server is the app binary's <code>mcp</code> subcommand:</p>
+  <pre>noura mcp --workspace &lt;vault folder&gt; --app-data &lt;app-data folder&gt;</pre>
+  <dl class="facts">
+    <dt>Homes</dt><dd>8 Hermes profile homes on the Studio (noura enabled <code>true</code> in all), plus codex and claude on the Studio and the MacBook.</dd>
+    <dt>App-data</dt><dd>codex uses the installer profile's <code>.noura-data</code>; claude uses <code>~/.claude/.noura-data</code>, so the servers never collide on a lockfile.</dd>
+    <dt>Tools (7)</dt><dd><code>links.backlinks</code>, <code>links.outgoing</code>, <code>links.unlinked</code>, <code>notes.create</code>, <code>notes.update</code>, <code>workspace.read</code>, <code>workspace.search</code></dd>
+    <dt>Verify</dt><dd><code>hermes mcp test noura</code> per home; <code>codex mcp list</code> and <code>claude mcp list</code> show <code>noura</code> connected on both Macs.</dd>
+  </dl>
+  <h3>Pitfall</h3>
+  <ul class="tight">
+    <li><code>hermes mcp add noura</code> inserts literal <code>--args</code> entries (<code>args: [mcp, --args, --workspace, ...]</code>) which breaks the server — fix the config block by hand.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>The vault it serves</h2>
+  <dl class="facts">
+    <dt>Path</dt><dd><code>/Users/amitmehta/Obsidian/Obsidian Vault</code> — 2,079 Markdown files, plain Markdown.</dd>
+    <dt>Sync</dt><dd>Git via <code>BDO811/obsidian-vault-sync</code>, <code>git pull --rebase --autostash</code>; both Macs track <code>origin/main</code>.</dd>
+    <dt>Workspaces</dt><dd><code>.noura/workspace.yaml</code> (id <code>workspace_01mawzbtrap1ctzpdyvxec0esc</code>, plugins calendar + tasks), identical on both Macs.</dd>
+    <dt>Skills</dt><dd><code>note-taking/noura</code> skill (renamed from obsidian across all 8 homes) plus the <code>second-brain</code> skill updated to mention Noura.</dd>
+    <dt>Related</dt><dd>See <a href="/vault/">/vault/</a> for the full vault page: folders, tools, sync and the agent wiring.</dd>
+  </dl>
+</div>
+
+<div class="footer">
+  <span>Athem Ventures — Noura</span>
+  <span><a href="/vault/">Vault</a> · <a href="/">Dashboard</a></span>
+</div>
+</div>
+</body>
+</html>
