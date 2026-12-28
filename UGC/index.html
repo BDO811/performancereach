@@ -106,7 +106,7 @@ table.t .mono{font-family:var(--mono);font-size:12px}
     <div class="wordmark">Athem Ventures</div>
     <div class="crumb">athemventures.com / UGC</div>
     <div class="title">AI UGC Ad Engine</div>
-    <div class="sub">The AI UGC Ad Playbook by @SophieNavarrett, wired end to end — 16 chapters, 59 steps, 32 prompts. Upload a photo, build the JSON, walk every step, render the final UGC video.</div>
+    <div class="sub">The AI UGC Ad Playbook by @SophieNavarrett, wired end to end — 16 chapters, 59 steps, 32 prompts. Upload a photo, build the JSON, walk every step, render the final UGC video. <a href="../json/">JSON Creator</a> builds the prompt · <a href="https://sophienavarrett.online/playbook">Sophie’s prompter</a> is the source.</div>
   </div>
 </header>
 <div class="layout">
@@ -854,8 +854,8 @@ function stepSkin(){
 }
 function stepAppx(){
  return `<div class="step" id="step">
- <h1>Appendix — four JSON image prompts</h1>
- <p class="lede">Image prompts for GPT-Images 2.5. Copy in one tap from the website.</p>
+ <h1>Appendix — seven JSON image prompts</h1>
+ <p class="lede">Image prompts for GPT-Images 2.5. Copy in one tap from the website, or build your own with the <a href="../json/">JSON Creator</a> — the same schema <a href="https://sophienavarrett.online/playbook">Sophie’s prompter</a> builds.</p>
  <div class="grid two">
  ${APPX_LIST.map(a=>`<div class="card"><h4>${a.title}</h4><p class="meta">${a.note}</p><button class="b sm" data-appx="${a.id}">View JSON</button> <button class="b sm" data-appxdl="${a.id}">Download JSON</button></div>`).join("")}
  </div>
